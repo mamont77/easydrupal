@@ -346,7 +346,7 @@ final class HookDeprecationAnalyzer implements AnalyzerInterface {
   private function findThemeHookData(string $code, array $modules): array {
     $result = ['registered' => [], 'file_keys' => []];
     try {
-      $tokens = array_values(array_filter(
+      $tokens = BackwardsCompatibleFallback::removeFallbacks(array_filter(
         token_get_all($code),
         static fn ($token): bool => !is_array($token) || !in_array($token[0], [T_WHITESPACE, T_COMMENT, T_DOC_COMMENT], TRUE),
       ));

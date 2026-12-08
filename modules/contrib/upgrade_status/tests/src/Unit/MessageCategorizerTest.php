@@ -207,8 +207,10 @@ final class MessageCategorizerTest extends UnitTestCase {
       // not known, and the fix is for later.
       $required_php = ProjectCollector::MINIMUM_PHP[$major + 1] ?? NULL;
       $php = $required_php !== NULL && (int) $required_php === PHP_MAJOR_VERSION ? 'ignore' : 'later';
+      // Rector removes setAccessible(), so it is fixed with rector, unless
+      // the next major version doesn't need it fixed.
       [, $category] = $categorizer->categorize('Call to deprecated method setAccessible() of class ReflectionMethod.', $extension);
-      $this->assertSame($php, $category);
+      $this->assertSame($php === 'ignore' ? 'ignore' : 'rector', $category);
       [, $category] = $categorizer->categorize('Call to deprecated function utf8_encode().', $extension);
       $this->assertSame($php, $category);
       // Functions and classes without a namespace that are not built into PHP
@@ -217,6 +219,26 @@ final class MessageCategorizerTest extends UnitTestCase {
       $this->assertSame('uncategorized', $category);
       [, $category] = $categorizer->categorize('Call to deprecated method foo() of class UpgradeStatusTestGlobalClass.', $extension);
       $this->assertSame('uncategorized', $category);
+
+      // Deprecated syntax of PHP 8 is the same as a deprecated function of
+      // PHP, also if rector can fix it. The values are whether rector can fix
+      // it.
+      $syntax = [
+        'Non-standard (double) cast is deprecated in PHP 8.5. Use (float) instead.' => TRUE,
+        'Non-standard (binary) cast is deprecated in PHP 8.5. Use (string) instead.' => FALSE,
+        'Backtick operator is deprecated in PHP 8.5. Use shell_exec() function call instead.' => FALSE,
+        'Deprecated in PHP 8.4: Parameter #1 $ids (array) is implicitly nullable via default value null.' => TRUE,
+        'Deprecated in PHP 8.0: Required parameter $b follows optional parameter $a.' => FALSE,
+      ];
+      foreach ($syntax as $message => $rector) {
+        // On another PHP major version, the message is not recognized.
+        $expected = $rector ? 'rector' : (PHP_MAJOR_VERSION === 8 ? 'later' : 'uncategorized');
+        if (PHP_MAJOR_VERSION === 8 && $php === 'ignore') {
+          $expected = 'ignore';
+        }
+        [, $category] = $categorizer->categorize($message, $extension);
+        $this->assertSame($expected, $category, $message);
+      }
     }
   }
 
@@ -326,6 +348,29 @@ final class MessageCategorizerTest extends UnitTestCase {
     $this->assertSame(['requirements' => 1, 'contrib' => 1], $result['data']['totals']['upgrade_status_category']);
     $this->assertSame(['warning' => 2], $result['data']['totals']['upgrade_status_split']);
     $this->assertSame(ProjectCollector::NEXT_MANUAL, $result['data']['totals']['upgrade_status_next']);
+  }
+
+  /**
+   * Tests messages about code that stops working with the next major version.
+   */
+  public function testNextMajorMessages(): void {
+    $categorizer = new MessageCategorizer();
+    $list_builder = [
+      'Method Drupal\key\Controller\KeyListBuilder::getOperations() is missing the CacheableMetadata parameter added in Drupal 11.3. Update the signature to: getOperations(\Drupal\Core\Entity\EntityInterface $entity, ?\Drupal\Core\Cache\CacheableMetadata $cacheability = NULL).',
+      'Method Drupal\example\ExampleListBuilder::getDefaultOperations() is missing the CacheableMetadata parameter added in Drupal 11.3. Update the signature to: getDefaultOperations(\Drupal\Core\Entity\EntityInterface $entity, ?\Drupal\Core\Cache\CacheableMetadata $cacheability = NULL).',
+    ];
+    foreach ($list_builder as $message) {
+      [, $category] = $categorizer->categorize($message, $this->getExtension(TRUE));
+      $this->assertSame('old', $category);
+      [, $category] = $categorizer->categorize($message, $this->getExtension(FALSE));
+      $this->assertSame('safe', $category);
+    }
+
+    // The hooks work without the parameter, and the PHPStan configuration
+    // leaves out these messages. If one is reported anyway, it is not an
+    // error.
+    [, $category] = $categorizer->categorize('Method Drupal\example\Hook\ExampleHooks::entityOperation() implements hook_entity_operation but is missing the CacheableMetadata parameter added in Drupal 11.3. Update the signature to include \Drupal\Core\Cache\CacheableMetadata $cacheability as the second parameter.', $this->getExtension(TRUE));
+    $this->assertSame('uncategorized', $category);
   }
 
   /**

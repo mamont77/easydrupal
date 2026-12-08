@@ -1,0 +1,101 @@
+{#
+/**
+ * @file
+ * The Drush and dr commands of the projects, in a section of the report.
+ *
+ * Without JavaScript all commands are listed, and the commands of modules
+ * that are not installed are in a closed details element. The script shows
+ * the filter, and turns the details element into a group that the checkbox
+ * shows and hides.
+ *
+ * Available variables:
+ * - description: Why the commands matter.
+ * - icon: The icon of the filter.
+ * - placeholder: The placeholder of the filter, as plain text.
+ * - toggle: The label to show the commands of modules that are not installed.
+ * - installed: The projects with commands in installed modules.
+ * - uninstalled: The projects with commands in modules that are not
+ *   installed.
+ * - uninstalled_heading: The heading of those projects.
+ * - note: The note about what is listed.
+ * - texts: The texts that the script shows: no_match and no_installed_match
+ *   as plain text with @query, hidden_matches and shown as JSON with the
+ *   plural forms.
+ *
+ * Each project has these keys:
+ * - name: The name.
+ * - machine_name: The machine name.
+ * - count: The number of commands, as text.
+ * - filtered: The same as plain text, with @matched for the number of
+ *   commands that match the filter.
+ * - status: Which modules are not installed, or NULL.
+ * - pill: The label and the variant of the tools that all commands work with,
+ *   or NULL.
+ * - commands: The commands, with the name, the pill, the lines below the name
+ *   and the text to search in.
+ */
+#}
+{% macro projects(list) %}
+  <ul class="us-commands__projects">
+    {% for project in list %}
+      <li class="us-commands__project" data-us-commands-project>
+        <div class="us-commands__project-info">
+          <strong>{{ project.name }}</strong>
+          <span class="us-commands__meta"><span class="us-mono">{{ project.machine_name }}</span> · <span data-us-commands-count="{{ project.filtered }}">{{ project.count }}</span></span>
+          {% if project.status %}
+            <span class="us-commands__meta">{{ project.status }}</span>
+          {% endif %}
+          {% if project.pill %}
+            <span class="us-pill us-pill--{{ project.pill.variant }}">{{ project.pill.label }}</span>
+          {% endif %}
+        </div>
+        <ul class="us-commands__list">
+          {% for command in project.commands %}
+            <li class="us-commands__command" data-us-commands-search="{{ command.search }}">
+              <span class="us-commands__name">
+                <code>{{ command.name }}</code>
+                {% if command.pill %}
+                  <span class="us-pill us-pill--{{ command.pill.variant }}">{{ command.pill.label }}</span>
+                {% endif %}
+              </span>
+              {% for line in command.lines %}
+                <span class="us-commands__meta">{{ line }}</span>
+              {% endfor %}
+            </li>
+          {% endfor %}
+        </ul>
+      </li>
+    {% endfor %}
+  </ul>
+{% endmacro %}
+<div class="us-commands" data-us-commands>
+  <p class="us-description">{{ description }}</p>
+  <div class="us-commands__toolbar" data-us-commands-toolbar hidden>
+    <label class="us-commands__filter">
+      {{ 'Find a command or alias'|t }}
+      <span class="us-commands__filter-field">
+        {{ icon }}
+        <input type="search" class="us-commands__filter-input" placeholder="{{ placeholder }}" autocomplete="off" spellcheck="false" data-us-commands-filter>
+      </span>
+    </label>
+    {% if uninstalled %}
+      <label class="us-commands__toggle">
+        <input type="checkbox" data-us-commands-toggle>
+        {{ toggle }}
+      </label>
+    {% endif %}
+  </div>
+  {% if installed %}
+    {{ _self.projects(installed) }}
+  {% endif %}
+  <p class="us-commands__no-match" data-us-commands-no-match="{{ texts.no_match }}" data-us-commands-no-installed-match="{{ texts.no_installed_match }}" data-us-commands-hidden-matches="{{ texts.hidden_matches }}" hidden></p>
+  {% if uninstalled %}
+    <details class="us-commands__uninstalled" data-us-commands-uninstalled>
+      <summary>{{ toggle }}</summary>
+      <h3 class="us-commands__heading">{{ uninstalled_heading }}</h3>
+      {{ _self.projects(uninstalled) }}
+    </details>
+  {% endif %}
+  <p class="us-commands__note">{{ note }}</p>
+  <span class="visually-hidden" role="status" data-us-commands-status="{{ texts.shown }}"></span>
+</div>

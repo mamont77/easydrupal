@@ -26,6 +26,11 @@ parameters:
         -
             message: "#^Access to constant \\w+ on an unknown class Drupal\\\\Core\\\\Database\\\\Statement\\\\FetchAs\\.$#"
             path: tests/modules/*
+        # Drush 13.7 added this class. The previous major job has Drush 13.6,
+        # because later releases require PHP 8.3.
+        -
+            message: "#^Parameter \\$event of method .+ has invalid type Drush\\\\Event\\\\ConsoleDefinitionsEvent\\.$#"
+            path: tests/modules/*
     excludePaths:
         # This file intentionally contains a PHP fatal error to test
         # upgrade_status parse error handling. It must not be analysed.
@@ -33,3 +38,6 @@ parameters:
         # This file has a syntax error to test that broken *.api.php files do
         # not affect finding deprecated hooks.
         - tests/modules/upgrade_status_test_broken_api/upgrade_status_test_broken_api.api.php
+        # The code in this module gets PHPStan messages on purpose, to test which
+        # ones are reported.
+        - tests/modules/upgrade_status_test_best_practices/*

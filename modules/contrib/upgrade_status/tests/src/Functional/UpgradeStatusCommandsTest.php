@@ -60,7 +60,7 @@ class UpgradeStatusCommandsTest extends UpgradeStatusCommandsTestBase {
     // line, not the internal names of the next steps, like "relax". A wide
     // terminal keeps the error message on one line.
     $this->drush('upgrade-status:report', [], ['groups' => 'environment,relax'], NULL, NULL, 1, NULL, ['COLUMNS' => 500]);
-    $this->assertStringContainsString('Unknown groups: relax. Use one or more of these: environment, remove, update, scan, collaborate, fix-with-rector, fix-manually, update-requirements, compatible.', $this->getErrorOutput());
+    $this->assertStringContainsString('Unknown groups: relax. Use one or more of these: environment, commands, remove, update, scan, collaborate, fix-with-rector, fix-manually, update-requirements, compatible.', $this->getErrorOutput());
 
     // A newer release of PHPStan from the update check is in the report
     // accuracy section of the report. CSV has no such section, so it is on the

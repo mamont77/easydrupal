@@ -202,7 +202,7 @@ final class JavaScriptDeprecationAnalyzer implements AnalyzerInterface {
    */
   private function findPhpLines(string $code): array {
     $lines = array_fill_keys(array_keys(self::CHECKS['other']), []);
-    foreach (token_get_all($code) as $token) {
+    foreach (BackwardsCompatibleFallback::removeFallbacks(token_get_all($code)) as $token) {
       if (!is_array($token) || !in_array($token[0], [T_CONSTANT_ENCAPSED_STRING, T_ENCAPSED_AND_WHITESPACE], TRUE)) {
         continue;
       }

@@ -38,10 +38,22 @@ abstract class UpgradeStatusCommandsTestBase extends UpgradeStatusTestBase {
     $this->assertStringContainsString("## Summary\n\nThe groups below are in the order to work on them. $check", $output);
     $this->assertSame(1, substr_count($output, 'After a fix, run'));
 
+    // Drush 15 for Drupal 12 does not load the Drush commands of projects, so
+    // the report of a Drupal 11 site lists the commands.
+    $contains = $this->getDrupalCoreMajorVersion() === 11 ? 'assertStringContainsString' : 'assertStringNotContainsString';
+    $this->$contains("## Drush and dr commands\n", $output);
+    $this->$contains("\n  - `upgrade-status:analyze`. ", $output);
+
     // Only the environment.
     $output = $run(['groups' => 'environment']);
     $this->assertStringContainsString('## Drupal core and hosting environment', $output);
     $this->assertStringNotContainsString('(upgrade_status_test_error)', $output);
+    $this->assertStringNotContainsString('## Drush and dr commands', $output);
+
+    // With only the commands group, the output has only that section.
+    $output = $run(['groups' => 'commands']);
+    $this->$contains("## Drush and dr commands\n", $output);
+    $this->assertStringNotContainsString('## Drupal core and hosting environment', $output);
 
     // Only the compatible projects.
     $output = $run(['groups' => 'compatible']);
@@ -61,6 +73,7 @@ abstract class UpgradeStatusCommandsTestBase extends UpgradeStatusTestBase {
     $this->assertStringContainsString('<span>Fix manually</span>', $output);
     $this->assertStringContainsString('Upgrade status test error (upgrade_status_test_error)', $output);
     $this->assertStringNotContainsString('id="edit-environment"', $output);
+    $this->assertStringNotContainsString('id="drush"', $output);
     $this->assertStringNotContainsString('<input', $output);
 
     // The projects as CSV, without the summary.

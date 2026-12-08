@@ -4,7 +4,7 @@ description: 'Support module for upgrade status module testing.'
 package: Testing
 core_version_requirement: ^10 || ^11 || ^12
 
-# Information added by Drupal.org packaging script on 2026-11-16
-version: '5.0.0'
+# Information added by Drupal.org packaging script on 2026-12-02
+version: '5.1.0'
 project: 'upgrade_status'
-datestamp: 1794828610
+datestamp: 1796198855

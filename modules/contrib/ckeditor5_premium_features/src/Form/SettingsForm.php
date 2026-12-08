@@ -11,6 +11,7 @@ namespace Drupal\ckeditor5_premium_features\Form;
 
 use Drupal\ckeditor5_premium_features\CKEditorPremiumPluginsCheckerTrait;
 use Drupal\ckeditor5_premium_features\Config\SettingsConfigHandlerInterface;
+use Drupal\ckeditor5_premium_features\Controller\InstallerController;
 use Drupal\ckeditor5_premium_features\Utility\LibraryVersionChecker;
 use Drupal\Core\Cache\Cache;
 use Drupal\Core\Config\ConfigFactoryInterface;
@@ -19,6 +20,7 @@ use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Form\ConfigFormBase;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
+use Drupal\Core\Url;
 use Drupal\editor\Entity\Editor;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
@@ -463,9 +465,12 @@ class SettingsForm extends ConfigFormBase {
 
     $form['#open'] = $isReloading;
     $form['#description'] = $this->t('This section allows installation of external dependencies required by some of the Premium Features to work. Please do not leave this page during the installation process.');
+    // The URL contains a CSRF token bound to the current session.
     $form['#attributes'] = [
       'id' => ['ckeditor5-dependency-install-container'],
+      'data-install-url' => Url::fromRoute('ckeditor5_premium_features.dependency_install')->toString(),
     ];
+    $form['#cache']['contexts'][] = 'session';
     $form['#attached'] = [
       'library' => ['ckeditor5_premium_features/dependency-install'],
     ];
@@ -500,22 +505,22 @@ class SettingsForm extends ConfigFormBase {
     $dependencies = [
       'htmldiff' => [
         'name' => 'caxy/php-htmldiff',
-        'version' => '0.1.16',
+        'version' => InstallerController::ALLOWED_PACKAGES['caxy/php-htmldiff'],
         'description' => $this->t('This dependency is required for the <strong>Non-realtime collaboration</strong> and <strong>notifications</strong> features.'),
       ],
       'jwt' => [
         'name' => 'firebase/php-jwt',
-        'version' => '6.11.1',
+        'version' => InstallerController::ALLOWED_PACKAGES['firebase/php-jwt'],
         'description' => $this->t('This dependency is required for the <strong>Realtime collaboration, Exporters</strong> and <strong>Import from Word</strong> features.'),
       ],
       'openai' => [
         'name' => 'openai-php/client',
-        'version' => '0.12.0',
+        'version' => InstallerController::ALLOWED_PACKAGES['openai-php/client'],
         'description' => $this->t('This dependency is required for the <strong>AI Assistant</strong> in case <strong>OpenAI</strong> or <strong>AzureAI</strong> providers are used.'),
       ],
       'aws' => [
         'name' => 'aws/aws-sdk-php',
-        'version' => '3.343.11',
+        'version' => InstallerController::ALLOWED_PACKAGES['aws/aws-sdk-php'],
         'description' => $this->t('This dependency is required for the <strong>AI Assistant</strong> in case <strong>AWS Bedrock</strong> provider is used.'),
       ],
     ];

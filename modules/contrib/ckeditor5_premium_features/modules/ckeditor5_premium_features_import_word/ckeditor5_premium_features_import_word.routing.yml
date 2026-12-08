@@ -12,7 +12,9 @@ ckeditor5_premium_features_import_word:
     _controller: '\Drupal\ckeditor5_premium_features_import_word\Controller\CKEditor5ImportWordMediaUploaderController::upload'
   methods: [POST]
   requirements:
+    _entity_access: 'editor.use'
     _custom_access: '\Drupal\ckeditor5_premium_features_import_word\Controller\CKEditor5ImportWordMediaUploaderController::access'
+    _csrf_token: 'TRUE'
   options:
     parameters:
       editor:

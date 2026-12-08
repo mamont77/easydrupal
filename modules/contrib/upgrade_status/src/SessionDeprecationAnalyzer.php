@@ -75,7 +75,9 @@ final class SessionDeprecationAnalyzer implements AnalyzerInterface {
    *
    * Reads and writes of a key are reported, once for each line and key.
    * Uses of the whole $_SESSION array, and the keys of the core session bags,
-   * are not reported.
+   * are not reported, and neither are uses in the deprecated callable of
+   * DeprecationHelper::backwardsCompatibleCall(), which only runs on Drupal
+   * versions that still need $_SESSION.
    *
    * @param string $code
    *   The PHP code.
@@ -85,7 +87,7 @@ final class SessionDeprecationAnalyzer implements AnalyzerInterface {
    */
   private function findSessionKeys(string $code): array {
     try {
-      $tokens = array_values(array_filter(
+      $tokens = BackwardsCompatibleFallback::removeFallbacks(array_filter(
         \PhpToken::tokenize($code),
         static fn (\PhpToken $token): bool => !$token->isIgnorable(),
       ));

@@ -12,7 +12,7 @@ use Symfony\Component\Filesystem\Filesystem;
 
 /**
  * Writes consumer PROJECT_ROOT/AGENTS.md from the package template and adds
- * CLAUDE.md / GEMINI.md when missing.
+ * GEMINI.md when missing.
  */
 final class AgentsProjectSync
 {

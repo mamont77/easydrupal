@@ -7,7 +7,7 @@ an example of the kind of clear, structured guidance we are trying to produce.
 
 ## How this project works
 
-When a **Drupal site** installs this package via Composer, the plugin (after autoload dump) runs **`skills-sync`**, then writes or updates **`PROJECT_ROOT/AGENTS.md`** from [`.agents/AGENTS.md.template`](.agents/AGENTS.md.template): a full copy when **`AGENTS.md`** is missing, or only the HTML-comment **`ai-best-practices`** region on update so custom text outside the markers is preserved. It adds **`CLAUDE.md`** and **`GEMINI.md`** at the project root **only when those files are missing**; existing files are never overwritten (Composer warns to point them at **`AGENTS.md`**).
+When a **Drupal site** installs this package via Composer, the plugin (after autoload dump) runs **`skills-sync`**, then writes or updates **`PROJECT_ROOT/AGENTS.md`** from [`.agents/AGENTS.md.template`](.agents/AGENTS.md.template): a full copy when **`AGENTS.md`** is missing, or only the HTML-comment **`ai-best-practices`** region on update so custom text outside the markers is preserved. It adds **`GEMINI.md`** at the project root **only when that file is missing**; an existing file is never overwritten (Composer warns to point it at **`AGENTS.md`**). It does not write **`CLAUDE.md`**: Claude Code reads **`AGENTS.md`** directly, and a **`CLAUDE.md`** already in the project is left alone.
 
 ### Skills pipeline and discovery
 
@@ -41,7 +41,7 @@ The plugin code lives under `src/`. After changing `src/` or `tests/`, run `vend
 
 This repo targets PHP 8.1+ with Symfony Console / Filesystem / Yaml 6-8 (`composer.json`). After PHP edits, run `composer cs-fix` (PHP-CS-Fixer with `@Symfony`; see `.php-cs-fixer.dist.php`).
 
-Redirect behavior for `CLAUDE.md` / `GEMINI.md` is covered by `tests/Agents/AgentRedirectFilesTest.php`; marker merge logic is covered by `tests/Agents/AgentsMdSyncTest.php`. Both use only temp directories under `sys_get_temp_dir()` so tests never write `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` into this package root during CI or local runs.
+Redirect behavior for `GEMINI.md`, and the rule that `CLAUDE.md` is neither created nor changed, is covered by `tests/Agents/AgentRedirectFilesTest.php`; marker merge logic is covered by `tests/Agents/AgentsMdSyncTest.php`. Both use only temp directories under `sys_get_temp_dir()` so tests never write `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` into this package root during CI or local runs.
 
 ### Smoke test (local checkout via path repository)
 
@@ -302,6 +302,9 @@ uses). `dataset.yaml` holds the questions; `rubrics.yaml` holds one rubric per
 case with the graded checks. The runner injects the skill file as context, sends
 each `input` to the AI, and grades the response against the case's rubric.
 Requires PyYAML and a provider CLI (`claude` by default).
+
+The schemas come from the ai_eval tag in `evals/commons_schema.py`
+(`AI_EVAL_TAG`). New fields go to ai_eval first, then bump the tag.
 
 `dataset.yaml`:
 

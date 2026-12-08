@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Drupal\ckeditor5_premium_features\Controller;
 
 use Drupal\ckeditor5_premium_features\ComposerInstaller\Installer;
+use Drupal\ckeditor5_premium_features\ComposerInstaller\LegacyInstaller;
 use Drupal\Core\Access\AccessResult;
 use Drupal\Core\Controller\ControllerBase;
 use Symfony\Component\DependencyInjection\ContainerInterface;
@@ -20,8 +21,19 @@ use Symfony\Component\HttpFoundation\Request;
  * Defines a controller to install module dependencies.
  */
 final class InstallerController extends ControllerBase {
+
+  /**
+   * Composer packages that can be installed, keyed by name, with versions.
+   */
+  public const ALLOWED_PACKAGES = [
+    'caxy/php-htmldiff' => '0.1.17',
+    'firebase/php-jwt' => '7.2.1',
+    'openai-php/client' => '0.21.0',
+    'aws/aws-sdk-php' => '3.402.2',
+  ];
+
   public function __construct(
-    private readonly Installer $installer
+    private readonly Installer|LegacyInstaller $installer
   ) {}
 
   /**
@@ -29,7 +41,7 @@ final class InstallerController extends ControllerBase {
    */
   public static function create(ContainerInterface $container): static {
     $installer = $container->get('ckeditor5_premium_features.installer');
-    assert($installer instanceof Installer);
+    assert($installer instanceof Installer || $installer instanceof LegacyInstaller);
 
     return new static(
       $installer,
@@ -79,6 +91,9 @@ final class InstallerController extends ControllerBase {
   private function requireStage(Request $request): JsonResponse {
     $stageId = $request->get('stage_id');
     $package = $request->get('package');
+    if (!$this->isAllowedPackage($package)) {
+      return $this->failedResponse('Package is not allowed.');
+    }
     try {
       $this->installer->claim($stageId);
       $this->installer->require([$package]);
@@ -123,6 +138,17 @@ final class InstallerController extends ControllerBase {
     return new JsonResponse([
       'stage_id' => $stageId,
     ]);
+  }
+
+  /**
+   * Checks if the package is one of the allowed "name:version" constraints.
+   */
+  private function isAllowedPackage(mixed $package): bool {
+    if (!is_string($package) || !str_contains($package, ':')) {
+      return FALSE;
+    }
+    [$name, $version] = explode(':', $package, 2);
+    return isset(self::ALLOWED_PACKAGES[$name]) && self::ALLOWED_PACKAGES[$name] === $version;
   }
 
   private function failedResponse(string $message): JsonResponse {

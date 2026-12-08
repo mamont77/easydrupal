@@ -6,6 +6,110 @@ upgraders can check them in one place.
 
 ## Unreleased
 
+## 1.19.0 - 2026-12-04
+
+### Breaking changes
+
+- `BatchSpanProcessor`, `SimpleSpanProcessor`, `ConsoleSpanExporter` and `ConsoleMetricExporter` no longer give
+  subclasses the `protected static` log helpers from `LogsMessagesTrait`. `logDebug()` to `logError()` are now private
+  instance methods, so a subclass that calls them gets an error, and one that redeclares them is no longer called. A
+  subclass that logs can use `LogsMessagesTrait` itself ([#2155], [#2160]).
+
+### Added
+
+- `TracerProvider`, `TracerProviderBuilder::setLogger()`, `BatchSpanProcessor`,
+  `BatchSpanProcessorBuilder::setLogger()` and `SimpleSpanProcessor` accept a PSR-3 logger for the SDK's internal
+  messages. Spans log through their provider's logger. Without one, messages still go to the global internal logger
+  and its level ([#2155]).
+- `Configuration::getNullableInt()` and `getNullableFloat()`, which return `null` for a variable that is not set or
+  is invalid, instead of the library default ([#2144]).
+- `PsrTransport`, `PsrTransportFactory`, `ConsoleSpanExporter` and `ConsoleMetricExporter` accept a PSR-3 logger
+  for their internal messages. Without one, messages still go to the global internal logger and its level
+  ([#2160]).
+
+### Fixed
+
+- An invalid numeric `OTEL_*` value, such as `OTEL_ATTRIBUTE_COUNT_LIMIT=abc`, logs a warning and is ignored, so the
+  default is used. It used to abort SDK initialization with `Value has invalid type "string"` ([#2144]).
+- `EnvResolver::int()` and `numeric()` return `null` for an invalid value, as documented, instead of the library
+  default. An out-of-range value logs a warning. `numeric()` accepts integer variables, such as
+  `OTEL_BSP_SCHEDULE_DELAY`, where it threw ([#2144]).
+- A limit of 0 set through a `SpanLimitsBuilder` or `LogRecordLimitsBuilder` setter is kept. It was ignored and the
+  default was used ([#2144]).
+- OTLP/HTTP and Zipkin exports stop retrying when the next wait would end at or past the export timeout, and fail at
+  once instead of sleeping. A collector that accepted connections but never answered used to hold an export for about
+  four times the timeout, and a long `Retry-After` for as long as it asked. An attempt already in progress still runs
+  until the HTTP client's own timeout ([#2171]).
+
+### Fixed
+
+- Sum, Gauge and Histogram metrics with an empty data-point array, such as an asynchronous instrument whose callback
+  observed nothing, are no longer exported. Receivers like Prometheus rejected the whole batch because of them.
+  Metrics with other data-point iterables are still exported ([#2154]).
+
+## 1.18.0 - 2026-11-26
+
+### Added
+
+- `MeterProvider`, `Meter` and `MeterProviderBuilder::setLogger()` accept a PSR-3 logger for the SDK's internal
+  messages. Without one, messages still go to the global internal logger and its level ([#2145]).
+
+## 1.17.0 - 2026-11-19
+
+### Breaking changes
+
+- `Configuration::getEnum()` now returns lowercase values. Callers outside the SDK that compare its result with
+  uppercase or mixed-case strings must update their comparisons to use lowercase ([#2142]).
+- `Registry` now gets its built-in and package components from `RegistrarInterface` providers (SPI) when it is first
+  asked for one, no longer from `_register.php` files that Composer includes. A component registered with
+  `Registry::register*()` before that first lookup wins over a provider's, one registered with `$clobber` always wins,
+  and a non-clobbering registration made after it is ignored for names a provider already filled. A package that
+  registers a built-in name from its own autoload file now wins over the SDK's built-in one, it used to lose. Allow the
+  `tbachert/spi` Composer plugin in `config.allow-plugins` for this to take effect, without it the components are
+  registered when their autoload files load, as before ([#2120]).
+
+### Added
+
+- `RegistrarInterface`, for packages to register exporter factories, transport factories and propagators with the
+  `Registry` through SPI. Declare it with `extra.spi-config.autoload-files` or `extra.spi`. It is a bridge for SDK 1.x
+  and will be removed in SDK 2.0, together with the `Registry` ([#2120]).
+- `InMemoryExporter` accepts an `AggregationTemporalitySelectorInterface`, such as `TemporalityPreference`, as its
+  temporality, like the console and OTLP metric exporters ([#2129]).
+- An asynchronous instrument callback that returns a value logs a warning, once per callback. The value is ignored,
+  as it always was. Report measurements through the observer instead ([#2129]).
+
+### Changed
+
+- `InstrumentType::GAUGE` is no longer experimental. The synchronous Gauge is stable in the specification ([#2129]).
+
+### Deprecated
+
+- Passing a `Temporality` or a string as the temporality of `ConsoleMetricExporter` or `InMemoryExporter`. Pass a
+  selector such as `TemporalityPreference::cumulative()` or `TemporalityPreference::delta()`. The delta preference
+  keeps UpDownCounters cumulative, as the specification requires, where `Temporality::DELTA` made them delta. An
+  exporter built without a temporality is not deprecated. It uses each stream's temporality until 2.0, which is
+  delta for synchronous instruments and cumulative for asynchronous ones. From 2.0 it will use cumulative. Pass
+  `TemporalityPreference::cumulative()` to get that now ([#2129]).
+- `MetricMetadataInterface::temporality()` and `MetricStreamInterface::temporality()`. Choose temporality by
+  instrument type instead. They will be removed in 2.0 ([#2129]).
+
+### Fixed
+
+- Enum configuration values, including sampler names, and trace, metric and log exporter names are now interpreted
+  case-insensitively. Exporter and transport factory names, text map propagator names, resource detector and response
+  propagator names are also case-insensitive when registering and looking up components ([#2142]).
+- With the root span enabled and the `tbachert/spi` plugin running, the SDK finds the OTLP factories while
+  `sdk/_autoload.php` builds its providers. It used to build them before `exporter-otlp/_register.php` could register
+  them, and the providers then stayed noop for the whole process, with `Span exporter factory not defined for: otlp`
+  in the log. This also hit `OTEL_CONFIG_FILE` (`Transport factory not defined for protocol: http`) ([#2120]).
+- `AutoRootSpan::start($notifySpanEnded)` registers the callback also when the root span was already started, for
+  example by `SdkAutoloader::autoload()`. The callback used to be dropped. A callback that throws no longer keeps the
+  root span from ending ([#2120]).
+- Consistent probability samplers compute the `th` rejection threshold exactly, with the precision recommended by the
+  specification. Sampling thresholds computed from ratios that aren't a sum of 56-bit fractions used to differ from the
+  spec test vectors: `1/3` was `th:aaaaaaaaaaaaac` instead of `th:aaab`, `0.1` was `th:e6666666666666` instead of
+  `th:e666` ([#2140]).
+
 ## 1.16.1 - 2026-11-06
 
 ### Security
@@ -153,4 +257,15 @@ See the [GitHub releases](https://github.com/opentelemetry-php/sdk/releases).
 [#2112]: https://github.com/open-telemetry/opentelemetry-php/pull/2112
 [#2113]: https://github.com/open-telemetry/opentelemetry-php/pull/2113
 [#2115]: https://github.com/open-telemetry/opentelemetry-php/pull/2115
+[#2120]: https://github.com/open-telemetry/opentelemetry-php/pull/2120
+[#2140]: https://github.com/open-telemetry/opentelemetry-php/pull/2140
+[#2129]: https://github.com/open-telemetry/opentelemetry-php/pull/2129
+[#2140]: https://github.com/open-telemetry/opentelemetry-php/pull/2140
+[#2142]: https://github.com/open-telemetry/opentelemetry-php/pull/2142
+[#2144]: https://github.com/open-telemetry/opentelemetry-php/pull/2144
+[#2145]: https://github.com/open-telemetry/opentelemetry-php/pull/2145
+[#2154]: https://github.com/open-telemetry/opentelemetry-php/pull/2154
+[#2155]: https://github.com/open-telemetry/opentelemetry-php/pull/2155
+[#2160]: https://github.com/open-telemetry/opentelemetry-php/pull/2160
+[#2171]: https://github.com/open-telemetry/opentelemetry-php/pull/2171
 [GHSA-fc6f-cp96-6g5w]: https://github.com/open-telemetry/opentelemetry-php/security/advisories/GHSA-fc6f-cp96-6g5w

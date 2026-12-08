@@ -1,0 +1,77 @@
+<?php
+
+/**
+ * @file
+ * Uses deprecated code in the arguments of backwardsCompatibleCall().
+ */
+
+use Drupal\Component\Utility\DeprecationHelper;
+use Drupal\Component\Utility\DeprecationHelper as Helper;
+use Drupal\Core\Database\Statement\FetchAs;
+
+/**
+ * Wraps deprecated code in the deprecated callable, which is not reported.
+ */
+function upgrade_status_test_bc_fallback_wrapped(string $name): array {
+  $database = \Drupal::database();
+  $rows = DeprecationHelper::backwardsCompatibleCall(
+    \Drupal::VERSION,
+    '11.2.0',
+    fn() => $database->select('users', 'u')
+      ->fields('u', ['uid'])
+      ->execute()
+      ->fetchAll(FetchAs::Associative),
+    fn() => $database->select('users', 'u')
+      ->fields('u', ['uid'])
+      ->execute()
+      ->fetchAll(\PDO::FETCH_ASSOC),
+  );
+  // The full name of the class is used on purpose.
+  // phpcs:ignore Drupal.Classes.FullyQualifiedNamespace.UseStatementMissing
+  $objects = \Drupal\Component\Utility\DeprecationHelper::backwardsCompatibleCall(\Drupal::VERSION, '11.2.0', fn() => 1, fn() => $database->query('SELECT 1')->fetchAll(\PDO::FETCH_OBJ));
+  $named = Helper::backwardsCompatibleCall(
+    currentVersion: \Drupal::VERSION,
+    deprecatedVersion: '11.2.0',
+    deprecatedCallable: function () use ($database, $name): array {
+      $options = ['fetch' => \PDO::FETCH_CLASS, 'name' => [$name, 'x' => (fn($a, $b) => [$a, $b])(1, 2)]];
+      $_SESSION['upgrade_status_test_named'] = $name;
+      return $database->query('SELECT 1', [], $options)->fetchAll();
+    },
+    currentCallable: fn() => [],
+  );
+  // phpcs:ignore Drupal.Classes.FullyQualifiedNamespace.UseStatementMissing
+  $closure = \Drupal\Component\Utility\DeprecationHelper::backwardsCompatibleCall(\Drupal::VERSION, '11.2.0', function () {
+    return [];
+  }, function () use ($database): array {
+    $statement = $database->query('SELECT 1');
+    $statement->setFetchMode(\PDO::FETCH_COLUMN, match (TRUE) {
+      default => 0,
+    });
+    $_SESSION['upgrade_status_test_closure'] = [1, 2, 3];
+    return $statement->fetchAll(\PDO::FETCH_NUM);
+  });
+  return [$rows, $objects, $named, $closure];
+}
+
+/**
+ * Wraps calls in other calls.
+ */
+function upgrade_status_test_bc_fallback_nested(): mixed {
+  $database = \Drupal::database();
+  return DeprecationHelper::backwardsCompatibleCall(\Drupal::VERSION, '12.0.0', fn() => DeprecationHelper::backwardsCompatibleCall(\Drupal::VERSION, '11.2.0', fn() => 1, fn() => $database->query('SELECT 1')->fetchAll(\PDO::FETCH_ASSOC)), fn() => DeprecationHelper::backwardsCompatibleCall(\Drupal::VERSION, '11.2.0', fn() => $database->query('SELECT 1')->fetchAll(\PDO::FETCH_OBJ), fn() => $database->query('SELECT 1')->fetchAll(\PDO::FETCH_NUM)));
+}
+
+/**
+ * Uses deprecated code outside of the deprecated callable, which is reported.
+ */
+function upgrade_status_test_bc_fallback_reported(): array {
+  $database = \Drupal::database();
+  $current = DeprecationHelper::backwardsCompatibleCall(\Drupal::VERSION, '11.2.0', fn() => $database->query('SELECT 1')->fetchAll(\PDO::FETCH_ASSOC), fn() => $database->query('SELECT 1')->fetchAll(\PDO::FETCH_OBJ));
+  $_SESSION['upgrade_status_test_current'] = DeprecationHelper::backwardsCompatibleCall(\Drupal::VERSION, '11.2.0', fn() => $_SESSION['upgrade_status_test_current_read'], fn() => $_SESSION['upgrade_status_test_fallback']);
+  $database->query('SELECT 1')->fetchAll(\PDO::FETCH_COLUMN);
+  $after = DeprecationHelper::backwardsCompatibleCall(\Drupal::VERSION, '11.2.0', fn() => 1, fn() => 2);
+  $database->query('SELECT 1')->fetchAll(\PDO::FETCH_CLASS);
+  $_SESSION['upgrade_status_test_after'] = $after;
+  $unwrapped = DeprecationHelper::backwardsCompatibleCall(\Drupal::VERSION, '11.2.0', fn() => $database->query('SELECT 1')->fetchAll(FetchAs::Object), fn() => $database->query('SELECT 1')->fetchAll(\PDO::FETCH_OBJ));
+  return [$current, $unwrapped, $database->query('SELECT 1')->fetchAll(\PDO::FETCH_NUM)];
+}

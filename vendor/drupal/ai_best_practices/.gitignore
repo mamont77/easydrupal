@@ -37,3 +37,6 @@ tests/smoke-workspaces/
 **/tests/playwright/
 **/tests/src/Functional/
 playwright.config.js
+
+# Eval Commons schemas downloaded from the pinned ai_eval tag (evals/commons_schema.py)
+evals/.schema-cache/

@@ -69,10 +69,10 @@ class Template extends CKEditor5PluginDefault implements CKEditor5PluginInterfac
     }
 
     if ($this->libraryVersionChecker->isLibraryVersionHigherOrEqual('44.0.0')) {
-      $static_plugin_config['licenseKey'] = 'eyJhbGciOiJFUzI1NiJ9.eyJleHAiOjE4MTQzMTM2MDAsImp0aSI6ImM3Y2U1OWMxLWE2OTQtNDI1MC1hNzdjLTE0MDY0NTU1OGNmMyIsImRpc3RyaWJ1dGlvbkNoYW5uZWwiOiJkcnVwYWwiLCJmZWF0dXJlcyI6WyJEUlVQIl0sInZjIjoiYzk5YWI2YjgifQ.Dusxk8ehh67vcHh37zwQlh9_q2E6VCoIWGcFg13nfHMVvDEoxwSmNJSE0wvty1sHuwscp6oFJeoihSfUYaDzRQ';
+      $static_plugin_config['licenseKey'] = 'eyJhbGciOiJFUzI1NiJ9.eyJleHAiOjE4MjQ5NDA4MDAsImp0aSI6IjQzMjA5NDJhLTg2NTAtNGMyZC1iYjI4LWNkNzQ4ZDhlNmE3NSIsImRpc3RyaWJ1dGlvbkNoYW5uZWwiOiJkcnVwYWwiLCJmZWF0dXJlcyI6WyJEUlVQIl0sInZjIjoiYTNjN2IxZDkifQ.erNKj-vbbrH0Lmip8sansOkaLHX2_3e77RAvLAFAYNZcoYInNQ5Jzcm4bHNJCGg9rPrXFtABKKmxTlUY3owllg';
     }
     else {
-      $static_plugin_config['licenseKey'] = 'wA6Qca4SPiaMN3o3T8iF0vNz+NeXdK9+galbnYlW+TkC4YVmAJhFsD8p/l+4PIJnezX64TXNn+RIoA9UHdUZC02efIJ4ixynC7IF1cbFzDEVxPNZLBQrXlt9jAHBcIm5xHbeWqlQHXm2gcNLmwXQSMdLGP6HuCFUKeGdgkCRfw/ozBrrnNzNDvQopfvciIR1r8wnP0AISPwPOJ/m5u7+4Jixht/kAMY970MW+uKNbGvmQfMrL5fvmiDto2J4thk=';
+      $static_plugin_config['licenseKey'] = 'czYrZjhtcE5xR1ZCQ0dqWXRRNTNUM1Z5S1ZxQWgvb0o1T1Z0eVIrQkFqemdwaUF2RDVJam42aG9ncWdQR1FyWmladldxQT09LU1qQXlOekV3TXpFPQ==';
     }
 
     return $static_plugin_config;

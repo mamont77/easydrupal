@@ -26,7 +26,7 @@ smuggling, not adoption.
 
 Usage:
     python3 evals/_migrate_to_commons.py --skill drupal-gitlab \
-        --schema-dir ../ai_eval/schema [--write]
+        [--schema-dir ../ai_eval/schema] [--write]
 
 Without --write it prints the YAML and validates; with --write it writes the
 two files.
@@ -155,10 +155,17 @@ def build(skill: str) -> tuple[dict, list[dict]]:
     return {"questions": questions}, rubrics
 
 
-def validate(dataset: dict, rubrics: list[dict], schema_dir: Path) -> None:
+def validate(dataset: dict, rubrics: list[dict], schema_dir: Path | None = None) -> None:
     import jsonschema
-    ds_schema = json.loads((schema_dir / "dataset.schema.json").read_text())
-    rb_schema = json.loads((schema_dir / "rubric.schema.json").read_text())
+    if schema_dir is None:
+        if str(EVALS) not in sys.path:
+            sys.path.insert(0, str(EVALS))
+        import commons_schema
+        ds_schema = commons_schema.load("dataset.schema.json")
+        rb_schema = commons_schema.load("rubric.schema.json")
+    else:
+        ds_schema = json.loads((schema_dir / "dataset.schema.json").read_text())
+        rb_schema = json.loads((schema_dir / "rubric.schema.json").read_text())
     jsonschema.validate(dataset, ds_schema)
     for r in rubrics:
         jsonschema.validate(r, rb_schema)
@@ -174,13 +181,14 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--skill", required=True)
-    ap.add_argument("--schema-dir", default=str(EVALS / "schema"),
-                    help="dir with dataset.schema.json + rubric.schema.json (default: vendored evals/schema)")
+    ap.add_argument("--schema-dir", default=None,
+                    help="dir with dataset.schema.json + rubric.schema.json "
+                         "(default: the ai_eval tag pinned in commons_schema.py)")
     ap.add_argument("--write", action="store_true", help="write the two YAML files")
     args = ap.parse_args()
 
     dataset, rubrics = build(args.skill)
-    validate(dataset, rubrics, Path(args.schema_dir))
+    validate(dataset, rubrics, Path(args.schema_dir) if args.schema_dir else None)
 
     rubrics_doc = {"rubrics": rubrics}
     if args.write:

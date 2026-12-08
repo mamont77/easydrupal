@@ -1,8 +1,18 @@
 # FROM mglaman/drupal-check/phpstan/deprecation_testing.neon
 parameters:
 	drupal:
+		# Rules that are not about compatibility with the next major version. Only
+		# the rules that all supported versions of phpstan-drupal have are here,
+		# because PHPStan stops with an error for an unknown one. Messages of the
+		# other rules are in ignoreErrors. The cacheableDependencyRule and the
+		# entityOperationsCacheabilityRule should stay on: Drupal 12 has a fatal
+		# error for most list builders that the second one finds, and for some of
+		# the calls that the first one finds.
 		rules:
+			accessResultConditionRule: false
 			classExtendsInternalClassRule: false
+			dependencySerializationTraitPropertyRule: false
+			testClassSuffixNameRule: false
 	parallel:
 		maximumNumberOfProcesses: 0
 	customRulesetUsed: true
@@ -14,6 +24,27 @@ parameters:
 		- '#Plugin manager has cache backend specified but does not declare cache tags.#'
 		# new static() is a best practice in Drupal, so we cannot fix that.
 		- "#^Unsafe usage of new static#"
+		# Best practices and possible bugs, with the same result in the next major
+		# version. The messages are matched, because older versions of PHPStan do
+		# not support identifiers here, and older versions of phpstan-drupal do not
+		# have identifiers.
+		- '#^Storing entity storage as a class property is not recommended\.#'
+		- '#^Direct injection of entity storage via \S+ is not recommended\.#'
+		- '#^Avoid calling Symfony\\Component\\Yaml\\Yaml::parse\(\) directly\.#'
+		- '#^Logger assigned from LoggerChannelFactory in a class using DependencySerializationTrait will break serialization\.#'
+		- '#^Form alter hook "[^"]+" (implementation must have|(first|second|third) parameter) #'
+		- '#^Calls to function \w+ should not exist\.$#'
+		- '#^Property \S+::\$modules property must be protected\.$#'
+		# The parameter of the hooks is optional in all versions. The message about
+		# the methods of list builders has another text, and is not ignored.
+		- '# implements hook_entity_operation(_alter)? but is missing the CacheableMetadata parameter #'
+		# Advice of phpstan-phpunit.
+		- '#^You should use \w+\(.*\) instead of #'
+		# PHPStan about its own API, for projects with PHPStan rules.
+		- '# is a runtime reflection concept that might not work in PHPStan #'
+		- '# covered by backward compatibility promise#'
+		# Drupal core has no property with hooks.
+		- '# because it might have hooks in a subclass\.$#'
 	# FROM mglaman/drupal-check/phpstan/base_config.neon
 	reportUnmatchedIgnoredErrors: false
 	excludePaths:

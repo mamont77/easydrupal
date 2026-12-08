@@ -7,3 +7,7 @@ services:
   recaptcha.drupal8post:
     class: Drupal\recaptcha\ReCaptcha\RequestMethod\Drupal8Post
     arguments: ['@http_client']
+
+  Drupal\recaptcha\Hook\RecaptchaHooks:
+    class: Drupal\recaptcha\Hook\RecaptchaHooks
+    arguments: ['@config.factory', '@renderer', '@language_manager']

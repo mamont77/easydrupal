@@ -4,7 +4,7 @@ admin.import_word:
       css/import-word.admin.css: { }
 
 import-word.adapter:
-  version: 20231128
+  version: 20261202
   license:
     name: GNU-GPL-2.0-or-later
     url: https://raw.githubusercontent.com/ckeditor/ckeditor5/master/LICENSE.md

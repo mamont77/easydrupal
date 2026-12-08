@@ -33,6 +33,27 @@ final class MessageCategorizer {
   ];
 
   /**
+   * Messages about code that stops working with the next major version.
+   *
+   * These are patterns for messages of PHPStan and of the analyzers of this
+   * module that are not about a deprecation of Drupal core, so the message has
+   * no Drupal version. The fix works on older Drupal versions too.
+   */
+  protected const NEXT_MAJOR_MESSAGES = [
+    // Drush 15 is the version for Drupal 12, and does not load these. The
+    // message for generators is not here: there is nothing to move them to.
+    '/^The \S+ command is only for Drush\./',
+    '/^The \S+ hook for .+ is only for Drush\./',
+    '/^The \S+ (listener|command info alterer) is only for Drush\./',
+    // Drupal 12 adds the parameter to these methods of EntityListBuilder, so
+    // an override without the parameter is a fatal error in most cases. See
+    // https://www.drupal.org/node/3533080. phpstan-drupal only reports this
+    // from Drupal 11.3 to before Drupal 12. The message about hooks has
+    // another text, and is in ignoreErrors of the PHPStan configuration.
+    '/^Method \S+::get(Default)?Operations\(\) is missing the CacheableMetadata parameter /',
+  ];
+
+  /**
    * Messages of deprecations with a fix that works on older Drupal versions.
    *
    * These are patterns for messages of the analyzers of this module, with the
@@ -85,6 +106,7 @@ final class MessageCategorizer {
     $contrib = ProjectCollector::isContributed($extension);
     $next_major = ProjectCollector::getDrupalCoreMajorVersion() + 1;
     $removed_after_next_major = FALSE;
+    $not_needed_for_next_major = FALSE;
 
     // Drupal deprecations. The message of a @deprecated tag says "Deprecated
     // in drupal:X", and core's runtime messages say "is deprecated in
@@ -115,10 +137,10 @@ final class MessageCategorizer {
     elseif (preg_match('!since twig/twig (\d+)\.\d+!i', $error, $found)) {
       $category = $this->getDependencyCategory((int) $found[1] + 1, ProjectCollector::TWIG_MAJOR_VERSIONS[$next_major] ?? NULL, $contrib);
     }
-    // PHP's own functions and methods. PHPStan's message has no version, but
-    // PHP only removes deprecated features in a major version, so they work
-    // on PHP 8, which the next major version of Drupal requires. They need to
-    // be fixed before PHP 9.
+    // PHP's own functions and methods, and deprecated syntax. PHP only removes
+    // deprecated features in a major version, so they work on PHP 8, which the
+    // next major version of Drupal requires. They need to be fixed before
+    // PHP 9.
     elseif ($this->isPhpDeprecation($error)) {
       // If the next major version of Drupal requires the PHP major version
       // that runs this code, the function or method is still there, so the
@@ -126,6 +148,7 @@ final class MessageCategorizer {
       // version is not known yet, this is not known either.
       $required_php = ProjectCollector::MINIMUM_PHP[$next_major] ?? NULL;
       $category = $required_php !== NULL && (int) $required_php === PHP_MAJOR_VERSION ? 'ignore' : 'later';
+      $not_needed_for_next_major = $category === 'ignore';
     }
 
     // If the error is covered by rector, override the result.
@@ -134,8 +157,9 @@ final class MessageCategorizer {
     }
 
     // A deprecation that is removed after the next major version doesn't need
-    // to be fixed yet, even if rector can fix it.
-    if ($removed_after_next_major) {
+    // to be fixed yet, even if rector can fix it. The same goes for a PHP
+    // deprecation that the next major version doesn't need fixed.
+    if ($removed_after_next_major || $not_needed_for_next_major) {
       $category = 'ignore';
     }
 
@@ -160,6 +184,18 @@ final class MessageCategorizer {
       foreach (self::REQUIREMENT_MESSAGES as $pattern) {
         if (preg_match($pattern, $error)) {
           $category = 'requirements';
+          break;
+        }
+      }
+    }
+
+    // Code that stops working with the next major version without a
+    // deprecation in Drupal core can be fixed now, like a deprecation in the
+    // oldest supported version.
+    if ($category === 'uncategorized') {
+      foreach (self::NEXT_MAJOR_MESSAGES as $pattern) {
+        if (preg_match($pattern, $error)) {
+          $category = $contrib ? 'old' : 'safe';
           break;
         }
       }
@@ -239,16 +275,24 @@ final class MessageCategorizer {
   }
 
   /**
-   * Checks whether a message is about a deprecated function or method of PHP.
+   * Checks whether a message is about a deprecation of PHP.
    *
    * @param string $error
    *   The message.
    *
    * @return bool
    *   TRUE if the deprecated function or the class of the deprecated method is
-   *   built into PHP or one of its extensions.
+   *   built into PHP or one of its extensions, or if the message is about
+   *   syntax that is deprecated in the PHP major version that runs this code.
    */
   protected function isPhpDeprecation(string $error): bool {
+    // The messages of PHPStan about deprecated syntax have the PHP version,
+    // like "Non-standard (double) cast is deprecated in PHP 8.5. Use (float)
+    // instead." and "Deprecated in PHP 8.0: Required parameter $b follows
+    // optional parameter $a." (with the names of the parameters).
+    if (preg_match('!^(?:Non-standard \(\w+\) cast is deprecated in PHP|Backtick operator is deprecated in PHP|Deprecated in PHP) (\d+)\.\d+[.:] !', $error, $found)) {
+      return (int) $found[1] === PHP_MAJOR_VERSION;
+    }
     if (preg_match('!^Call to deprecated function \\\\?([\w\\\\]+)\(\)!', $error, $found)) {
       return function_exists($found[1]) && (new \ReflectionFunction($found[1]))->isInternal();
     }
@@ -568,9 +612,73 @@ final class MessageCategorizer {
       'Call to deprecated method expectDeprecation() of class Drupal\KernelTests\KernelTestBase. Deprecated in drupal:11.4.0 and is removed from drupal:12.0.0. Use $this->expectUserDeprecationMessage() or $this->expectUserDeprecationMessageMatches() instead.',
       'Call to deprecated function hide(). Deprecated in drupal:11.4.0 and is removed from drupal:13.0.0. To hide form elements, use [\'#access\'] = FALSE. For render elements, use [\'#printed\'] = TRUE.',
       'Call to deprecated function show(). Deprecated in drupal:11.4.0 and is removed from drupal:13.0.0. To show form elements, use [\'#access\'] = TRUE. For render elements, use [\'#printed\'] = FALSE.',
+
+      // drupal-rector after 1.2.0 (main 4cb08e6a). The messages that its
+      // rules fix, in an analysis of about 10.5k contributed projects before
+      // and after rector. Some are fixed only in part, like fetch modes in
+      // long query chains. The hook_hook_info() messages are fixed by
+      // HookConvertRector, which runs as a second pass.
+      'Call to deprecated function _file_save_upload_from_form(). Deprecated in drupal:11.5.0 and is removed from drupal:13.0.0. Use Drupal::service(ManagedFileElementHelper::class)->saveFileUploads() instead.',
+      'Call to deprecated function file_save_upload(). Deprecated in drupal:11.5.0 and is removed from drupal:13.0.0. Use Drupal::service(FormFileUploader::class)->saveFormUploadedFiles() instead.',
+      'Call to deprecated function module_config_sort(). Deprecated in drupal:11.5.0 and is removed from drupal:13.0.0. Use Drupal::service(ModuleWeight::class)->sort() instead.',
+      'Call to deprecated function module_set_weight(). Deprecated in drupal:11.5.0 and is removed from drupal:13.0.0. Use Drupal::service(ModuleWeight::class)->set() instead.',
+      'Call to deprecated function template_preprocess_table(). Deprecated in drupal:11.3.0 and is removed from drupal:12.0.0. Initial template_preprocess functions are registered directly in hook_theme().',
+      'Call to deprecated function user_cancel_url(). Deprecated in drupal:11.4.0 and is removed from drupal:13.0.0. Use Drupal\user\OneTimeAuthentication::generateCancelConfirmUrl() instead.',
+      'Call to deprecated function user_load_by_mail(). Deprecated in drupal:11.4.0 and is removed from drupal:13.0.0. Use Drupal::entityTypeManager()->getStorage(\'user\')->loadByProperties() instead.',
+      'Call to deprecated function user_load_by_name(). Deprecated in drupal:11.4.0 and is removed from drupal:13.0.0. Use Drupal::entityTypeManager()->getStorage(\'user\')->loadByProperties() instead.',
+      'Call to deprecated function user_login_finalize(). Deprecated in drupal:11.5.0 and is removed from drupal:13.0.0. Use Drupal\user\LoginFinalizer::finalizeLogin() instead.',
+      'Call to deprecated function user_logout(). Deprecated in drupal:11.5.0 and is removed from drupal:13.0.0. Use Drupal\user\LogoutFinalizer::finalizeLogout() instead.',
+      'Call to deprecated function user_pass_rehash(). Deprecated in drupal:11.4.0 and is removed from drupal:13.0.0. Use Drupal\user\OneTimeAuthentication::generateHmac() instead.',
+      'Call to deprecated function user_pass_reset_url(). Deprecated in drupal:11.4.0 and is removed from drupal:13.0.0. Use Drupal\user\OneTimeAuthentication::generateOneTimeLoginUrl() instead.',
+      'Call to deprecated function user_role_change_permissions(). Deprecated in drupal:11.5.0 and is removed from drupal:13.0.0. Use Drupal\user\RoleInterface::changePermissions() instead.',
+      'Call to deprecated function user_role_grant_permissions(). Deprecated in drupal:11.5.0 and is removed from drupal:13.0.0. Use Drupal\user\RoleInterface::grantPermissions() instead.',
+      'Call to deprecated function user_role_revoke_permissions(). Deprecated in drupal:11.5.0 and is removed from drupal:13.0.0. Use Drupal\user\RoleInterface::revokePermissions() instead.',
+      'Call to deprecated method revisionIds() of class Drupal\node\NodeStorage. Deprecated in drupal:11.3.0 and is removed from drupal:13.0.0. Use an entity query instead.',
+      'Call to method getLibrariesByExtension() of deprecated class Drupal\Core\Asset\LibraryDiscovery. Deprecated in drupal:11.1.0 and is removed from drupal:12.0.0. Use Drupal\Core\Asset\LibraryDiscoveryCollector instead.',
+      'Call to method getLibraryByName() of deprecated class Drupal\Core\Asset\LibraryDiscovery. Deprecated in drupal:11.1.0 and is removed from drupal:12.0.0. Use Drupal\Core\Asset\LibraryDiscoveryCollector instead.',
+      'Core loads this file through the tokens group of hook_hook_info(). Deprecated in drupal:11.2.0 and is removed from drupal:12.0.0. Move the functions in this file to the .module file or to a class with Hook attributes. See https://www.drupal.org/node/3489765.',
+      'Core loads this file through the views group of hook_hook_info(). Deprecated in drupal:11.2.0 and is removed from drupal:12.0.0. Move the functions in this file to the .module file or to a class with Hook attributes. See https://www.drupal.org/node/3489765.',
+      'Core loads this file through the views_execution group of hook_hook_info(). Deprecated in drupal:11.2.0 and is removed from drupal:12.0.0. Move the functions in this file to the .module file or to a class with Hook attributes. See https://www.drupal.org/node/3489765.',
+      'Deprecated in drupal:11.2.0 and is removed from drupal:12.0.0. Use Drupal\Core\Extension\Requirement\RequirementSeverity::Error instead.',
+      'Deprecated in drupal:11.2.0 and is removed from drupal:12.0.0. Use Drupal\Core\Extension\Requirement\RequirementSeverity::Info instead.',
+      'Deprecated in drupal:11.2.0 and is removed from drupal:12.0.0. Use Drupal\Core\Extension\Requirement\RequirementSeverity::OK instead.',
+      'Deprecated in drupal:11.2.0 and is removed from drupal:12.0.0. Use Drupal\Core\Extension\Requirement\RequirementSeverity::Warning instead.',
+      'Deprecated in drupal:11.3.0 and is removed from drupal:13.0.0. Use Drupal\jsonapi\JsonApiFilter::AMONG_ALL instead.',
+      'Deprecated in drupal:11.3.0 and is removed from drupal:13.0.0. Use Drupal\jsonapi\JsonApiFilter::AMONG_OWN instead.',
+      'Deprecated in drupal:11.3.0 and is removed from drupal:13.0.0. Use Drupal\jsonapi\JsonApiFilter::AMONG_PUBLISHED instead.',
+      'Deprecated in drupal:11.4.0 and is removed from drupal:13.0.0. Instead, use Drupal\Core\Extension\Theme::listVisibleRegions().',
+      '\PDO::FETCH_ASSOC is passed as a fetch mode. Deprecated in drupal:11.2.0 and is removed from drupal:12.0.0. Use Drupal\Core\Database\Statement\FetchAs::Associative instead. See https://www.drupal.org/node/3488338.',
+      '\PDO::FETCH_CLASS is passed as a fetch mode. Deprecated in drupal:11.2.0 and is removed from drupal:12.0.0. Use Drupal\Core\Database\Statement\FetchAs::ClassObject instead. See https://www.drupal.org/node/3488338.',
+      '\PDO::FETCH_COLUMN is passed as a fetch mode. Deprecated in drupal:11.2.0 and is removed from drupal:12.0.0. Use Drupal\Core\Database\Statement\FetchAs::Column instead. See https://www.drupal.org/node/3488338.',
+      '\PDO::FETCH_NUM is passed as a fetch mode. Deprecated in drupal:11.2.0 and is removed from drupal:12.0.0. Use Drupal\Core\Database\Statement\FetchAs::List instead. See https://www.drupal.org/node/3488338.',
+      '\PDO::FETCH_OBJ is passed as a fetch mode. Deprecated in drupal:11.2.0 and is removed from drupal:12.0.0. Use Drupal\Core\Database\Statement\FetchAs::Object instead. See https://www.drupal.org/node/3488338.',
+
+      // Rules of Rector core and rector-phpunit, that drupal-rector does not
+      // register yet. Their fixes work on every PHP version that Drupal 10.4
+      // and later support, and on PHPUnit 9.6 and later. The implicitly
+      // nullable messages are matched below, because they have the parameter
+      // in them.
+      'Call to deprecated function curl_close().',
+      'Call to deprecated function curl_share_close().',
+      'Call to deprecated function finfo_close().',
+      'Call to deprecated function imagedestroy().',
+      'Call to deprecated function xml_parser_free().',
+      'Call to deprecated method returnArgument() of class PHPUnit\Framework\TestCase: Use <code>$double->willReturnArgument()</code> instead of <code>$double->will($this->returnArgument())</code>',
+      'Call to deprecated method returnCallback() of class PHPUnit\Framework\TestCase: Use <code>$double->willReturnCallback()</code> instead of <code>$double->will($this->returnCallback())</code>',
+      'Call to deprecated method returnValue() of class PHPUnit\Framework\TestCase: Use <code>$double->willReturn()</code> instead of <code>$double->will($this->returnValue())</code>',
+      'Call to deprecated method returnValueMap() of class PHPUnit\Framework\TestCase: Use <code>$double->willReturnMap()</code> instead of <code>$double->will($this->returnValueMap())</code>',
+      'Call to deprecated method setAccessible() of class ReflectionMethod.',
+      'Call to deprecated method setAccessible() of class ReflectionProperty.',
+      'Non-standard (boolean) cast is deprecated in PHP 8.5. Use (bool) instead.',
+      'Non-standard (double) cast is deprecated in PHP 8.5. Use (float) instead.',
+      'Non-standard (integer) cast is deprecated in PHP 8.5. Use (int) instead.',
     ];
     return in_array($string, $rector_covered) ||
-      strpos($string, 'Call to deprecated method l() of class Drupal') === 0;
+      strpos($string, 'Call to deprecated method l() of class Drupal') === 0 ||
+      // PHP 8.4 implicitly nullable parameter, fixed by Rector with a nullable
+      // type. A parameter with an intersection type cannot have a default value
+      // null, so the type has no &.
+      preg_match('/^Deprecated in PHP 8\.4: Parameter #\d+ \$\w+ \([\w\\\\|]+\) is implicitly nullable via default value null\.$/D', $string) === 1;
   }
 
 }

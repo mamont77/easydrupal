@@ -2,12 +2,12 @@ name: 'reCAPTCHA'
 type: module
 description: 'Protect your website from spam and abuse while letting real people pass through with ease.'
 package: Spam control
-core_version_requirement: ^10 || ^11
+core_version_requirement: ^10 || ^11 || ^12
 configure: recaptcha.admin_settings_form
 dependencies:
   - captcha:captcha
 
-# Information added by Drupal.org packaging script on 2026-08-10
-version: '8.x-3.5'
+# Information added by Drupal.org packaging script on 2026-11-24
+version: '8.x-3.6'
 project: 'recaptcha'
-datestamp: 1786398982
+datestamp: 1795554566

@@ -9,13 +9,17 @@ use Drupal\AiBestPractices\PathSecurity;
 use Symfony\Component\Filesystem\Filesystem;
 
 /**
- * Installs thin redirect files (CLAUDE.md, GEMINI.md) at the consumer project root.
+ * Installs thin redirect files (GEMINI.md) at the consumer project root.
+ *
+ * CLAUDE.md is not one of them: Claude Code reads AGENTS.md directly. A
+ * CLAUDE.md already in the project is project-owned and is left alone, but
+ * when it does not import AGENTS.md, Claude Code reads it instead of
+ * AGENTS.md, so sync() warns.
  */
 final class AgentRedirectFiles
 {
     /** @var array<string, string> destination basename => path inside package relative to package root */
     private const FILES = [
-        'CLAUDE.md' => '.agents/CLAUDE.md',
         'GEMINI.md' => '.agents/GEMINI.md',
     ];
 
@@ -57,5 +61,32 @@ final class AgentRedirectFiles
                 $io->write(sprintf('<info>drupal/ai_best_practices: added %s</info>', $basename));
             }
         }
+
+        self::warnIfClaudeMdSkipsAgentsMd($projectRoot, $filesystem, $io);
+    }
+
+    /**
+     * Warns when a root CLAUDE.md exists without an @AGENTS.md import.
+     *
+     * Claude Code reads AGENTS.md only when there is no CLAUDE.md, so such a
+     * file silently hides this package's guidance from Claude Code.
+     */
+    private static function warnIfClaudeMdSkipsAgentsMd(string $projectRoot, Filesystem $filesystem, ?IOInterface $io): void
+    {
+        if (null === $io) {
+            return;
+        }
+
+        $claudeMd = PathSecurity::joinPaths($projectRoot, 'CLAUDE.md');
+        if (!$filesystem->exists($claudeMd) || !is_file($claudeMd)) {
+            return;
+        }
+
+        $contents = (string) file_get_contents($claudeMd);
+        if (str_contains($contents, '@AGENTS.md')) {
+            return;
+        }
+
+        $io->writeError('<warning>drupal/ai_best_practices: CLAUDE.md exists but does not import AGENTS.md, so Claude Code will not load this package\'s guidance. Add a line containing @AGENTS.md (see vendor/drupal/ai_best_practices/.agents/SETUP.md#claude-code).</warning>');
     }
 }

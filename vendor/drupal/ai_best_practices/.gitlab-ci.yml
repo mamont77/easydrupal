@@ -48,8 +48,8 @@ evals-static:
 # Scoring regression for the Eval Commons case format: verifies the shared
 # scoring core (used by run-evals.py and compare.py), that every dataset.yaml
 # loads with at least one gradable check, and that every dataset/rubric validates
-# against the vendored L1 schemas (evals/schema/). Needs PyYAML + jsonschema (kept
-# out of the pip-free evals-static job above).
+# against the L1 schemas of the ai_eval tag pinned in evals/commons_schema.py.
+# Needs PyYAML + jsonschema (kept out of the pip-free evals-static job above).
 evals-scoring:
   image: python:3.12-slim
   stage: test

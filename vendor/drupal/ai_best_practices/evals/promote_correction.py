@@ -32,8 +32,8 @@ def _qid(raw) -> str:
 
 _SNAKE = re.compile(r"^[a-z][a-z0-9_]*$")
 # Mirrors rubric.schema.json's `version` pattern. Kept in sync by hand: the
-# schema is vendored at evals/schema/ and this module must not import it (it
-# stays dependency-free, no jsonschema).
+# schema loads from ai_eval (see commons_schema.py) and this module must not
+# use it (it stays dependency-free and offline, no jsonschema).
 _VERSION = re.compile(r"^[0-9]+\.[0-9]+(\.[0-9]+)?$")
 
 

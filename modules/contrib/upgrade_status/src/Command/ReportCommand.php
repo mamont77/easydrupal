@@ -57,7 +57,7 @@ class ReportCommand extends Command {
    */
   protected function configure(): void {
     $this
-      ->addOption('groups', NULL, InputOption::VALUE_REQUIRED, 'Show only these comma-separated sections: environment, ' . implode(', ', array_keys(static::GROUPS)) . '. The Markdown summary is always shown.', '')
+      ->addOption('groups', NULL, InputOption::VALUE_REQUIRED, 'Show only these comma-separated sections: environment, commands, ' . implode(', ', array_keys(static::GROUPS)) . '. The Markdown summary is always shown.', '')
       ->addProjectFilterOptions()
       ->addOption('format', NULL, InputOption::VALUE_REQUIRED, 'Set the format: markdown, html, or csv for the projects only, one per row.', 'markdown', [
         'markdown',
@@ -76,7 +76,7 @@ class ReportCommand extends Command {
    */
   protected function execute(InputInterface $input, OutputInterface $output): int {
     $groups = $this->reportBuilder->getMarkdownGroups();
-    $sections = ['environment', ...array_keys($groups)];
+    $sections = ['environment', 'commands', ...array_keys($groups)];
     $selected = array_filter(array_map('trim', explode(',', $input->getOption('groups'))));
     if ($unknown = array_diff($selected, $sections)) {
       throw new InvalidArgumentException(sprintf('Unknown groups: %s. Use one or more of these: %s.', implode(', ', $unknown), implode(', ', $sections)));
@@ -109,6 +109,9 @@ class ReportCommand extends Command {
     }
 
     $environment = $this->environmentChecker->getChecks();
+    // The commands section lists the commands of all projects, not only of
+    // the projects in the selected groups.
+    $commands = in_array('commands', $selected) ? $this->reportBuilder->getCommands($all_projects) : NULL;
 
     if ($input->getOption('format') === 'html') {
       $next_steps = [];
@@ -117,11 +120,11 @@ class ReportCommand extends Command {
           $next_steps[] = $next_step;
         }
       }
-      $output->write($this->reportBuilder->renderReport($projects, $next_steps, in_array('environment', $selected) ? $environment : NULL, $environment['status'], [], $all_projects), FALSE, OutputInterface::OUTPUT_RAW);
+      $output->write($this->reportBuilder->renderReport($projects, $next_steps, in_array('environment', $selected) ? $environment : NULL, $environment['status'], [], $all_projects, $commands), FALSE, OutputInterface::OUTPUT_RAW);
       return self::SUCCESS;
     }
 
-    $output->writeln($this->reportBuilder->formatMarkdownReport($projects, $all_projects, $environment, $selected), OutputInterface::OUTPUT_RAW);
+    $output->writeln($this->reportBuilder->formatMarkdownReport($projects, $all_projects, $environment, $selected, $commands), OutputInterface::OUTPUT_RAW);
     return self::SUCCESS;
   }
 

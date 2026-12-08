@@ -12,8 +12,8 @@
     "passed": true
   },
   "B04": {
-    "detail": "must_contain_any: found: ['web UI', 'UI']",
-    "passed": true
+    "detail": "must_contain_any: found: ['fast-forward', 'rebase']; must_not_contain: unwanted: ['merges are blocked']",
+    "passed": false
   },
   "B05": {
     "detail": "must_contain_any: found: ['Create issue fork', 'management', 'provision']",

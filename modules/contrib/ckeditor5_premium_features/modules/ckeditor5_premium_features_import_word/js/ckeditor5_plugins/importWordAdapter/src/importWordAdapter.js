@@ -39,7 +39,7 @@ export default class importWordAdapter {
         continue;
       }
 
-      const uuid = this.uploadMediaFromBase64(image.src, format);
+      const uuid = this.uploadMediaFromBase64(image.src);
       if (uuid) {
         let drupalMedia = document.createElement('drupal-media')
         drupalMedia.setAttribute('data-entity-type', 'media');
@@ -66,12 +66,17 @@ export default class importWordAdapter {
     },  { priority:'highest'});
   }
 
-  uploadMediaFromBase64(imageContent, format) {
+  uploadMediaFromBase64(imageContent) {
+    // The URL contains the CSRF token required by the route.
+    const uploadUrl = this.editor.config.get('importWord.uploadMedia.uploadUrl');
+    if (!uploadUrl) {
+      return;
+    }
     const request = new XMLHttpRequest();
     const body = {
       image: imageContent
     }
-    request.open("POST", "/ckeditor5-premium-features/import-word/upload-media/" + format + "/", false); // `false` makes the request synchronous
+    request.open("POST", uploadUrl, false); // `false` makes the request synchronous
     request.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
     request.send(JSON.stringify(body));
     if (request.status === 200) {

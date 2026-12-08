@@ -1,0 +1,124 @@
+{
+  "skill_file": "skills/drupal-community-norms/SKILL.md",
+  "assertions": [
+    {
+      "id": "S01",
+      "description": "Skill file exists",
+      "check": "file_exists",
+      "path": "skills/drupal-community-norms/SKILL.md"
+    },
+    {
+      "id": "S02",
+      "description": "Frontmatter has required fields (name, description)",
+      "check": "agent_skill_frontmatter"
+    },
+    {
+      "id": "S03",
+      "description": "SKILL.md is mechanics-free and routes to drupal-gitlab for GitLab mechanics",
+      "check": "contains",
+      "text": "drupal-gitlab"
+    },
+    {
+      "id": "S04",
+      "description": "SKILL.md routes to drupal-drupalorg for Drupal.org platform mechanics",
+      "check": "contains",
+      "text": "drupal-drupalorg"
+    },
+    {
+      "id": "S05",
+      "description": "SKILL.md tells the agent to find where the project's issues live before acting (routing-first)",
+      "check": "contains",
+      "text": "find where the project's issues live, before anything else"
+    },
+    {
+      "id": "S06",
+      "description": "Platform-detection note appears before the norms section",
+      "check": "order",
+      "first": "Step 0",
+      "second": "## The norms"
+    },
+    {
+      "id": "S07",
+      "description": "Norm: don't @-mention/assign people unprompted",
+      "check": "contains",
+      "text": "Don't pull specific people in unprompted"
+    },
+    {
+      "id": "S08",
+      "description": "Norm: be concise",
+      "check": "contains",
+      "text": "1000 words"
+    },
+    {
+      "id": "S09",
+      "description": "Norm: don't merge/commit your own work unreviewed",
+      "check": "contains",
+      "text": "Don't merge or commit your own work unreviewed"
+    },
+    {
+      "id": "S10",
+      "description": "Norm: follow the code of conduct (broader than contribution)",
+      "check": "contains",
+      "text": "code of conduct"
+    },
+    {
+      "id": "S11",
+      "description": "SKILL.md routes to the glossary",
+      "check": "contains",
+      "text": "references/glossary.md"
+    },
+    {
+      "id": "S12",
+      "description": "SKILL.md entry point stays lean (under 150 lines)",
+      "check": "max_lines",
+      "limit": 150
+    },
+    {
+      "id": "S13",
+      "description": "references/glossary.md exists",
+      "check": "file_exists",
+      "path": "skills/drupal-community-norms/references/glossary.md"
+    },
+    {
+      "id": "S14",
+      "description": "glossary points to the canonical Drupal.org → GitLab cheatsheet instead of duplicating it",
+      "check": "contains",
+      "file": "skills/drupal-community-norms/references/glossary.md",
+      "text": "drupalorg-issues-to-gitlab-issues-cheatsheet"
+    },
+    {
+      "id": "S15",
+      "description": "glossary keeps the status vocabulary the cheatsheet omits (RTBC)",
+      "check": "contains",
+      "file": "skills/drupal-community-norms/references/glossary.md",
+      "text": "RTBC"
+    },
+    {
+      "id": "S16",
+      "description": "glossary keeps the reroll term the cheatsheet omits",
+      "check": "contains",
+      "file": "skills/drupal-community-norms/references/glossary.md",
+      "text": "reroll"
+    },
+    {
+      "id": "S17",
+      "description": "glossary keeps the interdiff term the cheatsheet omits",
+      "check": "contains",
+      "file": "skills/drupal-community-norms/references/glossary.md",
+      "text": "interdiff"
+    },
+    {
+      "id": "S18",
+      "description": "references/glossary.md stays focused (under 200 lines)",
+      "check": "max_lines",
+      "file": "skills/drupal-community-norms/references/glossary.md",
+      "limit": 200
+    },
+    {
+      "id": "S19",
+      "description": "Step 0 warns that open merge requests don't mean a project's issues moved (core)",
+      "check": "contains",
+      "text": "Open merge requests don't tell you: Drupal core has many"
+    }
+  ]
+}

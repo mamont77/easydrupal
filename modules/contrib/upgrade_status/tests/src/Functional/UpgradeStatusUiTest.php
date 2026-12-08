@@ -33,6 +33,24 @@ class UpgradeStatusUiTest extends UpgradeStatusTestBase {
     $assert_session->buttonExists('Analyze selected');
     $assert_session->buttonExists('Export selected as HTML');
 
+    // Drush 15 for Drupal 12 does not load the Drush commands of projects, so
+    // the report of a Drupal 11 site lists the commands, after the
+    // environment.
+    if ($this->getDrupalCoreMajorVersion() === 11) {
+      $assert_session->elementExists('css', 'details.upgrade-status-of-environment + details#drush[open]');
+      $assert_session->elementTextContains('css', '#drush summary', 'Drush and dr commands');
+      // The commands of Upgrade Status are for both.
+      $assert_session->elementExists('css', '#drush [data-us-commands-search^="upgrade-status:analyze "]');
+      // Some test modules with commands are not installed, so their group is
+      // there, and closed.
+      $assert_session->elementExists('css', '#drush details.us-commands__uninstalled:not([open])');
+      $assert_session->elementExists('css', '#drush [data-us-commands-toolbar][hidden] input[type="search"]');
+    }
+    else {
+      $assert_session->elementNotExists('css', '#drush');
+      $assert_session->pageTextNotContains('Drush and dr commands');
+    }
+
     // No project is analyzed yet. Custom projects are in the Not analyzed
     // group, each with a button to analyze it.
     $rows = $this->getSession()->getPage()->findAll('css', '#edit-scan tr[class*="project-"]');
@@ -106,6 +124,12 @@ class UpgradeStatusUiTest extends UpgradeStatusTestBase {
     // The summary counts the groups and links to them.
     $assert_session->elementExists('css', '.us-summary a[href="#edit-manual"]');
     $assert_session->elementExists('css', '#edit-manual');
+
+    // Only the group of projects without anything to do is collapsed.
+    $assert_session->elementExists('css', '#edit-relax .project-upgrade_status_test_13_compatible');
+    $assert_session->elementExists('css', 'details#edit-relax:not([open])');
+    $assert_session->elementExists('css', 'details#edit-manual[open]');
+    $assert_session->elementsCount('css', 'details.us-section:not([open])', 1);
 
     $next_major = $this->getDrupalCoreMajorVersion() + 1;
 

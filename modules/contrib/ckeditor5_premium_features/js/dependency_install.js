@@ -16,7 +16,10 @@
 async function performInstall(event, composerPackage) {
   disableButtons();
   event.target.classList.add('is-installing');
-  const reloadButton = event.target.closest('#ckeditor5-dependency-install-container').querySelector('.ckeditor5-dependency-install-reload-button');
+  const container = event.target.closest('#ckeditor5-dependency-install-container');
+  const reloadButton = container.querySelector('.ckeditor5-dependency-install-reload-button');
+  // Contains the CSRF token required by the route.
+  const installUrl = container.dataset.installUrl;
   const throbberMessageElement = event.target.parentElement.querySelector('.ajax-progress__message');
   let throbberMessage = throbberMessageElement ? throbberMessageElement.innerHTML : '';
   throbberMessageElement.innerHTML = throbberMessage + ' 0%';
@@ -26,15 +29,15 @@ async function performInstall(event, composerPackage) {
   const params = new URLSearchParams();
   params.append("stage", "create");
   params.append("package", composerPackage);
-  const response = await sendRequest(params);
+  const response = await sendRequest(installUrl, params);
   params.append("stage_id", response.stage_id);
   for (const stage of stages) {
     params.set("stage", stage);
     const progress = Math.floor((stages.indexOf(stage) + 1) / stages.length * 100);
     throbberMessageElement.innerHTML = throbberMessage + ' ' + progress + '%';
-    const result = await sendRequest(params);
+    const result = await sendRequest(installUrl, params);
     if (result.error) {
-      console.error('Error during installation:', result.error);
+      console.error('Error during installation:', result);
       reloadButton.click();
       enableButtons();
       return;
@@ -48,9 +51,12 @@ async function performInstall(event, composerPackage) {
   enableButtons();
 }
 
-async function sendRequest(params) {
+async function sendRequest(url, params) {
   try {
-    const response = await fetch(`/ckeditor5-premium-features/dependency-install?${params}`);
+    const response = await fetch(url, {
+      method: 'POST',
+      body: params,
+    });
     if (!response.ok) {
       throw new Error('Network response was not ok');
     }

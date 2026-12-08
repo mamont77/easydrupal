@@ -50,7 +50,7 @@ To verify the package installs from a local checkout into a disposable Composer 
 
 - **Project configuration** is `ai_best_practices.yaml` at the Composer project root. It is created from [`ai_best_practices.yaml.dist`](ai_best_practices.yaml.dist) when missing, and controls skill discovery and where merged skills land (`skills.output_directory`; **`.agents/skills`**, or **`.claude/skills`** when Claude Code is detected as the file is created).
 - **Skills** ship in this repo under [`skills/`](skills/) and in the consumer project under `vendor/drupal/ai_best_practices/skills/`. `composer drupal-ai skills-sync` merges discovered skills into `skills.output_directory` (see `ai_best_practices.yaml`; **`skills-install`** remains an alias).
-- **Agent markdown:** after autoload dump, install/update of **`drupal/ai_best_practices`** runs **`skills-sync`**, then writes or updates **`AGENTS.md`** at the project root from [`.agents/AGENTS.md.template`](.agents/AGENTS.md.template): a full copy when **`AGENTS.md`** is missing, or only the region between **`<!-- ai-best-practices:start -->`** and **`<!-- ai-best-practices:end -->`** on later updates so notes outside those markers stay intact. The plugin adds **`CLAUDE.md`** and **`GEMINI.md`** at the project root **when they are missing**; existing files are left unchanged and Composer prints a warning to align them with **`AGENTS.md`** (see [`.agents/SETUP.md`](.agents/SETUP.md)). Skip this deferred work with **`AI_BEST_PRACTICES_SKIP_PACKAGE_SYNC=1`**.
+- **Agent markdown:** after autoload dump, install/update of **`drupal/ai_best_practices`** runs **`skills-sync`**, then writes or updates **`AGENTS.md`** at the project root from [`.agents/AGENTS.md.template`](.agents/AGENTS.md.template): a full copy when **`AGENTS.md`** is missing, or only the region between **`<!-- ai-best-practices:start -->`** and **`<!-- ai-best-practices:end -->`** on later updates so notes outside those markers stay intact. The plugin adds **`GEMINI.md`** at the project root **when it is missing**; an existing file is left unchanged and Composer prints a warning to align it with **`AGENTS.md`** (see [`.agents/SETUP.md`](.agents/SETUP.md)). It does not write **`CLAUDE.md`**, because Claude Code reads **`AGENTS.md`** directly, and it leaves an existing **`CLAUDE.md`** alone (see [Claude Code](.agents/SETUP.md#claude-code)). Skip this deferred work with **`AI_BEST_PRACTICES_SKIP_PACKAGE_SYNC=1`**.
 
 This package is a **Composer plugin** with the **`drupal-ai`** script; it reads **`ai_best_practices.yaml`** (from **`ai_best_practices.yaml.dist`** when missing). It does **not** use drupal-scaffold for these files. Env vars, hooks, and contributor workflow: **[CONTRIBUTING.md](CONTRIBUTING.md)**.
 
@@ -102,18 +102,17 @@ The plugin writes these files into the project root. Installed with **`--dev`** 
 | **`ai_best_practices.yaml`** | When missing, copied from [`ai_best_practices.yaml.dist`](ai_best_practices.yaml.dist); the first time, the plugin also adds **`/ai_best_practices.yaml`** to **`.gitignore`** | **Ignore.** Local overlay on the dist file; do not commit it |
 | **`AGENTS.md`** | Full copy when missing; later only the region between the `ai-best-practices` markers is refreshed | Commit |
 | **`.agents/skills/`** (the default **`skills.output_directory`**) | Every **`skills-sync`** | Commit |
-| **`CLAUDE.md`**, **`GEMINI.md`** | Only when missing; existing files are left unchanged | Commit if your team uses those clients |
+| **`GEMINI.md`** | Only when missing; an existing file is left unchanged | Commit if your team uses Gemini CLI |
 
 **`ai_best_practices.yaml` is per developer.** It decides where *your* agent reads and writes skills, and which skills *you* exclude. On a mixed team one person points **`skills.output_directory`** at **`.claude/skills`** for Claude Code while another keeps **`.agents/skills`** for Cursor, and some people swap a shipped skill for their own with **`exclude_skills`**. A committed copy would push one person's layout onto everyone at their next **`skills-sync`**, and some hosts reject the file on deploy. The plugin therefore adds **`/ai_best_practices.yaml`** to **`.gitignore`** when it first creates the file, and each checkout gets a fresh default copy on its next `composer install`. It leaves an existing rule for the file alone, including a `!` negation, and never writes through a symlinked **`.gitignore`**. If the file is already tracked, run `git rm --cached ai_best_practices.yaml` once.
 
 **Shared agent context (default).** Commit **`AGENTS.md`**, the default skills directory, and the tool files your team uses, so teammates, CI, and hosts that install with **`--no-dev`** get the same context without running the plugin. If you point **`skills.output_directory`** somewhere else for your own tool, that directory is yours too: list it in **`.git/info/exclude`** so it stays out of commits.
 
-**Local-only agent context.** If AI tools only run on developer machines, or your deployment tooling rejects the generated files, ignore the rest of them as well. They are written by the `composer install` (or `update`) that installs the package itself, which on a fresh checkout is the first one. Later runs with **`vendor/`** already in place only recreate a missing **`ai_best_practices.yaml`**; a missing **`AGENTS.md`**, **`CLAUDE.md`**, **`GEMINI.md`** or skills directory stays missing, and `composer drupal-ai skills-sync` only restores the skills.
+**Local-only agent context.** If AI tools only run on developer machines, or your deployment tooling rejects the generated files, ignore the rest of them as well. They are written by the `composer install` (or `update`) that installs the package itself, which on a fresh checkout is the first one. Later runs with **`vendor/`** already in place only recreate a missing **`ai_best_practices.yaml`**; a missing **`AGENTS.md`**, **`GEMINI.md`** or skills directory stays missing, and `composer drupal-ai skills-sync` only restores the skills.
 
 ```gitignore
 # drupal/ai_best_practices: written when the package is installed (dev dependency)
 /AGENTS.md
-/CLAUDE.md
 /GEMINI.md
 /.agents/
 ```
@@ -128,7 +127,7 @@ With this setup:
 
 ### Uninstall
 
-`composer remove drupal/ai_best_practices` runs plugin cleanup: it removes the **`drupal-ai`** Composer script (and the legacy **`abp`** script when it pointed at this package), the **`allow-plugins`** entry for this package (and prunes empty `scripts` / `config` blocks when applicable), and deletes **`ai_best_practices.yaml`** at the project root. Back up that YAML first if you customized it. The **`/ai_best_practices.yaml`** line stays in **`.gitignore`**; remove it yourself if you like. Generated **`AGENTS.md`**, **`CLAUDE.md`**, **`GEMINI.md`**, and merged skills under your configured output directory are **not** removed automatically (project-owned). If you added your own **`post-install-cmd`** / **`post-update-cmd`** hooks that call `composer drupal-ai` (or the old `composer abp`), update or remove those yourself.
+`composer remove drupal/ai_best_practices` runs plugin cleanup: it removes the **`drupal-ai`** Composer script (and the legacy **`abp`** script when it pointed at this package), the **`allow-plugins`** entry for this package (and prunes empty `scripts` / `config` blocks when applicable), and deletes **`ai_best_practices.yaml`** at the project root. Back up that YAML first if you customized it. The **`/ai_best_practices.yaml`** line stays in **`.gitignore`**; remove it yourself if you like. Generated **`AGENTS.md`**, **`GEMINI.md`**, and merged skills under your configured output directory are **not** removed automatically (project-owned); neither is a **`CLAUDE.md`** written by an earlier release. If you added your own **`post-install-cmd`** / **`post-update-cmd`** hooks that call `composer drupal-ai` (or the old `composer abp`), update or remove those yourself.
 
 ### Commands (after install)
 
@@ -137,7 +136,7 @@ Use the Composer script:
 - `composer drupal-ai skills-sync` — sync Agent Skills from discovered sources into `skills.output_directory` (see yaml; alias: `skills-install`).
 - `composer drupal-ai skills-list` — list discovered skills (add `--format=xml` when needed).
 
-Automated installs/updates re-sync skills and refresh the managed block in **`AGENTS.md`** as described above; they do **not** overwrite existing **`CLAUDE.md`** / **`GEMINI.md`**.
+Automated installs/updates re-sync skills and refresh the managed block in **`AGENTS.md`** as described above; they do **not** overwrite an existing **`GEMINI.md`**, and they never write or change **`CLAUDE.md`**.
 
 To skip automatic registration of the **`drupal-ai`** script in the host project’s **`composer.json`**, set **`AI_BEST_PRACTICES_SKIP_COMPOSER_MUTATION=1`** or **`auto_register_composer_scripts: false`** in **`ai_best_practices.yaml`**. To skip **`skills-sync`** and **`AGENTS.md`** sync when this package is installed or updated, set **`AI_BEST_PRACTICES_SKIP_PACKAGE_SYNC=1`**.
 

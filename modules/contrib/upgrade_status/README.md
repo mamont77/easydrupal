@@ -14,7 +14,8 @@ The module provides the following key features:
 - Runs PHPStan and a set of other checks to find the compatibility issues with
  the next Drupal major version that remain: deprecated PHP APIs, hooks,
  templates, libraries, routes, services, plugin definitions, configuration,
- JavaScript and recipes, and the requirements in info and composer.json files.
+ JavaScript, recipes, Drush commands, hooks and other code that only works
+ with Drush 13, and the requirements in info and composer.json files.
 - Analyzes modules, themes, profiles and recipes, also the ones that are not
  installed, and groups the projects by next step: remove, update, analyze,
  collaborate with maintainers, fix, update requirements, or nothing to do.
@@ -22,8 +23,10 @@ The module provides the following key features:
  drupal-rector, fix now manually, or only needed after the next major version.
 - Exports the report and the results as HTML, Markdown, CSV, Code Climate JSON
  and Checkstyle XML.
-- Integrates with Drush 13 and later, and with `vendor/bin/dr` on Drupal 11.4
- and later, for command line usage and to plug into CI systems.
+- Integrates with Drush 13, and with `vendor/bin/dr` on Drupal 11.4 and later,
+ for command line usage and to plug into CI systems.
+- Lists the Drush and `dr` commands of the projects in the report for Drupal 12,
+ to review which commands work only with Drush before the update to Drush 15.
 
 For a full description of the module, visit the
 [project page](https://www.drupal.org/project/upgrade_status).
@@ -89,8 +92,9 @@ Directories that Drupal's `file_scan_ignore_directories` setting names, like
 
 ## Command line
 
-Two commands are available in Drush 13 and later, and with `vendor/bin/dr` on
-Drupal 11.4 and later.
+Two commands are available in Drush 13, and with `vendor/bin/dr` on Drupal 11.4
+and later. Drush 15 has no `drush` command, so use `vendor/bin/dr` with Drush
+15.
 
 `upgrade-status:analyze` (alias `us-a`) analyzes projects and prints the
 results:
@@ -127,7 +131,7 @@ drush upgrade-status:report --groups=environment,update --format=html
 
 | Option | Effect |
 |---|---|
-| `--groups=a,b` | Show only these sections: `environment`, `remove`, `update`, `scan`, `collaborate`, `fix-with-rector`, `fix-manually`, `update-requirements`, `compatible`. |
+| `--groups=a,b` | Show only these sections: `environment`, `commands`, `remove`, `update`, `scan`, `collaborate`, `fix-with-rector`, `fix-manually`, `update-requirements`, `compatible`. |
 | `--ignore-uninstalled`, `--ignore-contrib`, `--ignore-custom`, `--ignore-list=a,b` | Leave out projects, like for the analyze command. |
 | `--format=markdown` | `markdown`, which is the default, `html`, or `csv` for the projects only, with one row for each project. |
 
@@ -140,13 +144,16 @@ version of the site. The examples here are for a Drupal 11 site.
 | Category | Meaning |
 |---|---|
 | Fix now with rector | Removed in Drupal 12. [drupal-rector](https://www.drupal.org/project/rector) can fix it automatically. |
-| Fix now manually | Removed in Drupal 12. drupal-rector has no fix for it yet. |
+| Fix now manually | Removed in Drupal 12, or stops working with Drupal 12 without a deprecation in Drupal core, like a Drush command that only works with Drush 13. drupal-rector has no fix for it yet. |
 | Update requirements | A requirement or dependency in an info file, a composer.json file or a recipe that does not work with Drupal 12. Update these once the code is compatible. |
 | Consider contrib deprecations | A deprecated API of a contributed module or theme. It is removed in a release of that module or theme, which may or may not be required for Drupal 12. |
 | Check manually | A message without a Drupal version, like a parse error or code that could not be checked. It may not be about Drupal 12 at all. |
 | Raise core requirement and fix | In a contributed project: removed in Drupal 12, and the fix only works from a newer Drupal core version than the oldest supported one. |
 | Update core and fix | In a custom project: removed in Drupal 12, and the fix does not work on the Drupal core version of the site yet. |
-| After Drupal 12 | Removed in a later major version. A fix is not required for Drupal 12. |
+| After Drupal 12 | Removed in a later major version, like a deprecated function or syntax of PHP 8, which works until PHP 9. A fix is not required for Drupal 12. |
+
+Messages of PHPStan about best practices, like entity storage in a class
+property, are left out. That code works the same with the next major version.
 
 ## Temporary files
 

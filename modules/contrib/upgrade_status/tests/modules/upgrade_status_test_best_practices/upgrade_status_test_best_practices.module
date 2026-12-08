@@ -1,0 +1,21 @@
+<?php
+
+/**
+ * @file
+ * Support module for upgrade status module testing.
+ */
+
+use Drupal\Core\Entity\EntityInterface;
+
+/**
+ * Implements hook_entity_operation().
+ */
+function upgrade_status_test_best_practices_entity_operation(EntityInterface $entity): array {
+  return [];
+}
+
+/**
+ * Implements hook_entity_operation_alter().
+ */
+function upgrade_status_test_best_practices_entity_operation_alter(array &$operations, EntityInterface $entity): void {
+}

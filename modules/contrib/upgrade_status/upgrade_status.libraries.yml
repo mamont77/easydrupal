@@ -4,6 +4,7 @@ upgrade_status.admin:
       css/upgrade_status.admin.theme.css: {}
   js:
     js/upgrade_status.js: {}
+    js/upgrade_status.commands.js: {}
   dependencies:
     - core/drupal
     - core/drupal.announce

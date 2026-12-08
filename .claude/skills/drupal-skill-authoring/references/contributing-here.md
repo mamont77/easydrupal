@@ -14,10 +14,7 @@ installer are independent and won't remind you:
 - [ ] `skills/<name>/references/*.md` — any progressive-disclosure files.
 - [ ] `evals/<name>/static-checks.json` — at minimum a `file_exists` check and an
       `agent_skill_frontmatter` check.
-- [ ] `evals/<name>/dataset.yaml` + `rubrics.yaml` for behavioral cases. A branch
-      still carrying `evals.json` predates this format and fails CI until it is
-      converted; AGENTS.md ("Rebasing a branch that predates the Eval Commons
-      model") has the full sequence, including removing the old file. Thin to
+- [ ] `evals/<name>/dataset.yaml` + `rubrics.yaml` for behavioral cases. Thin to
       start is fine; `CONTRIBUTING.md` has the full shape.
 - [ ] `evals/<name>/README.md` — what the evals cover.
 

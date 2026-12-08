@@ -19,6 +19,8 @@ use Drupal\Core\Entity\EntityFieldManagerInterface;
 use Drupal\Core\Entity\EntityTypeBundleInfoInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
+use Drupal\Core\Render\RendererInterface;
+use Drupal\Core\Url;
 use Drupal\editor\EditorInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
@@ -45,6 +47,8 @@ class ImportWord extends CKEditor5PluginDefault implements CKEditor5PluginConfig
    *   The entity field manager.
    * @param bool $isMediaEnabled
    *   The state of Media module.
+   * @param \Drupal\Core\Render\RendererInterface $renderer
+   *   The renderer.
    * @param mixed ...$parent_arguments
    *   The parent plugin arguments.
    */
@@ -54,6 +58,7 @@ class ImportWord extends CKEditor5PluginDefault implements CKEditor5PluginConfig
     protected EntityTypeBundleInfoInterface $entityTypeBundleInfo,
     protected EntityFieldManagerInterface $entityFieldManager,
     protected bool $isMediaEnabled,
+    protected RendererInterface $renderer,
     ...$parent_arguments
   ) {
     parent::__construct(...$parent_arguments);
@@ -69,6 +74,7 @@ class ImportWord extends CKEditor5PluginDefault implements CKEditor5PluginConfig
       $container->get('entity_type.bundle.info'),
       $container->get('entity_field.manager'),
       $container->get('module_handler')->moduleExists('media'),
+      $container->get('renderer'),
       $configuration,
       $plugin_id,
       $plugin_definition,
@@ -157,6 +163,9 @@ class ImportWord extends CKEditor5PluginDefault implements CKEditor5PluginConfig
     $uploadMedia = $settings['plugins'][$this->pluginId]['upload_media'] ?? [];
     if (!empty($uploadMedia)) {
       $static_plugin_config['importWord']['uploadMedia']['enabled'] = $uploadMedia['enabled'];
+      if ($uploadMedia['enabled']) {
+        $static_plugin_config['importWord']['uploadMedia']['uploadUrl'] = $this->getUploadMediaUrl($editor);
+      }
     }
 
     if ($this->configHandler->hasConverterUrl()) {
@@ -205,6 +214,28 @@ class ImportWord extends CKEditor5PluginDefault implements CKEditor5PluginConfig
     $this->configuration['upload_media']['media_bundle'] = $mediaBundle;
     $this->configuration['upload_media']['media_field_name'] = $mediaFieldName;
     $this->configuration['upload_media']['image_destination_dir'] = $formValues['upload_media']['image_destination_dir'] ?? ImportWordMediaUploader::DEFAULT_UPLOAD_DIR;
+  }
+
+  /**
+   * Returns the media upload URL, including its CSRF token.
+   *
+   * Text editor JS settings cannot carry bubbleable metadata, so the CSRF token
+   * placeholder is replaced right away, the same way as in
+   * \Drupal\ckeditor5\Plugin\CKEditor5Plugin\DynamicPluginConfigWithCsrfTokenUrlTrait.
+   *
+   * @param \Drupal\editor\EditorInterface $editor
+   *   The editor.
+   *
+   * @return string
+   *   The upload URL.
+   */
+  private function getUploadMediaUrl(EditorInterface $editor): string {
+    $generatedUrl = Url::fromRoute('ckeditor5_premium_features_import_word', ['editor' => $editor->id()])->toString(TRUE);
+    $urlWithPlaceholder = [
+      '#plain_text' => $generatedUrl->getGeneratedUrl(),
+    ];
+    $generatedUrl->applyTo($urlWithPlaceholder);
+    return (string) $this->renderer->renderInIsolation($urlWithPlaceholder);
   }
 
   /**

@@ -2,8 +2,9 @@
 
 namespace Drupal\Tests\recaptcha\Functional;
 
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use Drupal\Component\Utility\Html;
-use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\Core\Url;
 use Drupal\Tests\BrowserTestBase;
 
@@ -14,9 +15,9 @@ use Drupal\Tests\BrowserTestBase;
  *
  * @dependencies captcha
  */
+#[Group('reCAPTCHA')]
+#[RunTestsInSeparateProcesses]
 class ReCaptchaBasicTest extends BrowserTestBase {
-
-  use StringTranslationTrait;
 
   /**
    * A normal user.
@@ -74,7 +75,7 @@ class ReCaptchaBasicTest extends BrowserTestBase {
   public function testReCaptchaAdminAccess() {
     $this->drupalLogin($this->adminUser);
     $this->drupalGet('admin/config/people/captcha/recaptcha');
-    $this->assertSession()->pageTextNotContains($this->t('Access denied'));
+    $this->assertSession()->pageTextNotContains('Access denied');
     $this->drupalLogout();
   }
 
@@ -91,20 +92,20 @@ class ReCaptchaBasicTest extends BrowserTestBase {
     $edit['recaptcha_site_key'] = '';
     $edit['recaptcha_secret_key'] = '';
     $this->drupalGet('admin/config/people/captcha/recaptcha');
-    $this->submitForm($edit, $this->t('Save configuration'));
+    $this->submitForm($edit, 'Save configuration');
 
-    $this->assertSession()->responseContains($this->t('Site key field is required.'));
-    $this->assertSession()->responseContains($this->t('Secret key field is required.'));
+    $this->assertSession()->responseContains('Site key field is required.');
+    $this->assertSession()->responseContains('Secret key field is required.');
 
     // Save form with valid values.
     $edit['recaptcha_site_key'] = $site_key;
     $edit['recaptcha_secret_key'] = $secret_key;
     $this->drupalGet('admin/config/people/captcha/recaptcha');
-    $this->submitForm($edit, $this->t('Save configuration'));
-    $this->assertSession()->responseContains($this->t('The configuration options have been saved.'));
+    $this->submitForm($edit, 'Save configuration');
+    $this->assertSession()->responseContains('The configuration options have been saved.');
 
-    $this->assertSession()->responseNotContains($this->t('Site key field is required.'));
-    $this->assertSession()->responseNotContains($this->t('Secret key field is required.'));
+    $this->assertSession()->responseNotContains('Site key field is required.');
+    $this->assertSession()->responseNotContains('Secret key field is required.');
 
     $this->drupalLogout();
   }
@@ -142,7 +143,7 @@ class ReCaptchaBasicTest extends BrowserTestBase {
     // and security key have not yet configured for reCAPTCHA. The module need
     // to fall back to math captcha.
     $this->drupalGet('user/login');
-    $this->assertSession()->responseContains($this->t('Math question'));
+    $this->assertSession()->responseContains('Math question');
 
     // Configure site key and security key to show reCAPTCHA and no fall back.
     $this->config('recaptcha.settings')->set('site_key', $site_key)->save();
@@ -203,16 +204,12 @@ class ReCaptchaBasicTest extends BrowserTestBase {
     // Check that data-size attribute does not exists.
     $this->config('recaptcha.settings')->set('widget.size', '')->save();
     $this->drupalGet('user/login');
-    $args = [':class' => 'g-recaptcha', ':size' => 'small'];
-    $element = $this->xpath('//div[@class=:class and @data-size=:size]', $args);
-    $this->assertEmpty($element, 'Tag contains no data-size attribute.');
+    $this->assertSession()->elementNotExists('xpath', '//div[@class="g-recaptcha" and @data-size="small"]');
 
     // Check that data-size attribute exists.
     $this->config('recaptcha.settings')->set('widget.size', 'small')->save();
     $this->drupalGet('user/login');
-    $args = [':class' => 'g-recaptcha', ':size' => 'small'];
-    $element = $this->xpath('//div[@class=:class and @data-size=:size]', $args);
-    $this->assertNotEmpty($element, 'Tag contains data-size attribute and value.');
+    $this->assertSession()->elementExists('xpath', '//div[@class="g-recaptcha" and @data-size="small"]');
 
     // Try to log in, which should fail.
     $edit['name'] = $this->normalUser->getAccountName();
@@ -223,9 +220,9 @@ class ReCaptchaBasicTest extends BrowserTestBase {
       ->setValue('?');
 
     $this->drupalGet('user/login');
-    $this->submitForm($edit, $this->t('Log in'));
+    $this->submitForm($edit, 'Log in');
     // Check for error message.
-    $this->assertSession()->pageTextContains($this->t('The answer you entered for the CAPTCHA was not correct.'));
+    $this->assertSession()->pageTextContains('The answer you entered for the CAPTCHA was not correct.');
 
     // And make sure that user is not logged in: check for name and password
     // fields on "?q=user".

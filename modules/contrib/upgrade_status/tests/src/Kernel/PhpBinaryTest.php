@@ -3,8 +3,10 @@
 namespace Drupal\Tests\upgrade_status\Kernel;
 
 use Drupal\KernelTests\KernelTestBase;
+use Drupal\upgrade_status\PhpStanAnalyzer;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
+use Symfony\Component\Process\PhpExecutableFinder;
 
 /**
  * Tests finding the PHP binary that runs PHPStan.
@@ -57,6 +59,48 @@ final class PhpBinaryTest extends KernelTestBase {
     }
     catch (\Exception $e) {
       $this->assertSame("The PHP binary $not_php is not a working PHP command line binary. Set \$settings['upgrade_status_php_binary'] in settings.php to the PHP command line binary, like /usr/bin/php.", $e->getMessage());
+    }
+  }
+
+  /**
+   * Tests the message when the PHP binary is not found.
+   */
+  public function testPhpBinaryNotFound(): void {
+    // On the command line, Symfony always finds the binary that runs the
+    // tests. On a web server, Symfony returns an empty string when nothing is
+    // found, and FALSE for a wrong PHP_BINARY or PHP_PATH environment
+    // variable.
+    foreach (['', FALSE] as $result) {
+      $finder = new class($result) extends PhpExecutableFinder {
+
+        public function __construct(private readonly string|false $result) {
+          parent::__construct();
+        }
+
+        /**
+         * {@inheritdoc}
+         */
+        public function find(bool $includeArgs = TRUE): string|false {
+          return $this->result;
+        }
+
+      };
+      $analyzer = new PhpStanAnalyzer(
+        $this->container->get('logger.channel.upgrade_status'),
+        $this->container->get('file_system'),
+        $this->container->get('extension.list.module'),
+        $this->container->get('cache.default'),
+        $this->container->get('upgrade_status.file_finder'),
+        $finder,
+      );
+      $method = new \ReflectionMethod($analyzer, 'findPhpPath');
+      try {
+        $method->invoke($analyzer);
+        $this->fail('No exception for a PHP binary that was not found.');
+      }
+      catch (\Exception $e) {
+        $this->assertSame("The PHP binary was not found. Set \$settings['upgrade_status_php_binary'] in settings.php to the PHP command line binary, like /usr/bin/php.", $e->getMessage());
+      }
     }
   }
 

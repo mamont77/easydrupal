@@ -85,7 +85,7 @@ distribution-channel:
     js/ckeditor5_distribution_channel.js: { }
 
 dependency-install:
-  version: 20250429
+  version: 20261202
   js:
     js/dependency_install.js: { }
   css:

@@ -247,7 +247,7 @@ final class ComposerProjectSynchronizer
     }
 
     /**
-     * Runs skills-sync via the console application, then AGENTS.md + CLAUDE/GEMINI sync in-process.
+     * Runs skills-sync via the console application, then AGENTS.md + GEMINI.md sync in-process.
      */
     public static function runSyncCli(IOInterface $io): int
     {

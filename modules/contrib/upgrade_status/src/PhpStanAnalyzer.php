@@ -91,6 +91,8 @@ final class PhpStanAnalyzer {
    *   The default cache bin.
    * @param \Drupal\upgrade_status\FileFinder $fileFinder
    *   The file finder.
+   * @param \Symfony\Component\Process\PhpExecutableFinder $phpExecutableFinder
+   *   Finds the PHP binary, if it is not set in settings.php.
    */
   public function __construct(
     private readonly LoggerInterface $logger,
@@ -98,6 +100,7 @@ final class PhpStanAnalyzer {
     private readonly ModuleExtensionList $moduleExtensionList,
     private readonly CacheBackendInterface $cache,
     private readonly FileFinder $fileFinder,
+    private readonly PhpExecutableFinder $phpExecutableFinder = new PhpExecutableFinder(),
   ) {}
 
   /**
@@ -198,8 +201,9 @@ final class PhpStanAnalyzer {
     $binary = Settings::get('upgrade_status_php_binary');
     $from_settings = !empty($binary);
     if (!$from_settings) {
-      $binary = (new PhpExecutableFinder())->find(FALSE);
-      if ($binary === FALSE) {
+      // When nothing is found, Symfony returns an empty string, not FALSE.
+      $binary = $this->phpExecutableFinder->find(FALSE);
+      if (!$binary) {
         throw new \Exception('The PHP binary was not found. ' . $help);
       }
     }

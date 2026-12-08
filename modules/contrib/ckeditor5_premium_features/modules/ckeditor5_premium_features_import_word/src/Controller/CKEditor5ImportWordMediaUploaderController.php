@@ -63,8 +63,8 @@ class CKEditor5ImportWordMediaUploaderController extends ControllerBase {
   public function upload(Request $request) {
     $editor = $request->attributes->get('editor');
     $content = JSON::decode($request->getContent());
-    $base64Data = $content['image'] ?? NULL;
-    if (!$base64Data) {
+    $base64Data = is_array($content) ? ($content['image'] ?? NULL) : NULL;
+    if (!$base64Data || !is_string($base64Data)) {
       return new JsonResponse(['error' => 'Wrong base64 data provided'], 400);
     }
     try {

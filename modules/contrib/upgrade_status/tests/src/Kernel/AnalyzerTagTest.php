@@ -7,6 +7,7 @@ use Drupal\Core\Extension\Extension;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\upgrade_status\AnalyzerInterface;
 use Drupal\upgrade_status\ConfigSchemaDeprecationAnalyzer;
+use Drupal\upgrade_status\DrushDeprecationAnalyzer;
 use Drupal\upgrade_status\ExtensionMetadataDeprecationAnalyzer;
 use Drupal\upgrade_status\FetchModeDeprecationAnalyzer;
 use Drupal\upgrade_status\HookDeprecationAnalyzer;
@@ -67,6 +68,7 @@ final class AnalyzerTagTest extends KernelTestBase {
       // The analyzer that this test adds with a priority of 65.
       FetchModeDeprecationAnalyzer::class,
       RecipeDeprecationAnalyzer::class,
+      DrushDeprecationAnalyzer::class,
       FetchModeDeprecationAnalyzer::class,
       ServiceDeprecationAnalyzer::class,
       TemplateDeprecationAnalyzer::class,

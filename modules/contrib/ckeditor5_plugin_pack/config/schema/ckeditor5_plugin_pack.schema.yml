@@ -8,3 +8,6 @@ ckeditor5_plugin_pack.settings:
     block_cdn:
       type: boolean
       label: 'Block CDN'
+    allow_html_embed:
+      type: boolean
+      label: 'Allow HTML embed module installation'

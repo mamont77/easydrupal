@@ -49,7 +49,6 @@
   --us-cat-requirements: #7cc4a4;
   --us-cat-relax: #068260;
 
-  max-width: 1280px;
   color: var(--us-text);
 }
 
@@ -813,6 +812,9 @@
   align-items: center;
   gap: 8px 16px;
 }
+.upgrade-status .us-tiles-container {
+  container-type: inline-size;
+}
 .upgrade-status .us-tiles {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
@@ -821,10 +823,23 @@
   padding: 0;
   list-style: none;
 }
+/* There are six counters, so four or five in a row would leave an uneven last
+   row. */
+@container (min-width: 992px) {
+  .upgrade-status .us-tiles {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@container (min-width: 1600px) {
+  .upgrade-status .us-tiles {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
 .upgrade-status .us-tile {
   display: grid;
   grid-template-columns: 28px 1fr;
   gap: 2px 12px;
+  align-content: start;
   margin: 0;
   padding: 16px 20px;
   border: 1px solid var(--us-border);
@@ -951,6 +966,171 @@
   align-items: center;
   gap: 6px;
   min-height: 44px;
+}
+
+/* The section with the Drush and dr commands of the projects. */
+.upgrade-status .us-commands {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+/* The script hides commands, projects and the toolbar with this attribute,
+   also where a rule below sets the display. */
+.upgrade-status .us-commands [hidden] {
+  display: none;
+}
+.upgrade-status .us-commands .us-description {
+  max-width: 100ch;
+  margin: 0;
+}
+.upgrade-status .us-commands__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 24px;
+}
+.upgrade-status .us-commands__filter {
+  display: flex;
+  flex: 0 1 360px;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--us-text-soft);
+  font-size: 12px;
+  font-weight: 600;
+  gap: 4px;
+}
+.upgrade-status .us-commands__filter-field {
+  position: relative;
+  display: block;
+}
+.upgrade-status .us-commands__filter-field .us-icon {
+  position: absolute;
+  inset-block-start: 14px;
+  inset-inline-start: 12px;
+  pointer-events: none;
+}
+.upgrade-status .us-commands__filter-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding-block: 0;
+  padding-inline: 36px 12px;
+  color: var(--us-text);
+  border: 1px solid var(--input-border-color, #8e929c);
+  border-radius: 4px;
+  background: var(--us-surface);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+}
+.upgrade-status .us-commands__toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 13px;
+  gap: 8px;
+}
+.upgrade-status .us-commands__toggle input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--us-link);
+}
+.upgrade-status .us-commands__filter-input:focus-visible,
+.upgrade-status .us-commands__toggle input:focus-visible,
+.upgrade-status .us-commands__uninstalled > summary:focus-visible {
+  outline: 3px solid var(--us-focus);
+  outline-offset: 2px;
+}
+.upgrade-status .us-commands__projects,
+.upgrade-status .us-commands__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.upgrade-status .us-commands__projects {
+  border-block-start: 1px solid var(--us-rule);
+}
+.upgrade-status .us-commands__project {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 14px 0;
+  border-block-end: 1px solid var(--us-rule);
+  font-size: 14px;
+  line-height: 20px;
+  gap: 8px 24px;
+}
+.upgrade-status .us-commands__project-info {
+  display: flex;
+  flex: 1 1 180px;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  gap: 4px;
+}
+.upgrade-status .us-commands__list {
+  display: grid;
+  flex: 999 1 520px;
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  align-content: start;
+  min-width: 0;
+  gap: 10px 24px;
+}
+.upgrade-status .us-commands__command {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  margin: 0;
+  gap: 2px;
+}
+.upgrade-status .us-commands__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+/* Remove the margin that admin themes add to code elements. */
+.upgrade-status .us-commands__name code {
+  margin: 0;
+  padding: 2px 6px;
+  font-size: 13px;
+}
+/* Long names and aliases wrap without a hyphen. An added hyphen would look
+   like a part of the command name. */
+.upgrade-status .us-commands__meta {
+  overflow-wrap: anywhere;
+  hyphens: none;
+  color: var(--us-text-soft);
+  font-size: 12px;
+  line-height: 16px;
+}
+.upgrade-status .us-commands__uninstalled > summary {
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 44px;
+}
+.upgrade-status .us-commands__heading {
+  margin: 8px 0;
+  color: var(--us-text-soft);
+  font-size: 13px;
+  font-weight: 600;
+}
+.upgrade-status .us-commands__no-match {
+  margin: 0;
+  color: var(--us-text-soft);
+  font-size: 14px;
+}
+.upgrade-status .us-commands__note {
+  max-width: 100ch;
+  margin: 0;
+  color: var(--us-text-soft);
+  font-size: 12px;
 }
 
 @media (max-width: 600px) {

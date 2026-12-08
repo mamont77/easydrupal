@@ -53,9 +53,9 @@ Does an issue fork exist yet?
 
 - Mark the MR **Draft** while still working, **Ready** when it needs review — this maps to the Needs Work / Needs Review issue states. → `references/issues.md`
 - CI fires on push events only; re-run it by pushing a commit. → `references/ci-cd.md`
-- Merges go through the GitLab web UI — API/CLI merges are blocked on git.drupalcode.org. → `references/merge-requests.md`
+- Merging is a maintainer's decision. API and CLI merges work, but agents only merge when the human explicitly asks. → `references/merge-requests.md`
 
 ## See also
 
-- Old-workflow vocabulary (patch, RTBC, reroll, interdiff): `references/migration.md`
+- Old-workflow vocabulary (patch, RTBC, reroll, interdiff) and shared etiquette: the `drupal-community-norms` skill
 - Origin: #3588932 (skillify the contribution workflow) and #3588913 (happy-path sequence)

@@ -61,7 +61,5 @@ requires it.
 
 **What to commit:** Add the skills output directory and `AGENTS.md` to version control so all
 team members and CI environments share the same AI context. Also commit
-tool-specific files such as `CLAUDE.md` and `GEMINI.md` if your team uses those
-clients.
-
+tool-specific files such as `GEMINI.md` if your team uses those clients.
 <!-- ai-best-practices:end -->

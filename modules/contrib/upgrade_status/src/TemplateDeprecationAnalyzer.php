@@ -320,7 +320,7 @@ final class TemplateDeprecationAnalyzer implements AnalyzerInterface {
       return [];
     }
     try {
-      $tokens = \PhpToken::tokenize($code);
+      $tokens = BackwardsCompatibleFallback::removeFallbacks(\PhpToken::tokenize($code));
     }
     catch (\ParseError $e) {
       return [];

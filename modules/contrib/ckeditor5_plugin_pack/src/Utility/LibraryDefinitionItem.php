@@ -68,16 +68,16 @@ class LibraryDefinitionItem {
    *   The name of the library file without extension.
    */
   public function addRemoteJs(string $name): void {
-    $file_names = ["{$this->baseDirectory}{$name}/{$name}.js"];
+    $files_with_langcodes = ["{$this->baseDirectory}{$name}/{$name}.js" => NULL];
 
-    if (!in_array($name, $this::UNTRANSLATABLE_PLUGINS) && \Drupal::moduleHandler()->moduleExists('language')) {
+    if (!in_array($name, $this::UNTRANSLATABLE_PLUGINS, TRUE) && \Drupal::moduleHandler()->moduleExists('language')) {
       $languages = $this->getAvailableTranslations();
       foreach ($languages as $language) {
-        $file_names[] = "{$this->baseDirectory}{$name}/translations/{$language}.js";
+        $files_with_langcodes["{$this->baseDirectory}{$name}/translations/{$language}.js"] = $language;
       }
     }
 
-    foreach ($file_names as $file_name) {
+    foreach ($files_with_langcodes as $file_name => $langcode) {
       $this->jsData[$file_name] = [
         'type' => 'external',
         'minified' => 'true',
@@ -85,6 +85,11 @@ class LibraryDefinitionItem {
           'crossorigin' => 'anonymous',
         ],
       ];
+      if ($langcode !== NULL) {
+        // Allows the core CKEditor 5 hook_js_alter() implementation to drop
+        // translation files that do not match the current page language.
+        $this->jsData[$file_name]['ckeditor5_langcode'] = $langcode;
+      }
     }
 
   }
@@ -96,19 +101,31 @@ class LibraryDefinitionItem {
    *   The name of the library file without extension.
    */
   public function addLocalJs(string $name): void {
-    $file_names = ["{$this->baseDirectory}{$name}/{$name}.js"];
-    $langcode = \Drupal::languageManager()->getCurrentLanguage()->getId();
-    $translations_path = "{$this->baseDirectory}{$name}/translations/";
-    $translations_location = $translations_path . $langcode . '.js';
-    if (file_exists(DRUPAL_ROOT . $translations_location)) {
-      $file_names[] = $translations_location;
+    $this->jsData["{$this->baseDirectory}{$name}/{$name}.js"] = [
+      'group' => JS_LIBRARY,
+      'type' => 'file',
+      'minified' => TRUE,
+    ];
+
+    // Core sets the editor UI language only when the locale module is enabled.
+    if (in_array($name, $this::UNTRANSLATABLE_PLUGINS, TRUE) || !\Drupal::moduleHandler()->moduleExists('locale')) {
+      return;
     }
 
-    foreach ($file_names as $file_name) {
-      $this->jsData[$file_name] = [
+    // Library definitions are cached per theme, not per language, so all
+    // translation files are registered here. Each one is tagged with the
+    // "ckeditor5_langcode" key, which makes the core CKEditor 5 hook_js_alter()
+    // implementation keep only the file matching the current page language.
+    $translations_path = "{$this->baseDirectory}{$name}/translations/";
+    $translation_files = glob(DRUPAL_ROOT . $translations_path . '*.js') ?: [];
+    foreach ($translation_files as $translation_file) {
+      $langcode = basename($translation_file, '.js');
+      $this->jsData[$translations_path . $langcode . '.js'] = [
         'group' => JS_LIBRARY,
         'type' => 'file',
         'minified' => TRUE,
+        'preprocess' => TRUE,
+        'ckeditor5_langcode' => $langcode,
       ];
     }
   }

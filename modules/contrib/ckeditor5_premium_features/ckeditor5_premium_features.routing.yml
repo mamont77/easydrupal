@@ -59,8 +59,10 @@ ckeditor5_premium_features.dependency_install:
   defaults:
     _title: 'Dependency install'
     _controller: '\Drupal\ckeditor5_premium_features\Controller\InstallerController::install'
+  methods: [POST]
   requirements:
     _permission: 'administer modules'
+    _csrf_token: 'TRUE'
 
 ckeditor5_premium_features.caption_filter:
   path: '/ck5/api/caption-filter'

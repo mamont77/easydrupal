@@ -41,25 +41,6 @@ consumers automatically. There is no separate step to register a skill in
 `.agents/AGENTS.md.template`. For the full project workflow, see the
 `drupal-skill-authoring` skill (`references/contributing-here.md`).
 
-## Rebasing a branch that predates the Eval Commons model
-
-#3588958 replaced the flat `evals.json` with `dataset.yaml` + `rubrics.yaml`.
-If your branch still has an `evals.json`, CI fails with a layout error and the
-behavioral cases would not run after merge. Convert it, one command per suite:
-
-```bash
-python3 evals/_migrate_to_commons.py --skill <name> --write
-git rm evals/<name>/evals.json
-```
-
-The mapping is mechanical and preserves grading exactly (`prompt` becomes
-`input`, `expected_output` becomes `criteria`, `must_contain_any` /
-`must_not_contain` become rubric checks with `scoring.combine: all_pass`), and
-the output is validated against the vendored schemas before it is written.
-
-Needs `pip install pyyaml jsonschema`; the `--static` path is deliberately
-pip-free, so a contributor who has only run static checks will not have them.
-
 ## Running evals locally
 
 ```bash
@@ -102,7 +83,9 @@ Inspect runner) need extras — install with
 - `static-checks.json` — structural assertions (CI-safe, no API calls, no pip deps)
 - `dataset.yaml` + `rubrics.yaml` — behavioral cases in the Eval Commons dataset
   model (questions + per-case rubrics). Graded by `evals/scoring.py`, the shared
-  scoring core used by both `run-evals.py` and `compare.py`.
+  scoring core used by both `run-evals.py` and `compare.py`. They must match
+  the schemas of the ai_eval tag in `evals/commons_schema.py`
+  (`python3 evals/test_scoring.py` checks). New fields go to ai_eval first.
 - `README.md` — human-readable description of what the evals cover
 
 ## Corrections format
@@ -188,9 +171,14 @@ Opening the MR is a cross-project (fork→upstream) operation that `glab mr crea
 **cannot** do — use the REST API with an explicit `target_project_id`. See
 `skills/drupal-gitlab/references/merge-requests.md` for the exact call.
 
-**Merges and pipeline triggers via the API are blocked** on git.drupalcode.org
-at the infrastructure level. `glab mr merge` and `glab ci run` will not work.
-All merges go through the GitLab web UI; pipelines fire on push events only.
+**Starting pipelines via the API is blocked** on git.drupalcode.org at the
+infrastructure level: `glab ci run` and `POST /projects/:id/pipeline` redirect
+to `drupal.org/git-error`. Pipelines fire on push events. Retrying a single job
+(`POST /projects/:id/jobs/:id/retry`) works. **Merging via the API works** for
+anyone with merge rights. Use `glab mr merge`, which requests auto-merge; a
+bare `PUT …/merge_requests/:iid/merge` can return 405 even on a mergeable MR,
+so retry it with `merge_when_pipeline_succeeds=true`. Agents only merge when
+the human explicitly asks them to merge that MR.
 
 **Linking MRs to issues:** put `Closes #N` in the MR description. GitLab wires
 both sides automatically — the issue gets a "Development" widget showing the MR,

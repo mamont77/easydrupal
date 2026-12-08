@@ -124,7 +124,7 @@ final class PluginDefinitionDeprecationAnalyzer implements AnalyzerInterface {
       return [];
     }
     try {
-      $tokens = array_values(array_filter(
+      $tokens = BackwardsCompatibleFallback::removeFallbacks(array_filter(
         \PhpToken::tokenize($code),
         static fn (\PhpToken $token): bool => !$token->isIgnorable(),
       ));

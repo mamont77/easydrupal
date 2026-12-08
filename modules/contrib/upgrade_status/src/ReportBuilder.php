@@ -3,6 +3,8 @@
 namespace Drupal\upgrade_status;
 
 use Drupal\Component\Datetime\TimeInterface;
+use Drupal\Component\Gettext\PoItem;
+use Drupal\Component\Render\PlainTextOutput;
 use Drupal\Component\Utility\Html;
 use Drupal\Core\Datetime\DateFormatterInterface;
 use Drupal\Core\Extension\Extension;
@@ -10,6 +12,7 @@ use Drupal\Core\Link;
 use Drupal\Core\Render\Markup;
 use Drupal\Core\Render\RendererInterface;
 use Drupal\Core\State\StateInterface;
+use Drupal\Core\StringTranslation\PluralTranslatableMarkup;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Url;
@@ -42,6 +45,8 @@ final class ReportBuilder {
    *   The tool update checker.
    * @param \Drupal\Component\Datetime\TimeInterface $time
    *   The time service.
+   * @param \Drupal\upgrade_status\CommandFinder $commandFinder
+   *   The command finder.
    */
   public function __construct(
     private readonly ProjectCollector $projectCollector,
@@ -51,6 +56,7 @@ final class ReportBuilder {
     private readonly ScanResultFormatter $resultFormatter,
     private readonly ToolUpdateChecker $toolUpdateChecker,
     private readonly TimeInterface $time,
+    private readonly CommandFinder $commandFinder,
   ) {}
 
   /**
@@ -807,6 +813,321 @@ final class ReportBuilder {
   }
 
   /**
+   * Gets the Drush and dr commands of projects, for the report.
+   *
+   * Drupal 12 needs Drush 15, which does not load the Drush commands of
+   * projects. So the commands are for the report of a site on Drupal 11.
+   *
+   * @param \Drupal\Core\Extension\Extension[] $projects
+   *   Projects from ProjectCollector::collectProjects(), keyed by name.
+   *
+   * @return array|null
+   *   NULL when the next major version is not Drupal 12 or no project has
+   *   commands. Otherwise an array with these keys:
+   *   - installed: The projects with commands in installed modules, from
+   *     CommandFinder::findProjectCommands().
+   *   - uninstalled: The projects with commands in modules that are not
+   *     installed, from the same.
+   *   - drush: Whether Drush is detected on the site. Without Drush, the
+   *     commands only matter if the site uses Drush in a way that is not
+   *     detected.
+   */
+  public function getCommands(array $projects): ?array {
+    if (ProjectCollector::getDrupalCoreMajorVersion() !== 11) {
+      return NULL;
+    }
+    $commands = $this->commandFinder->findProjectCommands($projects);
+    if (!$commands['installed'] && !$commands['uninstalled']) {
+      return NULL;
+    }
+    return $commands + ['drush' => EnvironmentChecker::isDrushInstalled()];
+  }
+
+  /**
+   * Counts commands for the summary of the commands section.
+   *
+   * @param array $commands
+   *   The commands from CommandFinder::findProjectCommands().
+   *
+   * @return array{stop: int, stop_projects: int, installed: int, uninstalled: int}
+   *   The number of commands in installed modules that only work with Drush,
+   *   the number of projects with those, the number of commands in installed
+   *   modules and the number of commands in modules that are not installed.
+   */
+  public static function countCommands(array $commands): array {
+    $counts = ['stop' => 0, 'stop_projects' => 0, 'installed' => 0, 'uninstalled' => 0];
+    foreach (['installed', 'uninstalled'] as $group) {
+      foreach ($commands[$group] as $project) {
+        $counts[$group] += count($project['commands']);
+        if ($group === 'installed') {
+          $stop = count(array_filter($project['commands'], static fn (array $command): bool => $command['tool'] === CommandFinder::DRUSH));
+          $counts['stop'] += $stop;
+          $counts['stop_projects'] += (int) ($stop > 0);
+        }
+      }
+    }
+    return $counts;
+  }
+
+  /**
+   * Gets the texts of the commands section that all formats use.
+   *
+   * @param array $counts
+   *   The counts from ::countCommands().
+   * @param bool $drush
+   *   Whether Drush is detected on the site.
+   *
+   * @return array{title: \Stringable, pill: \Stringable, variant: string, summary: string, description: \Stringable, uninstalled: \Stringable, note: \Stringable}
+   *   The title, the count for the pill, the variant of the pill, the summary
+   *   line as plain text, the description, the heading of the modules that
+   *   are not installed and the note.
+   */
+  protected function getCommandTexts(array $counts, bool $drush): array {
+    $summary = [];
+    if ($counts['stop']) {
+      // Without Drush detected, the commands only break if the site uses
+      // Drush after all, so the summary starts with that condition.
+      if (!$drush) {
+        $summary[] = $this->t('Drush was not detected on this site. In case you use Drush:');
+      }
+      $summary[] = $this->formatPlural($counts['stop'], '1 command in @projects works only with Drush, and stops working with Drush 15.', '@count commands in @projects work only with Drush, and stop working with Drush 15.', [
+        '@projects' => $this->formatPlural($counts['stop_projects'], '1 installed project', '@count installed projects'),
+      ]);
+      $pill = $drush ?
+        $this->formatPlural($counts['stop'], '1 stops working', '@count stop working') :
+        $this->formatPlural($counts['stop'], '1 only for Drush', '@count only for Drush');
+    }
+    else {
+      $summary[] = $counts['installed'] ? $this->t('All commands in installed modules work with dr.') : $this->t('Installed modules have no commands.');
+      $pill = $this->t('None stop working');
+    }
+    if ($counts['uninstalled']) {
+      $summary[] = $counts['installed'] ?
+        $this->formatPlural($counts['uninstalled'], '1 more is in a module that is not installed.', '@count more are in modules that are not installed.') :
+        $this->formatPlural($counts['uninstalled'], '1 command is in a module that is not installed.', '@count commands are in modules that are not installed.');
+    }
+    return [
+      'title' => $this->t('Drush and dr commands'),
+      'pill' => $pill,
+      'variant' => $counts['stop'] ? ($drush ? 'warning' : 'neutral') : 'ok',
+      'summary' => implode(' ', $summary),
+      'description' => $this->t('Drush 13 does not work with Drupal 12. <a href=":drush15">Drush 15</a> does, but has no <code>drush</code> command: all commands run with <code>dr</code> from Drupal core, and the commands that projects have only for Drush are not loaded. Check whether your scripts use any of these, also by alias. Maintainers can follow the <a href=":guide">guide to move commands to dr</a>.', [
+        ':drush15' => 'https://weitzman.github.io/blog/drush-15',
+        ':guide' => 'https://www.drupal.org/docs/develop/drupal-apis/command-line-interface-cli-api/drush-command-porting-guide-to-the-new-dr-drupal-core-cli',
+      ]),
+      'uninstalled' => $this->t('In modules that are not installed'),
+      'note' => $this->t('Commands are read from the code, including modules that are not installed. Commands that are part of Drush or Drupal core are not listed. A newer release of a project may have more commands for <code>dr</code>.'),
+    ];
+  }
+
+  /**
+   * Gets the plural forms of a text, for a script that fills in the number.
+   *
+   * The script of the commands section also runs in the HTML export, which
+   * has no Drupal.formatPlural().
+   *
+   * @param \Drupal\Core\StringTranslation\PluralTranslatableMarkup $text
+   *   The text, from ::formatPlural() with any number.
+   * @param int $max
+   *   The largest number that the script fills in.
+   *
+   * @return string
+   *   JSON with these keys:
+   *   - forms: The forms of the text in the language of the page as plain
+   *     text, with @count for the number.
+   *   - index: The index of the form for each number from 0 to $max.
+   */
+  protected function getPluralForms(PluralTranslatableMarkup $text, int $max): string {
+    $translated = $this->getStringTranslation()->translateString($text);
+    $forms = explode(PoItem::DELIMITER, $translated);
+    $index = [];
+    for ($count = 0; $count <= $max; $count++) {
+      $rendered = (string) PluralTranslatableMarkup::createFromTranslatedString($count, $translated, [], $text->getOptions());
+      $index[$count] = count($forms) - 1;
+      foreach ($forms as $key => $form) {
+        if (strtr($form, ['@count' => $count]) === $rendered) {
+          $index[$count] = $key;
+          break;
+        }
+      }
+    }
+    return (string) json_encode(['forms' => array_map(PlainTextOutput::renderFromHtml(...), $forms), 'index' => $index]);
+  }
+
+  /**
+   * Describes the commands of a group of projects, for all formats.
+   *
+   * @param array $projects
+   *   The projects of one of the groups from
+   *   CommandFinder::findProjectCommands().
+   * @param bool $installed
+   *   Whether this is the group of the installed modules.
+   *
+   * @return array
+   *   The projects, each an array with these keys:
+   *   - name: The name of the project.
+   *   - machine_name: The machine name of the project.
+   *   - count: The number of commands, as text.
+   *   - filtered: The same as plain text, with @matched for the number of
+   *     commands that match the filter.
+   *   - status: Which modules of the project are not installed, or NULL.
+   *   - pill: The label and the variant of the tools that all commands of the
+   *     project work with, or NULL when the commands differ.
+   *   - commands: The commands, each an array with the name, the pill if the
+   *     project has none, the lines with the aliases and the modules, and
+   *     the text to search in.
+   */
+  protected function describeCommands(array $projects, bool $installed): array {
+    $pills = [
+      CommandFinder::DRUSH => ['label' => $this->t('Only Drush'), 'variant' => 'warning'],
+      CommandFinder::DR => ['label' => $this->t('Only dr'), 'variant' => 'neutral'],
+      CommandFinder::BOTH => ['label' => $this->t('Drush and dr'), 'variant' => 'ok'],
+    ];
+    $list = static fn (array $aliases): Markup => Markup::create('<span class="us-mono">' . Html::escape(implode(', ', $aliases)) . '</span>');
+    $items = [];
+    foreach ($projects as $machine_name => $project) {
+      $count = count($project['commands']);
+      $item = [
+        'name' => $project['name'],
+        'machine_name' => $machine_name,
+        'count' => $this->formatPlural($count, '1 command', '@count commands'),
+        'filtered' => PlainTextOutput::renderFromHtml($this->formatPlural($count, '@matched of 1 command', '@matched of @count commands', ['@matched' => '@matched'])),
+        'status' => NULL,
+        'pill' => $project['tool'] ? $pills[$project['tool']] : NULL,
+        'commands' => [],
+      ];
+      if (!$installed) {
+        $item['status'] = $project['installed'] ? $this->t('Submodules not installed') : $this->t('Not installed');
+      }
+      foreach ($project['commands'] as $name => $command) {
+        $lines = [];
+        $aliases = $command['tool'] === CommandFinder::DR ? $command['dr_aliases'] : $command['aliases'];
+        if ($aliases) {
+          $lines[] = $this->formatPlural(count($aliases), 'Alias: @aliases', 'Aliases: @aliases', ['@aliases' => $list($aliases)]);
+        }
+        // List the dr aliases when they differ from the Drush aliases: a
+        // script that uses an alias only Drush has breaks with dr.
+        if ($command['tool'] === CommandFinder::BOTH && (array_diff($aliases, $command['dr_aliases']) || array_diff($command['dr_aliases'], $aliases))) {
+          $lines[] = $command['dr_aliases'] ?
+            $this->formatPlural(count($command['dr_aliases']), 'dr alias: @aliases', 'dr aliases: @aliases', ['@aliases' => $list($command['dr_aliases'])]) :
+            $this->t('No aliases for dr');
+        }
+        if ($command['modules']) {
+          $lines[] = $this->formatPlural(count($command['modules']), 'In the @modules module', 'In the @modules modules', ['@modules' => implode(', ', $command['modules'])]);
+        }
+        $item['commands'][] = [
+          'name' => $name,
+          'pill' => $project['tool'] ? NULL : $pills[$command['tool']],
+          'lines' => $lines,
+          'search' => mb_strtolower(implode(' ', [$name, ...$command['aliases'], ...$command['dr_aliases']])),
+        ];
+      }
+      $items[] = $item;
+    }
+    return $items;
+  }
+
+  /**
+   * Builds the section of the Drush and dr commands of the projects.
+   *
+   * @param array $commands
+   *   The commands from ::getCommands().
+   *
+   * @return array
+   *   A details element with the commands by project, closed when Drush is
+   *   not detected. Without JavaScript the commands of modules that are not
+   *   installed are in a details element. The script turns that into a
+   *   checkbox and adds the filter.
+   */
+  public function buildCommandSection(array $commands): array {
+    $counts = self::countCommands($commands);
+    $texts = $this->getCommandTexts($counts, $commands['drush']);
+    $installed = $this->describeCommands($commands['installed'], TRUE);
+    $uninstalled = $this->describeCommands($commands['uninstalled'], FALSE);
+    // The first listed command is the example in the placeholder of the
+    // filter.
+    $example = ($installed ?: $uninstalled)[0]['commands'][0]['name'];
+    return [
+      '#type' => 'details',
+      '#id' => 'drush',
+      '#title' => $this->buildSectionTitle('', $texts['title'], $texts['pill'], $texts['summary'], $texts['variant']),
+      // Closed when Drush is not detected, because then the site most likely
+      // does not use Drush.
+      '#open' => $commands['drush'],
+      '#attributes' => ['class' => ['us-section', 'upgrade-status-of-commands']],
+      'commands' => [
+        '#theme' => 'upgrade_status_commands',
+        '#description' => $texts['description'],
+        '#icon' => Icon::render('magnifying-glass', 16),
+        '#placeholder' => PlainTextOutput::renderFromHtml($this->t('For example @command', ['@command' => $example])),
+        '#toggle' => $this->formatPlural($counts['uninstalled'], 'Show 1 command in a module that is not installed', 'Show @count commands in modules that are not installed'),
+        '#installed' => $installed,
+        '#uninstalled' => $uninstalled,
+        '#uninstalled_heading' => $texts['uninstalled'],
+        '#note' => $texts['note'],
+        // Plain text with placeholders: the script fills in @query and the
+        // counts in the browser.
+        '#texts' => [
+          'no_match' => PlainTextOutput::renderFromHtml($this->t('No command matches "@query".', ['@query' => '@query'])),
+          'no_installed_match' => PlainTextOutput::renderFromHtml($this->t('No installed command matches "@query".', ['@query' => '@query'])),
+          'hidden_matches' => $this->getPluralForms($this->formatPlural(0, '1 match is in modules that are not installed.', '@count matches are in modules that are not installed.'), $counts['uninstalled']),
+          'shown' => $this->getPluralForms($this->formatPlural(0, '1 command shown', '@count commands shown'), $counts['installed'] + $counts['uninstalled']),
+        ],
+      ],
+    ];
+  }
+
+  /**
+   * Formats the Drush and dr commands of the projects as Markdown.
+   *
+   * @param array $commands
+   *   The commands from ::getCommands().
+   *
+   * @return string[]
+   *   The lines of the section, with the heading.
+   */
+  protected function formatMarkdownCommands(array $commands): array {
+    $texts = $this->getCommandTexts(self::countCommands($commands), $commands['drush']);
+    $lines = [
+      '## ' . $texts['title'],
+      '',
+      $texts['summary'],
+      '',
+      $this->toMarkdown($texts['description']),
+      '',
+      $this->toMarkdown($texts['note']),
+    ];
+    foreach (['installed' => TRUE, 'uninstalled' => FALSE] as $group => $installed) {
+      if (!$commands[$group]) {
+        continue;
+      }
+      if (!$installed) {
+        array_push($lines, '', '### ' . $texts['uninstalled']);
+      }
+      $lines[] = '';
+      foreach ($this->describeCommands($commands[$group], $installed) as $project) {
+        $parts = [$project['name'] . ' (' . $project['machine_name'] . '): ' . $project['count']];
+        if ($project['status']) {
+          $parts[] = $project['status'];
+        }
+        if ($project['pill']) {
+          $parts[] = $project['pill']['label'];
+        }
+        $lines[] = '- ' . implode('. ', $parts) . '.';
+        foreach ($project['commands'] as $command) {
+          $parts = ['`' . $command['name'] . '`'];
+          if ($command['pill']) {
+            $parts[] = $command['pill']['label'];
+          }
+          array_push($parts, ...array_map($this->toMarkdown(...), $command['lines']));
+          $lines[] = '  - ' . implode('. ', $parts) . '.';
+        }
+      }
+    }
+    return $lines;
+  }
+
+  /**
    * Renders the report as an HTML document, like the report page.
    *
    * @param \Drupal\Core\Extension\Extension[] $projects
@@ -824,11 +1145,13 @@ final class ReportBuilder {
    * @param \Drupal\Core\Extension\Extension[]|null $all_projects
    *   All projects, to check whether Composer Deploy and Git Deploy are
    *   installed, or NULL if $projects has all of them.
+   * @param array|null $commands
+   *   The commands from ::getCommands(), or NULL for no commands section.
    *
    * @return string
    *   The HTML document, without form controls and links to the site.
    */
-  public function renderReport(array $projects, array $next_steps, ?array $environment, ?bool $environment_status, array $results = [], ?array $all_projects = NULL): string {
+  public function renderReport(array $projects, array $next_steps, ?array $environment, ?bool $environment_status, array $results = [], ?array $all_projects = NULL, ?array $commands = NULL): string {
     $build = [
       '#theme' => 'upgrade_status_html_report',
       '#title' => $this->t('Upgrade Status report for Drupal @version', ['@version' => ProjectCollector::getDrupalCoreMajorVersion() + 1]),
@@ -838,6 +1161,7 @@ final class ReportBuilder {
       '#accuracy' => $this->buildAccuracyCard($projects, $all_projects ?? $projects, NULL),
       '#summary' => $this->buildSummaryCard($projects, $environment_status),
       '#environment' => NULL,
+      '#commands' => $commands ? $this->buildCommandSection($commands) : NULL,
       '#groups' => [],
       '#results' => [],
     ];
@@ -906,6 +1230,9 @@ final class ReportBuilder {
    */
   public static function getExportScript(): array {
     $code = (string) file_get_contents(dirname(__DIR__) . '/js/upgrade_status.export.js');
+    // The HTML export has no Drupal JavaScript. The script of the commands
+    // section runs without it, so the export includes it too.
+    $code .= "\n" . file_get_contents(dirname(__DIR__) . '/js/upgrade_status.commands.js');
     return [
       'code' => Markup::create($code),
       'hash' => base64_encode(hash('sha256', $code, TRUE)),
@@ -971,11 +1298,13 @@ final class ReportBuilder {
    *   The environment from EnvironmentChecker::getChecks().
    * @param string[] $selected
    *   The sections to show: 'environment' and the names of the groups.
+   * @param array|null $commands
+   *   The commands from ::getCommands(), or NULL for no commands section.
    *
    * @return string
    *   The Markdown text.
    */
-  public function formatMarkdownReport(array $projects, array $all_projects, array $environment, array $selected): string {
+  public function formatMarkdownReport(array $projects, array $all_projects, array $environment, array $selected, ?array $commands = NULL): string {
     $groups = $this->getMarkdownGroups();
     $lines = [
       '# ' . $this->t('Upgrade Status report for Drupal @version', ['@version' => ProjectCollector::getDrupalCoreMajorVersion() + 1]),
@@ -1038,6 +1367,10 @@ final class ReportBuilder {
           $lines[] = '  - ' . $item;
         }
       }
+    }
+
+    if ($commands) {
+      array_push($lines, '', ...$this->formatMarkdownCommands($commands));
     }
 
     foreach ($groups as $name => [$next_step, $title, $description]) {

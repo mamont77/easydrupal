@@ -1,0 +1,4 @@
+# CAPTCHA only accepts a function name as its captcha_validate callback, so
+# recaptcha_captcha_validation() has to stay in recaptcha.module until CAPTCHA
+# supports other callables. captcha.module is not converted yet either.
+%^Code in (captcha|recaptcha)\.module is deprecated in drupal:11\.5\.0%

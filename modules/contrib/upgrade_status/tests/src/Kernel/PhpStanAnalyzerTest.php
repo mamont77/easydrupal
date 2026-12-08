@@ -6,6 +6,8 @@ use Drupal\Core\Logger\RfcLogLevel;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\upgrade_status\PhpStanAnalyzer;
 use Drupal\upgrade_status\ProjectCollector;
+use mglaman\PHPStanDrupal\Rules\Drupal\CacheableDependencyRule;
+use mglaman\PHPStanDrupal\Rules\Drupal\EntityListBuilderOperationsCacheabilityRule;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use Symfony\Component\ErrorHandler\BufferingLogger;
@@ -81,6 +83,29 @@ final class PhpStanAnalyzerTest extends KernelTestBase {
     $messages = $this->getMessages('upgrade_status_test_core_constants');
     foreach ($expected as $text) {
       $this->assertNotEmpty(array_filter($messages, static fn (string $message): bool => str_starts_with($message, $text)), $text . "\n" . implode("\n", $messages));
+    }
+  }
+
+  /**
+   * Tests that messages that are not about compatibility are left out.
+   */
+  public function testBestPractices(): void {
+    $messages = $this->getMessages('upgrade_status_test_best_practices');
+    $texts = implode("\n", $messages);
+
+    // The files with code that works in the next major version have no
+    // messages, except for the attribute class that Drupal 10 does not have.
+    $unexpected = array_filter($messages, static fn (string $message): bool => !str_starts_with($message, 'src/IncompatibleListBuilder.php:') && !str_contains($message, 'Attribute class Drupal\Core\Hook\Attribute\Hook does not exist.'));
+    $this->assertSame([], array_values($unexpected));
+
+    // Drupal 12 has a fatal error for these two. Older versions of
+    // phpstan-drupal do not have the rules. The rule about list builders only
+    // applies to Drupal 11.3 and later minor versions of Drupal 11.
+    if (class_exists(CacheableDependencyRule::class)) {
+      $this->assertStringContainsString('src/IncompatibleListBuilder.php:21 Calling addCacheableDependency($object) when $object does not implement CacheableDependencyInterface', $texts);
+    }
+    if (class_exists(EntityListBuilderOperationsCacheabilityRule::class) && version_compare(\Drupal::VERSION, '11.3', '>=') && version_compare(\Drupal::VERSION, '12.0-dev', '<')) {
+      $this->assertStringContainsString('src/IncompatibleListBuilder.php:19 Method Drupal\upgrade_status_test_best_practices\IncompatibleListBuilder::getDefaultOperations() is missing the CacheableMetadata parameter', $texts);
     }
   }
 

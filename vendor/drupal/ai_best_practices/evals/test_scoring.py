@@ -76,26 +76,32 @@ failures = []
 
 
 def schema_validate():
-    """Validate every dataset/rubric against the vendored Commons schemas.
+    """Validate every dataset/rubric against the Eval Commons schemas.
 
-    Schemas are vendored at evals/schema/ (see its README), so this runs in CI —
-    not just on a dev box with a sibling ai_eval checkout. Skips only if jsonschema
-    is unavailable; the CI evals-scoring job installs it.
+    The schemas load from the ai_eval tag pinned in commons_schema.py. Skips if
+    jsonschema is unavailable (the CI evals-scoring job installs it), or if the
+    schemas cannot be loaded on a local run. In CI a load failure fails the run.
     """
+    import os
     try:
         import jsonschema
         import yaml
     except ImportError:
-        print("  (schema validation skipped: jsonschema/PyYAML not available)")
+        if os.environ.get("CI"):
+            failures.append("schema: jsonschema/PyYAML not available")
+        else:
+            print("  (schema validation skipped: jsonschema/PyYAML not available)")
         return
-    schema_dir = EVALS / "schema"
-    ds_path, rb_path = schema_dir / "dataset.schema.json", schema_dir / "rubric.schema.json"
-    if not (ds_path.exists() and rb_path.exists()):
-        failures.append(f"schema: vendored schemas missing at {schema_dir}")
+    import commons_schema
+    try:
+        ds_schema = commons_schema.load("dataset.schema.json")
+        rb_schema = commons_schema.load("rubric.schema.json")
+    except commons_schema.SchemaUnavailable as e:
+        if os.environ.get("CI"):
+            failures.append(f"schema: {e}")
+        else:
+            print(f"  (schema validation skipped: {e})")
         return
-    import json
-    ds_schema = json.loads(ds_path.read_text())
-    rb_schema = json.loads(rb_path.read_text())
     for skill in SKILLS:
         sk = EVALS / skill
         try:
@@ -104,7 +110,8 @@ def schema_validate():
                 jsonschema.validate(r, rb_schema)
         except jsonschema.ValidationError as e:
             failures.append(f"schema/{skill}: {e.message}")
-    print(f"  (schema validation ran against {len(SKILLS)} skills)")
+    print(f"  (schema validation ran against {len(SKILLS)} skills, "
+          f"ai_eval {commons_schema.AI_EVAL_TAG})")
 
 
 def check(name, cond):
@@ -408,7 +415,7 @@ for bad_check, name in [
     ({**_chk, "expect": "fail_to_pass", "setup": "revert_fix"},
      "cmd/fail-to-pass-needs-transition-runner"),
     ({**_chk, "setup": "apply_patch"}, "cmd/setup-not-ignored"),
-    # The vendored schema lists exit_nonzero as invalid; reject it, never guess.
+    # The Commons schema lists exit_nonzero as invalid; reject it, never guess.
     ({**_chk, "expect": "exit_nonzero"}, "cmd/exit-nonzero-rejected"),
 ]:
     try:
@@ -728,6 +735,77 @@ import to_eee  # stdlib-only at import time; the EEE extras load lazily
 
 check("eee/provider-info-covers-providers",
       set(to_eee.ABP_PROVIDER_INFO) == set(providers.PROVIDERS))
+
+# --- the schema loader trusts nothing it did not check (offline: no network) ---
+import tempfile as _tempfile
+import commons_schema as _cs
+
+def _schema_loader_checks():
+    real_cache, real_open = _cs.CACHE, _cs.urllib.request.urlopen
+    name = "rubric.schema.json"
+    address = _cs.url(name)
+    good = json.dumps({"$id": address, "type": "object"})
+    calls = []
+
+    class _Response:
+        def __init__(self, body):
+            self.body = body.encode("utf-8")
+        def __enter__(self):
+            return self
+        def __exit__(self, *a):
+            return False
+        def read(self, n=-1):
+            return self.body if n < 0 else self.body[:n]
+
+    def fake_open(body):
+        def opener(request, timeout=None):
+            calls.append(request.full_url)
+            return _Response(body)
+        return opener
+
+    with _tempfile.TemporaryDirectory() as tmp:
+        _cs.CACHE = Path(tmp)
+        cached = _cs.CACHE / _cs.AI_EVAL_TAG / name
+        try:
+            _cs.urllib.request.urlopen = fake_open(good)
+            check("schema-loader/downloads-and-caches",
+                  _cs.load(name)["$id"] == address and cached.exists() and calls == [address])
+            calls.clear()
+            check("schema-loader/cache-hit-skips-network",
+                  _cs.load(name)["$id"] == address and calls == [])
+            cached.write_text("{not json", encoding="utf-8")
+            check("schema-loader/bad-cache-downloads-again",
+                  _cs.load(name)["$id"] == address and calls == [address]
+                  and json.loads(cached.read_text(encoding="utf-8"))["$id"] == address)
+            cached.write_text(json.dumps({"$id": "https://example.com/other"}), encoding="utf-8")
+            calls.clear()
+            check("schema-loader/wrong-id-in-cache-downloads-again",
+                  _cs.load(name)["$id"] == address and calls == [address])
+            cached.unlink()
+            _cs.urllib.request.urlopen = fake_open(json.dumps({"$id": "https://example.com/other"}))
+            try:
+                _cs.load(name)
+                refused = False
+            except _cs.SchemaUnavailable:
+                refused = True
+            check("schema-loader/refuses-wrong-id", refused and not cached.exists())
+            _cs.urllib.request.urlopen = fake_open("[1, 2]")
+            try:
+                _cs.load(name)
+                refused = False
+            except _cs.SchemaUnavailable:
+                refused = True
+            check("schema-loader/refuses-non-object", refused)
+            try:
+                _cs.load("../../etc/passwd")
+                refused = False
+            except ValueError:
+                refused = True
+            check("schema-loader/refuses-unknown-name", refused)
+        finally:
+            _cs.CACHE, _cs.urllib.request.urlopen = real_cache, real_open
+
+_schema_loader_checks()
 
 schema_validate()
 

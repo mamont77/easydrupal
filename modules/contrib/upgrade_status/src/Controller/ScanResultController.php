@@ -127,13 +127,14 @@ class ScanResultController extends ControllerBase {
 
     if ($format === 'report-html' || $format === 'report-markdown') {
       $environment = $this->environmentChecker->getChecks();
+      $commands = $this->reportBuilder->getCommands($projects);
       if ($format === 'report-html') {
-        $response = new Response($this->reportBuilder->renderReport($projects, ReportBuilder::SECTION_ORDER, $environment, $environment['status'], $analyzed));
+        $response = new Response($this->reportBuilder->renderReport($projects, ReportBuilder::SECTION_ORDER, $environment, $environment['status'], $analyzed, NULL, $commands));
         $filename .= '.html';
       }
       else {
         $sections = ['environment', ...array_keys(ReportBuilder::MARKDOWN_GROUPS)];
-        $markdown = $this->reportBuilder->formatMarkdownReport($projects, $projects, $environment, $sections);
+        $markdown = $this->reportBuilder->formatMarkdownReport($projects, $projects, $environment, $sections, $commands);
         if ($analyzed) {
           $markdown .= "\n\n" . $this->resultFormatter->formatMarkdownReport($analyzed);
         }

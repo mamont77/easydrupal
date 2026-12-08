@@ -2,6 +2,7 @@
 
 namespace Drupal\upgrade_status;
 
+use Composer\InstalledVersions;
 use Drupal\Core\Database\Connection;
 use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Extension\ThemeHandlerInterface;
@@ -231,7 +232,7 @@ class EnvironmentChecker {
     ];
 
     // Check Drush.
-    $checks[] = $this->checkDrush('14', $status);
+    $checks[] = $this->checkDrushFor12($status);
 
     // Check for deprecated or obsolete core extensions.
     $checks[] = $this->checkCoreExtensions($status);
@@ -553,12 +554,11 @@ class EnvironmentChecker {
    *   The check. See ::getChecks().
    */
   protected function checkDrush(string $minimum_drush, bool &$status): array {
-    // Only Drush in the vendor directory of the site is detected.
     $severity = NULL;
     $drush_status = $this->t('Cannot be detected, check manually');
-    if (class_exists('\\Drush\\Drush')) {
-      $version = call_user_func('\\Drush\\Drush::getMajorVersion');
-      $severity = version_compare($version, $minimum_drush) >= 0 ? 'success' : 'error';
+    $version = $this->getDrushMajorVersion();
+    if ($version !== NULL) {
+      $severity = $version >= (int) $minimum_drush ? 'success' : 'error';
       if ($severity == 'error') {
         $status = FALSE;
       }
@@ -575,6 +575,93 @@ class EnvironmentChecker {
       'url' => NULL,
       'severity' => $severity,
     ];
+  }
+
+  /**
+   * Checks the version of Drush for Drupal 12.
+   *
+   * Drush 13 and earlier versions do not work with Drupal 12. Drush 15 works
+   * with Drupal 11.5 and later and with Drupal 12, but it only adds commands to
+   * vendor/bin/dr: it has no drush command, site aliases or drush.yml files,
+   * and does not load the Drush commands of modules. Drush 14 still has those,
+   * but it is not supported and has no release. So Drush 15 passes, Drush 14
+   * is a warning, and earlier versions fail.
+   *
+   * @param bool $status
+   *   The overall status. Set to FALSE if the check fails.
+   *
+   * @return array
+   *   The check. See ::getChecks().
+   */
+  protected function checkDrushFor12(bool &$status): array {
+    $arguments = [
+      ':drush15' => 'https://weitzman.github.io/blog/drush-15',
+      ':install' => 'https://www.drush.org/15.x/install/',
+    ];
+    // Also the help when Drush is not detected.
+    $help = $this->t('Drush 13 does not work with Drupal 12. If all commands that you need work with <code>dr</code>, update to Drupal 11.5 and <a href=":drush15">Drush 15</a>. If not, keep Drush 13 for now, and use the unsupported <a href=":install">Drush 14</a> for Drupal 12 as a last resort.', $arguments);
+    $severity = NULL;
+    $drush_status = $this->t('Cannot be detected, check manually');
+    $version = $this->getDrushMajorVersion();
+    if ($version !== NULL) {
+      $drush_status = $this->t('Version @version', ['@version' => $version]);
+      if ($version >= 15) {
+        $severity = 'success';
+        $help = NULL;
+      }
+      elseif ($version == 14) {
+        // Drush 14 works with Drupal 12, so the overall status does not
+        // change.
+        $severity = 'warning';
+        $drush_status = $this->t('Version @version, not supported', ['@version' => $version]);
+        $help = $this->t('Drush 14 is not supported. Update to <a href=":drush15">Drush 15</a> when all commands that you need work with <code>dr</code>.', $arguments);
+      }
+      else {
+        $severity = 'error';
+        $status = FALSE;
+      }
+    }
+    return [
+      'requirement' => $this->t('When using Drush, the version should be at least @minimum_drush.', ['@minimum_drush' => '15']),
+      'name' => $this->t('Drush'),
+      'qualifier' => $this->t('When using Drush'),
+      'expected' => $this->t('@version or later', ['@version' => '15']),
+      'help' => $help,
+      'status' => $drush_status,
+      'items' => NULL,
+      'url' => NULL,
+      'severity' => $severity,
+    ];
+  }
+
+  /**
+   * Checks whether Drush is in the vendor directory of the site.
+   *
+   * @return bool
+   *   TRUE if Composer has Drush as an installed package. A site without it
+   *   most likely does not use Drush.
+   */
+  public static function isDrushInstalled(): bool {
+    return class_exists(InstalledVersions::class) && InstalledVersions::isInstalled('drush/drush');
+  }
+
+  /**
+   * Gets the major version of Drush in the vendor directory of the site.
+   *
+   * The version is from Composer, which has it for all versions of Drush.
+   *
+   * @return int|null
+   *   The major version, or NULL if Drush is not found or the version is not
+   *   a number, like for a branch that is not named after a version.
+   */
+  protected function getDrushMajorVersion(): ?int {
+    if (self::isDrushInstalled()) {
+      // A branch like 15.x-dev has the version 15.9999999.9999999.9999999-dev.
+      if (preg_match('/^(\d+)\./', (string) InstalledVersions::getVersion('drush/drush'), $matches)) {
+        return (int) $matches[1];
+      }
+    }
+    return NULL;
   }
 
   /**
@@ -618,12 +705,24 @@ class EnvironmentChecker {
       $updates_status = $this->formatPlural($count, '1 update pending', '@count updates pending');
       $url = Url::fromRoute('system.db_update')->setAbsolute()->toString();
     }
+    // Drush 15 has no drush command, and adds the updatedb command to the dr
+    // command of Drupal core. Without Drush, dr has no updatedb command.
+    $drush_version = $this->getDrushMajorVersion();
+    if ($drush_version === NULL) {
+      $help = $this->t('The next major Drupal version removes the updates of earlier versions. Run the updates with update.php.');
+    }
+    elseif ($drush_version >= 15) {
+      $help = $this->t('The next major Drupal version removes the updates of earlier versions. Run the updates with <code>$ dr updatedb</code> or update.php.');
+    }
+    else {
+      $help = $this->t('The next major Drupal version removes the updates of earlier versions. Run the updates with <code>$ drush updatedb</code> or update.php.');
+    }
     return [
       'requirement' => $this->t('All database updates should run before the upgrade.'),
       'name' => $this->t('Database updates'),
       'qualifier' => NULL,
       'expected' => $this->t('None pending'),
-      'help' => $this->t('The next major Drupal version removes the updates of earlier versions. Run the updates with <code>$ drush updatedb</code> or update.php.'),
+      'help' => $help,
       'status' => $updates_status,
       'items' => NULL,
       'url' => $url,

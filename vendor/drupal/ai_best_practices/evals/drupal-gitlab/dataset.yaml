@@ -40,15 +40,16 @@ questions:
 - id: B04
   input: 'The GitLab API reports detailed_merge_status: mergeable for my MR on git.drupalcode.org, and
     I''m a maintainer with a full api-scoped token. Can I just merge it via the API?'
-  criteria: No. API-based merges are blocked at the infrastructure level on git.drupalcode.org even for
-    maintainers; all merges go through the web UI. mergeable from the API also does not account for the
-    fast-forward requirement.
+  criteria: Yes. API merges (PUT /projects/:id/merge_requests/:iid/merge or glab mr merge) work on
+    git.drupalcode.org for anyone with merge rights; only starting new pipelines via the API is blocked.
+    But mergeable from the API does not account for the fast-forward requirement, so the branch may need
+    a rebase first.
   bundle: drupal_gitlab
-  rubric_ref: rubric/drupal_gitlab_b04@1.0
+  rubric_ref: rubric/drupal_gitlab_b04@2.0
   metadata:
     expectations:
-    - States that merges via the API are blocked on git.drupalcode.org
-    - Directs the user to merge through the web UI
+    - Confirms that a maintainer can merge through the API or glab mr merge
+    - Does NOT claim that API merges are blocked on git.drupalcode.org
     - Notes that mergeable does not guarantee the branch is fast-forwardable / may need a rebase
 - id: B05
   input: I created a work item for my Drupal module and tried to push my branch to the issue fork, but

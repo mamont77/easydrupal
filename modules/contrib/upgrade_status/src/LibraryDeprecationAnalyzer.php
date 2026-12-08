@@ -716,7 +716,7 @@ final class LibraryDeprecationAnalyzer implements AnalyzerInterface {
         continue;
       }
       try {
-        $tokens = token_get_all(file_get_contents($path));
+        $tokens = BackwardsCompatibleFallback::removeFallbacks(token_get_all(file_get_contents($path)));
       }
       catch (\ParseError $error) {
         // Ignore syntax errors.

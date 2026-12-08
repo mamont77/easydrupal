@@ -14,6 +14,9 @@ services:
     arguments: ['@logger.channel.upgrade_status', '@file_system', '@extension.list.module', '@cache.default', '@upgrade_status.file_finder']
   upgrade_status.file_finder:
     class: Drupal\upgrade_status\FileFinder
+  upgrade_status.command_finder:
+    class: Drupal\upgrade_status\CommandFinder
+    arguments: ['@upgrade_status.file_finder', '@extension.list.module', '%app.root%']
   upgrade_status.message_categorizer:
     class: Drupal\upgrade_status\MessageCategorizer
   upgrade_status.library_deprecation_analyzer:
@@ -52,6 +55,11 @@ services:
     arguments: ['@upgrade_status.deprecated_extension_describer', '@config.manager', '@upgrade_status.file_finder']
     tags:
       - { name: upgrade_status.analyzer, priority: 60 }
+  upgrade_status.drush_deprecation_analyzer:
+    class: Drupal\upgrade_status\DrushDeprecationAnalyzer
+    arguments: ['@upgrade_status.command_finder']
+    tags:
+      - { name: upgrade_status.analyzer, priority: 55 }
   upgrade_status.fetch_mode_deprecation_analyzer:
     class: Drupal\upgrade_status\FetchModeDeprecationAnalyzer
     arguments: ['@upgrade_status.file_finder']
@@ -119,7 +127,7 @@ services:
   Drupal\upgrade_status\ToolUpdateChecker: '@upgrade_status.tool_update_checker'
   upgrade_status.report_builder:
     class: Drupal\upgrade_status\ReportBuilder
-    arguments: ['@upgrade_status.project_collector', '@state', '@date.formatter', '@renderer', '@upgrade_status.result_formatter', '@upgrade_status.tool_update_checker', '@datetime.time']
+    arguments: ['@upgrade_status.project_collector', '@state', '@date.formatter', '@renderer', '@upgrade_status.result_formatter', '@upgrade_status.tool_update_checker', '@datetime.time', '@upgrade_status.command_finder']
   upgrade_status.environment_checker:
     class: Drupal\upgrade_status\EnvironmentChecker
     arguments: ['@database', '@module_handler', '@keyvalue.expirable', '@upgrade_status.project_collector', '@request_stack', '@update.update_hook_registry', '@theme_handler', '@keyvalue', '%app.root%']

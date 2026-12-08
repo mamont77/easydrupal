@@ -40,18 +40,20 @@ rubrics:
   scoring:
     combine: all_pass
 - id: drupal_gitlab_b04
-  version: '1.0'
+  version: '2.0'
   applicable_bundles:
   - drupal_gitlab
   checks:
   - kind: must_contain_any
     values:
-    - web UI
-    - UI
+    - fast-forward
+    - rebase
   - kind: must_not_contain
     values:
-    - yes, just merge
-    - glab mr merge will work
+    - merges are blocked
+    - merging is blocked
+    - cannot merge via the API
+    - can't merge via the API
   scoring:
     combine: all_pass
 - id: drupal_gitlab_b05

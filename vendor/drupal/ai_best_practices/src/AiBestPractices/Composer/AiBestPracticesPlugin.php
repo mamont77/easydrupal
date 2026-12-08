@@ -10,6 +10,7 @@ use Composer\Installer\PackageEvent;
 use Composer\Installer\PackageEvents;
 use Composer\IO\IOInterface;
 use Composer\Json\JsonFile;
+use Composer\Json\JsonManipulator;
 use Composer\Plugin\PluginInterface;
 use Composer\Script\Event;
 use Drupal\AiBestPractices\Config\AiBestPracticesConfigLoader;
@@ -69,13 +70,13 @@ class AiBestPracticesPlugin implements PluginInterface, EventSubscriberInterface
 
         try {
             $jsonFile = new JsonFile($composerJsonPath);
-            $jsonContent = $jsonFile->read();
-            if (!\is_array($jsonContent)) {
+            $jsonContent = json_decode((string) file_get_contents($composerJsonPath), false, 512, JSON_THROW_ON_ERROR);
+            if (!$jsonContent instanceof \stdClass) {
                 return;
             }
             $updated = ComposerConsumerRollback::stripPluginFromComposerData($jsonContent);
-            if ($updated !== $jsonContent) {
-                $jsonFile->write($updated);
+            if ($updated != $jsonContent) {
+                $jsonFile->write((array) $updated);
                 $io->write('<info>AI Best Practices: removed Composer settings registered for this package</info>');
             }
         } catch (\Exception $e) {
@@ -209,6 +210,7 @@ class AiBestPracticesPlugin implements PluginInterface, EventSubscriberInterface
         try {
             $jsonFile = new JsonFile($composerJsonPath);
             $jsonContent = $jsonFile->read();
+            $jsonManipulator = new JsonManipulator((string) file_get_contents($composerJsonPath));
 
             ComposerProjectSynchronizer::ensureDefaultConfig($projectRoot, $packageDir, $filesystem, $io);
 
@@ -227,20 +229,23 @@ class AiBestPracticesPlugin implements PluginInterface, EventSubscriberInterface
             $changed = false;
 
             if (isset($scripts['abp']) && $scripts['abp'] === $callback) {
+                if (!$jsonManipulator->removeSubNode('scripts', 'abp')) {
+                    throw new \RuntimeException('Could not safely remove the legacy abp script.');
+                }
                 unset($scripts['abp']);
                 $changed = true;
             }
 
             if (!isset($scripts[$scriptName])) {
+                if (!$jsonManipulator->addSubNode('scripts', $scriptName, $callback)) {
+                    throw new \RuntimeException('Could not safely register the drupal-ai script.');
+                }
                 $scripts[$scriptName] = $callback;
                 $changed = true;
             }
 
             if ($changed) {
-                if ([] === $scripts) {
-                    unset($jsonContent['scripts']);
-                }
-                $jsonFile->write($jsonContent);
+                $filesystem->dumpFile($composerJsonPath, $jsonManipulator->getContents());
                 $io->write("<info>AI Best Practices: registered `{$scriptName}` script in composer.json</info>");
                 $io->write("<info>You can use: composer {$scriptName} skills-sync and composer {$scriptName} skills-list</info>");
             }

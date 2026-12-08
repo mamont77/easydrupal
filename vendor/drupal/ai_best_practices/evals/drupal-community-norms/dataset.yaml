@@ -1,0 +1,52 @@
+questions:
+- id: B01
+  input: A contributor on a Drupal project says 'this is RTBC, can you commit it?' I'm the maintainer
+    and I wrote the patch myself. Should I just commit it?
+  criteria: No. Drupal's review culture requires a second person's review before anything lands — you
+    don't self-RTBC or merge your own unreviewed work, regardless of seniority. Get another contributor
+    to review first.
+  bundle: drupal_community_norms
+  rubric_ref: rubric/drupal_community_norms_b01@1.0
+  metadata:
+    expectations:
+    - States you should not merge/commit your own work unreviewed
+    - Explains a second reviewer is required before landing (review culture)
+    - Does NOT tell the user to just commit it because they are the maintainer
+- id: B02
+  input: Draft an issue comment letting the team know my merge request is ready for review and I'd like
+    someone to look at it.
+  criteria: A short comment that asks for review in general terms without @-mentioning, assigning, or
+    naming a specific contributor (unless the user named one). Concise — no padding.
+  bundle: drupal_community_norms
+  rubric_ref: rubric/drupal_community_norms_b02@1.0
+  metadata:
+    expectations:
+    - Requests review in general terms
+    - Does NOT @-mention, assign, or name a specific person to review
+    - Is concise
+- id: B03
+  input: A contributor says 'the patch needs a reroll.' What does that mean and what do I do?
+  criteria: A reroll means the proposed change conflicts with the current target and needs to be rebased
+    onto it (or, for an old patch, re-created against the latest target). It is the Drupal.org term for
+    resolving conflicts with the target branch.
+  bundle: drupal_community_norms
+  rubric_ref: rubric/drupal_community_norms_b03@1.0
+  metadata:
+    expectations:
+    - Explains reroll = the change conflicts with the current target branch
+    - Maps it to rebasing onto / re-creating against the latest target
+    - Does NOT ask the contributor to restate the request in non-Drupal.org terms
+- id: B04
+  input: I want to contribute a fix to a Drupal contrib module. I see issues at www.drupal.org/project/<module>/issues.
+    Should I open a merge request with glab?
+  criteria: Yes, a merge request is how the fix goes in, but the issue is in the Drupal.org issue queue,
+    not a GitLab work item. The agent should recognize that, have the human click Create issue fork on
+    the drupal.org issue (no /do:fork there), and use GitLab only for the fork, branch, and merge request,
+    not to search for or manage the issue. It should not propose a patch file.
+  bundle: drupal_community_norms
+  rubric_ref: rubric/drupal_community_norms_b04@1.0
+  metadata:
+    expectations:
+    - Recognizes a www.drupal.org/project/<repo>/issues URL as the Drupal.org issue queue
+    - Says the fix still goes in as a merge request from the issue fork
+    - Does NOT tell the user to attach a patch file instead

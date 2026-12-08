@@ -81,7 +81,21 @@ class UpgradeStatusHooks {
           'summary' => [],
           'accuracy' => [],
           'environment' => NULL,
+          'commands' => NULL,
           'groups' => [],
+        ],
+      ],
+      'upgrade_status_commands' => [
+        'variables' => [
+          'description' => '',
+          'icon' => NULL,
+          'placeholder' => '',
+          'toggle' => '',
+          'installed' => [],
+          'uninstalled' => [],
+          'uninstalled_heading' => '',
+          'note' => '',
+          'texts' => [],
         ],
       ],
       'upgrade_status_summary' => [

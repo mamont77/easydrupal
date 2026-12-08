@@ -35,16 +35,18 @@
   {% endfor %}
 
   {% if tiles %}
-    <ul class="us-tiles">
-      {% for tile in tiles %}
-        <li class="us-tile">
-          {{ tile.icon }}
-          <span class="us-tile__count">{{ tile.count }}</span>
-          <span class="us-tile__label">{{ tile.label }}</span>
-          <span class="us-tile__description">{{ tile.description }}</span>
-        </li>
-      {% endfor %}
-    </ul>
+    <div class="us-tiles-container">
+      <ul class="us-tiles">
+        {% for tile in tiles %}
+          <li class="us-tile">
+            {{ tile.icon }}
+            <span class="us-tile__count">{{ tile.count }}</span>
+            <span class="us-tile__label">{{ tile.label }}</span>
+            <span class="us-tile__description">{{ tile.description }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
   {% endif %}
 
   {% if path_note %}<p class="us-description">{{ path_note }}</p>{% endif %}

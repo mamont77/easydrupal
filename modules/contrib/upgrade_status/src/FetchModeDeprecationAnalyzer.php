@@ -80,7 +80,8 @@ final class FetchModeDeprecationAnalyzer implements AnalyzerInterface {
    * They are reported as arguments of the fetch methods, and as the value of
    * the 'fetch' query option. Files that open their own PDO connection are
    * skipped, and so are lines that also use the FetchAs enum, which are
-   * likely to support older Drupal versions.
+   * likely to support older Drupal versions, and the deprecated callable of
+   * DeprecationHelper::backwardsCompatibleCall(), which only runs on them.
    *
    * @param string $code
    *   The PHP code.
@@ -90,7 +91,7 @@ final class FetchModeDeprecationAnalyzer implements AnalyzerInterface {
    */
   private function findFetchModes(string $code): array {
     try {
-      $tokens = array_values(array_filter(
+      $tokens = BackwardsCompatibleFallback::removeFallbacks(array_filter(
         \PhpToken::tokenize($code),
         static fn (\PhpToken $token): bool => !$token->isIgnorable(),
       ));

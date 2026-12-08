@@ -175,6 +175,9 @@ class UpgradeStatusForm extends FormBase {
     $form['accuracy'] = $this->reportBuilder->buildAccuracyCard($projects, $projects, $this->destination->getAsArray());
     $form['summary'] = $this->reportBuilder->buildSummaryCard($projects, $environment['status']);
     $form['environment'] = $this->reportBuilder->buildEnvironmentSection($environment);
+    if ($commands = $this->reportBuilder->getCommands($projects)) {
+      $form['commands'] = $this->reportBuilder->buildCommandSection($commands);
+    }
 
     $next_steps = $this->projectCollector->getNextStepInfo();
     foreach (ReportBuilder::SECTION_ORDER as $next_step) {
@@ -200,7 +203,8 @@ class UpgradeStatusForm extends FormBase {
         '#type' => 'details',
         '#id' => 'edit-' . $next_step,
         '#title' => $this->reportBuilder->buildSectionTitle($next_step, $next_steps[$next_step][0], $this->formatPlural(count($sublist), '1 project', '@count projects'), $this->reportBuilder->getSectionSummary($next_step, $sublist)),
-        '#open' => TRUE,
+        // Projects without anything to do can be a long list.
+        '#open' => $next_step !== ProjectCollector::NEXT_RELAX,
         '#attributes' => ['class' => ['us-section', 'upgrade-status-next-step']],
         '#tree' => TRUE,
         'intro' => $intro,

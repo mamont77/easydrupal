@@ -8,8 +8,15 @@ include:
 
 variables:
   # Broaden test coverage.
+  OPT_IN_TEST_PREVIOUS_MAJOR: 1
   OPT_IN_TEST_PREVIOUS_MINOR: 1
   OPT_IN_TEST_NEXT_MINOR: 1
   OPT_IN_TEST_NEXT_MAJOR: 1
+  _AUTORUN_NEXT_MAJOR: all
   OPT_IN_TEST_MAX_PHP: 1
   _CSPELL_WORDS: 'grecaptcha, sitekey'
+
+phpunit (next major):
+  variables:
+    # Ignore the deprecations listed in .deprecation-ignore.txt.
+    DRUPAL_DEPRECATION_FILTER_CONFIG: '{"projectIgnoreFile":"$CI_PROJECT_DIR/.deprecation-ignore.txt"}'

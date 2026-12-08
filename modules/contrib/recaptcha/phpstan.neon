@@ -1,0 +1,19 @@
+parameters:
+  level: 0
+  fileExtensions:
+    - php
+    - module
+    - inc
+    - install
+    - theme
+    - profile
+  excludePaths:
+    # Extends Migrate Drupal classes, which Drupal 12 no longer provides.
+    - tests/src/Kernel/ValidateD7MigrationStateTest.php
+  reportUnmatchedIgnoredErrors: false
+  ignoreErrors:
+    # new static() is a best practice in Drupal, so we cannot fix that.
+    - "#^Unsafe usage of new static#"
+    # Hook and PHPUnit attributes do not exist on older Drupal versions, where
+    # they are ignored at runtime.
+    - "#^Attribute class (Drupal\\\\Core\\\\Hook|PHPUnit\\\\Framework)\\\\Attributes?\\\\.* does not exist\\.$#"

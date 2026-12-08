@@ -1,10 +1,15 @@
 <?php
+
+declare(strict_types=1);
+
 /**
  * This is a PHP library that handles calling reCAPTCHA.
  *
  * BSD 3-Clause License
+ *
  * @copyright (c) 2019, Google Inc.
- * @link https://www.google.com/recaptcha
+ *
+ * @see https://www.google.com/recaptcha
  * All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
@@ -40,65 +45,94 @@ use ReCaptcha\RequestParameters;
 
 /**
  * Sends cURL request to the reCAPTCHA service.
- * Note: this requires the cURL extension to be enabled in PHP
- * @see http://php.net/manual/en/book.curl.php
+ * Note: this requires the cURL extension to be enabled in PHP.
+ *
+ * @see https://www.php.net/manual/en/book.curl.php
  */
 class CurlPost implements RequestMethod
 {
     /**
-     * Curl connection to the reCAPTCHA service
-     * @var Curl
+     * URL for reCAPTCHA siteverify API.
      */
-    private $curl;
+    private string $siteVerifyUrl;
 
     /**
-     * URL for reCAPTCHA siteverify API
-     * @var string
+     * Timeout (in seconds) for the cURL request.
      */
-    private $siteVerifyUrl;
+    private int $timeout;
 
     /**
-     * Only needed if you want to override the defaults
+     * Lazily initialized cURL handle reused across requests.
+     */
+    private ?object $handle = null;
+
+    /**
+     * Only needed if you want to override the defaults.
      *
-     * @param Curl $curl Curl resource
-     * @param string $siteVerifyUrl URL for reCAPTCHA siteverify API
+     * @param null|string $siteVerifyUrl URL for reCAPTCHA siteverify API
+     * @param int         $timeout       timeout in seconds for the request (defaults to 60)
      */
-    public function __construct(?Curl $curl = null, $siteVerifyUrl = null)
+    public function __construct(?string $siteVerifyUrl = null, int $timeout = 60)
     {
-        $this->curl = (is_null($curl)) ? new Curl() : $curl;
-        $this->siteVerifyUrl = (is_null($siteVerifyUrl)) ? ReCaptcha::SITE_VERIFY_URL : $siteVerifyUrl;
+        $this->siteVerifyUrl = $siteVerifyUrl ?? ReCaptcha::SITE_VERIFY_URL;
+        $this->timeout = $timeout;
+    }
+
+    /**
+     * Reset the lazy cURL handle on clone so cloned instances do not share a handle.
+     */
+    public function __clone(): void
+    {
+        $this->handle = null;
     }
 
     /**
      * Submit the cURL request with the specified parameters.
      *
      * @param RequestParameters $params Request parameters
+     *
      * @return string Body of the reCAPTCHA response
      */
-    public function submit(RequestParameters $params)
+    public function submit(RequestParameters $params): string
     {
-        $handle = $this->curl->init($this->siteVerifyUrl);
+        if ($this->timeout < 0) {
+            return '{"success": false, "error-codes": ["'.ReCaptcha::E_CONNECTION_FAILED.'"]}';
+        }
 
-        $options = array(
+        if (null === $this->handle) {
+            $handle = curl_init($this->siteVerifyUrl);
+            if (false === $handle) {
+                return '{"success": false, "error-codes": ["'.ReCaptcha::E_CONNECTION_FAILED.'"]}';
+            }
+            $this->handle = $handle;
+        }
+
+        $options = [
             CURLOPT_POST => true,
             CURLOPT_POSTFIELDS => $params->toQueryString(),
-            CURLOPT_HTTPHEADER => array(
-                'Content-Type: application/x-www-form-urlencoded'
-            ),
+            CURLOPT_HTTPHEADER => [
+                'Content-Type: application/x-www-form-urlencoded',
+            ],
             CURLINFO_HEADER_OUT => false,
             CURLOPT_HEADER => false,
             CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_SSL_VERIFYPEER => true
-        );
-        $this->curl->setoptArray($handle, $options);
+            CURLOPT_SSL_VERIFYPEER => true,
+            CURLOPT_SSL_VERIFYHOST => 2,
+            CURLOPT_CONNECTTIMEOUT => $this->timeout,
+            CURLOPT_TIMEOUT => $this->timeout,
+        ];
+        curl_setopt_array($this->handle, $options);
 
-        $response = $this->curl->exec($handle);
-        $this->curl->close($handle);
+        $response = curl_exec($this->handle);
 
-        if ($response !== false) {
-            return $response;
+        if (!is_string($response)) {
+            return '{"success": false, "error-codes": ["'.ReCaptcha::E_CONNECTION_FAILED.'"]}';
         }
 
-        return '{"success": false, "error-codes": ["'.ReCaptcha::E_CONNECTION_FAILED.'"]}';
+        if (200 !== curl_getinfo($this->handle, CURLINFO_HTTP_CODE)) {
+            return '{"success": false, "error-codes": ["'.ReCaptcha::E_BAD_RESPONSE.'"]}';
+        }
+
+        return $response;
     }
 }

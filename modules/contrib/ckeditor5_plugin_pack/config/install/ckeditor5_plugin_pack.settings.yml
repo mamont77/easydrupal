@@ -1,2 +1,3 @@
 dll_location: ''
 block_cdn: false
+allow_html_embed: false

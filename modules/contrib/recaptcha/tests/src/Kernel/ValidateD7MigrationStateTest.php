@@ -2,8 +2,15 @@
 
 namespace Drupal\Tests\recaptcha\Kernel;
 
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use Drupal\Tests\migrate_drupal\Kernel\d7\MigrateDrupal7TestBase;
 use Drupal\Tests\migrate_drupal\Traits\ValidateMigrationStateTestTrait;
+
+// The Migrate Drupal module was removed from core in Drupal 12.
+if (!class_exists(MigrateDrupal7TestBase::class)) {
+  return;
+}
 
 /**
  * Tests that the recaptcha test has a declared migration status.
@@ -15,6 +22,8 @@ use Drupal\Tests\migrate_drupal\Traits\ValidateMigrationStateTestTrait;
  *
  * @group recaptcha
  */
+#[Group('recaptcha')]
+#[RunTestsInSeparateProcesses]
 class ValidateD7MigrationStateTest extends MigrateDrupal7TestBase {
   use ValidateMigrationStateTestTrait;
 

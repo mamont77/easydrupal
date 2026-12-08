@@ -5,6 +5,7 @@ namespace Drupal\Tests\upgrade_status\Kernel;
 use Drupal\Core\Update\UpdateHookRegistry;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\upgrade_status\EnvironmentChecker;
+use Drush\Drush;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use Symfony\Component\HttpFoundation\Request;
@@ -228,6 +229,111 @@ final class EnvironmentCheckerTest extends KernelTestBase {
     $environment = (new \ReflectionMethod($checker, 'getChecksWithoutRequirements'))->invoke($checker, 99);
     $this->assertSame('Drupal 99 environment requirements are not yet defined.', (string) $environment['description']);
     $this->assertSame([NULL, []], [$environment['status'], $environment['checks']]);
+  }
+
+  /**
+   * Tests the Drush checks.
+   */
+  public function testDrush(): void {
+    // The version of Drush cannot be changed in a test, so a subclass has it
+    // as a property.
+    $checker = new class(
+      $this->container->get('database'),
+      $this->container->get('module_handler'),
+      $this->container->get('keyvalue.expirable'),
+      $this->container->get('upgrade_status.project_collector'),
+      $this->container->get('request_stack'),
+      $this->container->get('update.update_hook_registry'),
+      $this->container->get('theme_handler'),
+      $this->container->get('keyvalue'),
+      $this->container->getParameter('app.root'),
+    ) extends EnvironmentChecker {
+
+      /**
+       * The major version of Drush, or NULL if Drush is not found.
+       */
+      public ?int $drushMajorVersion = NULL;
+
+      /**
+       * {@inheritdoc}
+       */
+      protected function getDrushMajorVersion(): ?int {
+        return $this->drushMajorVersion;
+      }
+
+    };
+
+    // For Drupal 12: Drush 15 passes, the unsupported Drush 14 is a warning,
+    // and earlier versions fail. Only a failure changes the overall status.
+    $check_drush_for_12 = new \ReflectionMethod($checker, 'checkDrushFor12');
+    $help_13 = 'Drush 13 does not work with Drupal 12. If all commands that you need work with <code>dr</code>, update to Drupal 11.5 and <a href="https://weitzman.github.io/blog/drush-15">Drush 15</a>. If not, keep Drush 13 for now, and use the unsupported <a href="https://www.drush.org/15.x/install/">Drush 14</a> for Drupal 12 as a last resort.';
+    $help_14 = 'Drush 14 is not supported. Update to <a href="https://weitzman.github.io/blog/drush-15">Drush 15</a> when all commands that you need work with <code>dr</code>.';
+    $cases = [
+      [NULL, NULL, TRUE, 'Cannot be detected, check manually', $help_13],
+      [12, 'error', FALSE, 'Version 12', $help_13],
+      [13, 'error', FALSE, 'Version 13', $help_13],
+      [14, 'warning', TRUE, 'Version 14, not supported', $help_14],
+      [15, 'success', TRUE, 'Version 15', NULL],
+      [16, 'success', TRUE, 'Version 16', NULL],
+    ];
+    foreach ($cases as [$version, $severity, $expected_status, $drush_status, $help]) {
+      $checker->drushMajorVersion = $version;
+      $status = TRUE;
+      $check = $check_drush_for_12->invokeArgs($checker, [&$status]);
+      $this->assertSame(['requirement', 'name', 'qualifier', 'expected', 'help', 'status', 'items', 'url', 'severity'], array_keys($check));
+      $this->assertSame($severity, $check['severity'], "Drush $version");
+      $this->assertSame($expected_status, $status, "Drush $version");
+      $this->assertSame($drush_status, (string) $check['status']);
+      $this->assertSame('When using Drush, the version should be at least 15.', (string) $check['requirement']);
+      $this->assertSame('15 or later', (string) $check['expected']);
+      $this->assertSame($help, $check['help'] === NULL ? NULL : (string) $check['help']);
+    }
+
+    // For Drupal 11, the minimum is Drush 13.
+    $check_drush = new \ReflectionMethod($checker, 'checkDrush');
+    $cases = [
+      [NULL, NULL, TRUE, 'Cannot be detected, check manually'],
+      [12, 'error', FALSE, 'Version 12'],
+      [13, 'success', TRUE, 'Version 13'],
+      [15, 'success', TRUE, 'Version 15'],
+    ];
+    foreach ($cases as [$version, $severity, $expected_status, $drush_status]) {
+      $checker->drushMajorVersion = $version;
+      $status = TRUE;
+      $check = $check_drush->invokeArgs($checker, ['13', &$status]);
+      $this->assertSame($severity, $check['severity'], "Drush $version");
+      $this->assertSame($expected_status, $status, "Drush $version");
+      $this->assertSame($drush_status, (string) $check['status']);
+      $this->assertSame('When using Drush, the version should be at least 13.', (string) $check['requirement']);
+      $this->assertSame('13 or later', (string) $check['expected']);
+      $this->assertNull($check['help']);
+    }
+
+    // The help of the database updates check has the command of the Drush on
+    // the site. Drush 15 has no drush command, and without Drush, the dr
+    // command has no updatedb command.
+    $check_database_updates = new \ReflectionMethod($checker, 'checkDatabaseUpdates');
+    $help_start = 'The next major Drupal version removes the updates of earlier versions. Run the updates with ';
+    $cases = [
+      [NULL, 'update.php.'],
+      [13, '<code>$ drush updatedb</code> or update.php.'],
+      [14, '<code>$ drush updatedb</code> or update.php.'],
+      [15, '<code>$ dr updatedb</code> or update.php.'],
+      [16, '<code>$ dr updatedb</code> or update.php.'],
+    ];
+    foreach ($cases as [$version, $help_end]) {
+      $checker->drushMajorVersion = $version;
+      $status = TRUE;
+      $check = $check_database_updates->invokeArgs($checker, [&$status]);
+      $this->assertSame($help_start . $help_end, (string) $check['help'], "Drush $version");
+    }
+
+    // The version of the Drush that the tests run with is found.
+    if (class_exists(Drush::class)) {
+      $real_checker = $this->container->get('upgrade_status.environment_checker');
+      $version = (new \ReflectionMethod($real_checker, 'getDrushMajorVersion'))->invoke($real_checker);
+      $this->assertSame((int) Drush::getMajorVersion(), $version);
+    }
   }
 
   /**

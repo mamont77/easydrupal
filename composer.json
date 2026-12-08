@@ -233,9 +233,6 @@
             "drupal/rabbit_hole": {
                 "Fix Multiple Implicit Nullable Parameters for PHP 8.4 Compatibility": "https://git.drupalcode.org/project/rabbit_hole/-/merge_requests/82.diff"
             },
-            "drupal/extlink": {
-                "3492645: Aria label overrides link text": "https://www.drupal.org/files/issues/2026-07-08/extlink-3492645-26-v3-use-aria-label-correctly.patch"
-            },
             "drupal/webp": {
                 "3556428: Fix deprecation: ltrim() null argument in ImageStyleDownloadController": "https://git.drupalcode.org/project/webp/-/merge_requests/53.diff"
             },

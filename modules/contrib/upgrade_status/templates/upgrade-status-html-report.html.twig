@@ -10,6 +10,8 @@
  * - accuracy: The card about what makes the report less accurate.
  * - summary: The summary card.
  * - environment: The environment section, or NULL if it is left out.
+ * - commands: The section of the Drush and dr commands, or NULL if it is left
+ *   out.
  * - groups: The sections of the groups of projects, keyed by the next step.
  * - results: The full results of projects, keyed by the project name.
  */
@@ -84,6 +86,8 @@
 {{ summary }}
 
 {{ environment }}
+
+{{ commands }}
 
 {% for group in groups %}
   {{ group }}

@@ -112,9 +112,9 @@
     },
     {
       "id": "S18",
-      "description": "references/migration.md exists",
-      "check": "file_exists",
-      "path": "skills/drupal-gitlab/references/migration.md"
+      "description": "SKILL.md routes shared etiquette/vocabulary to the drupal-community-norms skill",
+      "check": "contains",
+      "text": "drupal-community-norms"
     },
     {
       "id": "S19",
@@ -132,17 +132,15 @@
     },
     {
       "id": "S21",
-      "description": "migration reference translates RTBC terminology",
+      "description": "SKILL.md routes Drupal.org (non-migrated) projects to the drupal-drupalorg skill",
       "check": "contains",
-      "file": "skills/drupal-gitlab/references/migration.md",
-      "text": "RTBC"
+      "text": "drupal-drupalorg"
     },
     {
       "id": "S22",
-      "description": "migration reference translates reroll/rebase terminology",
+      "description": "SKILL.md scope note flags how to detect a Drupal.org (non-migrated) project",
       "check": "contains",
-      "file": "skills/drupal-gitlab/references/migration.md",
-      "text": "reroll"
+      "text": "www.drupal.org/project/<repo>/issues"
     },
     {
       "id": "S23",
@@ -160,10 +158,9 @@
     },
     {
       "id": "S25",
-      "description": "references/migration.md stays focused (under 200 lines)",
-      "check": "max_lines",
-      "file": "skills/drupal-gitlab/references/migration.md",
-      "limit": 200
+      "description": "SKILL.md no longer carries the full etiquette text (deferred to norms skill)",
+      "check": "contains",
+      "text": "Community etiquette lives in `drupal-community-norms`"
     },
     {
       "id": "S26",
@@ -207,9 +204,9 @@
     },
     {
       "id": "S32",
-      "description": "SKILL.md tells agents not to @-mention/assign contributors unprompted",
+      "description": "SKILL.md still flags the @-mention etiquette inline while deferring detail to norms",
       "check": "contains",
-      "text": "Don't pull specific people in unprompted"
+      "text": "@`-mention or assign people unprompted"
     },
     {
       "id": "S33",
@@ -242,6 +239,12 @@
       "description": "SKILL.md documents that --raw-field keeps an @file value literal",
       "check": "contains",
       "text": "--raw-field` treats `@file` as a literal value"
+    },
+    {
+      "id": "S44",
+      "description": "SKILL.md tells agents to merge only when explicitly asked (API merges work)",
+      "check": "contains",
+      "text": "Only merge when the human explicitly asks you to merge that MR"
     }
   ]
 }

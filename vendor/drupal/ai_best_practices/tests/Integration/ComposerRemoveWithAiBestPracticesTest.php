@@ -2,6 +2,7 @@
 
 namespace Drupal\AiBestPractices\Tests\Integration;
 
+use Composer\Json\JsonFile;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Filesystem\Filesystem;
 
@@ -116,6 +117,55 @@ final class ComposerRemoveWithAiBestPracticesTest extends TestCase
         $this->assertArrayNotHasKey('drupal/ai_best_practices', $consumerJson['require'] ?? []);
     }
 
+    public function testDevInstallPreservesJsonTypesAndSecondInstallIsIdempotent(): void
+    {
+        $sourceRoot = dirname(__DIR__, 2);
+        $this->buildDisposablePackage($sourceRoot, $this->disposablePackageDir);
+        $previousComposerHome = getenv('COMPOSER_HOME');
+        putenv('COMPOSER_HOME='.$this->workspace.'/.composer-home');
+
+        try {
+            $packageInstall = $this->runComposer($this->disposablePackageDir, ['install', '--no-dev']);
+            $this->assertSame(0, $packageInstall['exit'], $this->formatComposerFailure('package:install', $packageInstall));
+
+            mkdir($this->consumerDir, 0755, true);
+            $this->writeConsumerComposerJson($this->disposablePackageDir);
+            $path = $this->consumerDir.'/composer.json';
+            $data = json_decode((string) file_get_contents($path), false, 512, JSON_THROW_ON_ERROR);
+            $data->{'require-dev'} = $data->require;
+            $data->require = new \stdClass();
+            $data->extra = (object) ['object' => new \stdClass(), 'list' => []];
+            file_put_contents($path, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR)."\n");
+
+            $update = $this->runComposer($this->consumerDir, ['update']);
+            $this->assertSame(0, $update['exit'], $this->formatComposerFailure('consumer:update', $update));
+            $afterUpdate = (string) file_get_contents($path);
+            $data = json_decode($afterUpdate, false, 512, JSON_THROW_ON_ERROR);
+            $this->assertInstanceOf(\stdClass::class, $data->require);
+            $this->assertInstanceOf(\stdClass::class, $data->extra->object);
+            $this->assertSame([], $data->extra->list);
+            $this->assertObjectHasProperty('drupal-ai', $data->scripts);
+            (new JsonFile($path))->validateSchema(JsonFile::LAX_SCHEMA);
+
+            $install = $this->runComposer($this->consumerDir, ['install']);
+            $this->assertSame(0, $install['exit'], $this->formatComposerFailure('consumer:install', $install));
+            $this->assertSame($afterUpdate, file_get_contents($path));
+
+            $remove = $this->runComposer($this->consumerDir, ['remove', '--dev', 'drupal/ai_best_practices']);
+            $this->assertSame(0, $remove['exit'], $this->formatComposerFailure('consumer:remove', $remove));
+            $data = json_decode((string) file_get_contents($path), false, 512, JSON_THROW_ON_ERROR);
+            $this->assertInstanceOf(\stdClass::class, $data->extra->object);
+            $this->assertSame([], $data->extra->list);
+            $this->assertObjectNotHasProperty('scripts', $data);
+            (new JsonFile($path))->validateSchema(JsonFile::LAX_SCHEMA);
+
+            $installAfterRemove = $this->runComposer($this->consumerDir, ['install']);
+            $this->assertSame(0, $installAfterRemove['exit'], $this->formatComposerFailure('consumer:install-after-remove', $installAfterRemove));
+        } finally {
+            putenv(false === $previousComposerHome ? 'COMPOSER_HOME' : 'COMPOSER_HOME='.$previousComposerHome);
+        }
+    }
+
     private function composerIsAvailable(): bool
     {
         $bin = getenv('COMPOSER_BIN') ?: 'composer';
@@ -174,6 +224,8 @@ final class ComposerRemoveWithAiBestPracticesTest extends TestCase
         $stderr = stream_get_contents($pipes[2]);
         fclose($pipes[2]);
         $exit = proc_close($process);
+        // Composer changes files in another process; refresh their cached metadata.
+        clearstatcache();
 
         return [
             'exit' => $exit,
@@ -201,7 +253,7 @@ final class ComposerRemoveWithAiBestPracticesTest extends TestCase
         mkdir($targetRoot, 0755, true);
         $filesystem = new Filesystem();
         $filesystem->mirror($sourceRoot.'/src', $targetRoot.'/src');
-        // Packaged markdown lives under .agents/ (AGENTS.md.template, CLAUDE/GEMINI, SETUP).
+        // Packaged markdown lives under .agents/ (AGENTS.md.template, GEMINI, SETUP).
         if (is_dir($sourceRoot.'/.agents')) {
             $filesystem->mirror($sourceRoot.'/.agents', $targetRoot.'/.agents');
         }
