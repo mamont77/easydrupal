@@ -27,17 +27,17 @@
   opacity: 1;
 }
 .view-feedback .about {
-  color: #81a5bf;
+  color: #4d7897;
 }
 .view-feedback .about span {
-  color: #81a5bf;
+  color: #4d7897;
 }
 .view-feedback .about span:not(:last-child):after {
   content: "|";
 }
 .view-feedback .field--name-field-date {
   font-size: 0.9rem;
-  color: #81a5bf;
+  color: #4d7897;
 }
 .view-feedback .field--name-field-project-title {
   color: #293749;
@@ -58,7 +58,7 @@
 }
 .view-feedback blockquote:before, .view-feedback blockquote:after {
   font-family: helvetica, arial, sans-serif;
-  color: #81a5bf;
+  color: #4d7897;
   font-size: 3em;
   line-height: 0.1em;
 }

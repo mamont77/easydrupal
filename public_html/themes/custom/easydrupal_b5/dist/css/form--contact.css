@@ -73,13 +73,13 @@
 
 .button--primary {
   --bs-btn-color: #FFFFFF;
-  --bs-btn-bg: #81a5bf;
+  --bs-btn-bg: #4d7897;
   --bs-btn-border-color: #7099b6;
   --bs-btn-hover-color: #FFFFFF;
-  --bs-btn-hover-bg: #5f8dae;
-  --bs-btn-hover-border-color: #4f7b9b;
+  --bs-btn-hover-bg: #426781;
+  --bs-btn-hover-border-color: #426781;
   --bs-btn-active-color:#FFFFFF;
-  --bs-btn-active-bg: #5f8dae;
+  --bs-btn-active-bg: #426781;
   --bs-btn-active-border-color: #4f7b9b;
 }
 /*# sourceMappingURL=../sourcemaps/form--contact.css.map */

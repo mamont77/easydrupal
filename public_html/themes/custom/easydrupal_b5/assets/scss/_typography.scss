@@ -93,6 +93,12 @@ a {
 }
 
 .text-formatted {
+  // Links in running text must not rely on colour alone (WCAG 2.2 SC 1.4.1).
+  a:not(.btn) {
+    text-decoration: underline;
+    text-underline-position: under;
+  }
+
   a {
     &:hover,
     &:focus,

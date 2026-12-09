@@ -489,7 +489,7 @@ a > .ck-content code {
 }
 .ck-content ::-webkit-datetime-edit-fields-wrapper,
 .ck-content ::-webkit-datetime-edit-text,
-.ck-content ::-webkit-datetime-edit-minute,
+.ck-content ::-webkit-datetime-edit-minute-field,
 .ck-content ::-webkit-datetime-edit-hour-field,
 .ck-content ::-webkit-datetime-edit-day-field,
 .ck-content ::-webkit-datetime-edit-month-field,
@@ -6428,6 +6428,12 @@ a > .ck-content code {
   -webkit-animation: placeholder-glow 2s ease-in-out infinite;
           animation: placeholder-glow 2s ease-in-out infinite;
 }
+@media (prefers-reduced-motion: reduce) {
+  .ck-content .placeholder-glow .placeholder {
+    -webkit-animation: none;
+            animation: none;
+  }
+}
 @-webkit-keyframes placeholder-glow {
   50% {
     opacity: 0.2;
@@ -6445,6 +6451,12 @@ a > .ck-content code {
           mask-size: 200% 100%;
   -webkit-animation: placeholder-wave 2s linear infinite;
           animation: placeholder-wave 2s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ck-content .placeholder-wave {
+    -webkit-animation: none;
+            animation: none;
+  }
 }
 @-webkit-keyframes placeholder-wave {
   100% {
@@ -11817,11 +11829,11 @@ a > .ck-content code {
   }
 }
 .ck-content .style-fancy {
-  color: #81a5bf;
+  color: #4d7897;
   margin-bottom: 1rem;
 }
 .ck-content .style-fancy:after {
-  background-color: #81a5bf;
+  background-color: #4d7897;
   content: "";
   display: block;
   width: 22rem;
@@ -11843,6 +11855,10 @@ a > .ck-content code {
 .ck-content a {
   color: #293749;
   text-decoration: none;
+}
+.ck-content .text-formatted a:not(.btn) {
+  text-decoration: underline;
+  text-underline-position: under;
 }
 .ck-content .text-formatted a:hover, .ck-content .text-formatted a:focus, .ck-content .text-formatted a:focus-visible {
   color: #171e28;
@@ -11883,7 +11899,7 @@ a > .ck-content code {
 }
 .ck-content .node .field--type-text-with-summary ul li:before,
 .ck-content .node .field-name-body ul li:before {
-  color: #81a5bf;
+  color: #4d7897;
   text-rendering: auto;
   -webkit-font-smoothing: antialiased;
   content: "\f00c";
@@ -11925,6 +11941,10 @@ a > .ck-content code {
   border: 0.1rem solid #ccc;
   border-radius: 4px;
 }
+.ck-content .hljs-built_in,
+.ck-content .hljs-symbol {
+  color: #b34d07;
+}
 .ck-content blockquote {
   border-left-color: #ccc;
   color: #212121;
@@ -11942,14 +11962,14 @@ a > .ck-content code {
   color: var(--bs-code-color);
 }
 .ck-content .is-b-loading::before {
-  background: #81a5bf;
+  background: #4d7897;
 }
 .ck-content header .navbar {
   --bs-navbar-padding-x: 0;
   --bs-navbar-padding-y: 0;
   --bs-navbar-toggler-font-size: 1rem;
   --bs-navbar-color: #575756;
-  --bs-navbar-toggler-border-color: #81a5bf;
+  --bs-navbar-toggler-border-color: #4d7897;
   --bs-navbar-toggler-border-radius: .3rem;
   --bs-navbar-toggler-padding-x: .5rem;
   --bs-navbar-toggler-padding-y: .4rem;
@@ -11971,14 +11991,14 @@ a > .ck-content code {
   font-weight: 700;
 }
 .ck-content header .navbar-toggler {
-  background-color: #81a5bf;
+  background-color: #4d7897;
 }
 .ck-content header nav[role=navigation] .navbar-nav {
   --bs-nav-link-padding-x: 0;
   --bs-nav-link-padding-y: .75rem;
   --bs-nav-link-font-weight: normal;
   --bs-nav-link-color: #575756;
-  --bs-nav-link-hover-color: #81a5bf;
+  --bs-nav-link-hover-color: #4d7897;
 }
 @media (min-width: 768px) {
   .ck-content header nav[role=navigation] .navbar-nav {
@@ -11997,11 +12017,11 @@ a > .ck-content code {
 }
 .ck-content header nav[role=navigation] .navbar-nav .nav-item .nav-link {
   --bs-nav-link-font-size: 0.938rem;
-  --bs-nav-link-hover-color: #81a5bf;
+  --bs-nav-link-hover-color: #4d7897;
   --bs-nav-link-font-weight: 700;
   --line-height: 1.25rem;
   --hover-border-bottom: .5rem;
-  --bs-navbar-active-color: #81a5bf;
+  --bs-navbar-active-color: #4d7897;
   --bs-navbar-nav-link-padding-x: 1rem;
   text-transform: uppercase;
   padding-left: 1.5rem;
@@ -12014,14 +12034,14 @@ a > .ck-content code {
   }
 }
 .ck-content header nav[role=navigation] .navbar-nav .nav-item .nav-link.is-active, .ck-content header nav[role=navigation] .navbar-nav .nav-item .nav-link:hover, .ck-content header nav[role=navigation] .navbar-nav .nav-item .nav-link:focus, .ck-content header nav[role=navigation] .navbar-nav .nav-item .nav-link:active {
-  color: #81a5bf;
-  border-left: var(--hover-border-bottom) solid #81a5bf;
+  color: #4d7897;
+  border-left: var(--hover-border-bottom) solid #4d7897;
   padding-left: calc(1.5rem - var(--hover-border-bottom));
 }
 @media (min-width: 768px) {
   .ck-content header nav[role=navigation] .navbar-nav .nav-item .nav-link.is-active, .ck-content header nav[role=navigation] .navbar-nav .nav-item .nav-link:hover, .ck-content header nav[role=navigation] .navbar-nav .nav-item .nav-link:focus, .ck-content header nav[role=navigation] .navbar-nav .nav-item .nav-link:active {
     border-left: none;
-    border-bottom: var(--hover-border-bottom) solid #81a5bf;
+    border-bottom: var(--hover-border-bottom) solid #4d7897;
     padding-bottom: calc(var(--bs-nav-link-padding-y) - var(--hover-border-bottom));
   }
 }
@@ -12149,6 +12169,6 @@ a > .ck-content code {
 }
 .ck-content .upper:hover, .ck-content .upper:focus, .ck-content .upper:active {
   text-decoration: none;
-  background-color: #81a5bf;
+  background-color: #4d7897;
 }
 /*# sourceMappingURL=../sourcemaps/ck5style.css.map */

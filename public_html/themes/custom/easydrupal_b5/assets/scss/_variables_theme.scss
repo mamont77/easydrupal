@@ -7,7 +7,9 @@ $color-body: #575756;
 $color-heading: #293749;
 $color-white: #FFFFFF;
 $color-neutral-1: #4a4a4a;
-$color-neutral-2: #81a5bf;
+// Accent blue. Darkened from #81a5bf (2.6:1 on white) to meet WCAG 2.2
+// SC 1.4.3: 4.7:1 for accent text on white and for white text on it.
+$color-neutral-2: #4d7897;
 $color-neutral-3: #ddd;
 $color-neutral-4: #5f8dae;
 $color-neutral-5: #ccc;
@@ -23,6 +25,8 @@ $color-neutral-14: #222;
 $color-neutral-15: #eee;
 $color-neutral-16: #414a51;
 $color-off-white: #FEFDFA;
+// Darker accent for hover/focus backgrounds behind white text (6:1).
+$color-accent-dark: #426781;
 $color-black-rgba-30: rgba(0, 0, 0, 0.30);
 
 // Bootstrap global overrides.

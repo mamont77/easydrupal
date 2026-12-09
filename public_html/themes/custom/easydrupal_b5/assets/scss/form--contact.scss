@@ -91,10 +91,10 @@ $input-font-style-placeholder: italic;
   --bs-btn-bg: #{$color-neutral-2};
   --bs-btn-border-color: #{$color-neutral-12};
   --bs-btn-hover-color: #{$color-white};
-  --bs-btn-hover-bg: #{$color-neutral-4};
-  --bs-btn-hover-border-color: #{$color-neutral-13};
+  --bs-btn-hover-bg: #{$color-accent-dark};
+  --bs-btn-hover-border-color: #{$color-accent-dark};
   --bs-btn-active-color:#{$color-white};
-  --bs-btn-active-bg: #{$color-neutral-4};
+  --bs-btn-active-bg: #{$color-accent-dark};
   --bs-btn-active-border-color: #{$color-neutral-13};
 }
 

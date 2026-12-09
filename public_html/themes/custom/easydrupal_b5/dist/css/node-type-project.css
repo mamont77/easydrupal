@@ -104,7 +104,7 @@
   letter-spacing: 0.03em;
   text-transform: uppercase;
   font-weight: 400;
-  background-color: #81a5bf;
+  background-color: #4d7897;
   padding: 1.5rem 2rem;
   color: #FFFFFF;
   text-decoration: none;
@@ -117,7 +117,7 @@
   font: var(--fa-font-solid);
 }
 .field-name-field-project-url a:hover, .field-name-field-project-url a:active, .field-name-field-project-url a:focus {
-  background-color: #5f8dae;
+  background-color: #426781;
 }
 
 .field--name-field-project-images-media {

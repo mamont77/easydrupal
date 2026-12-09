@@ -50,18 +50,18 @@
   --bs-pagination-font-size: 1rem;
   --bs-pagination-color: #4f7b9b;
   --bs-pagination-bg: #FFFFFF;
-  --bs-pagination-border-color: #81a5bf;
+  --bs-pagination-border-color: #4d7897;
   --bs-pagination-hover-color: #FFFFFF;
-  --bs-pagination-hover-bg: #81a5bf;
-  --bs-pagination-hover-border-color: #81a5bf;
+  --bs-pagination-hover-bg: #4d7897;
+  --bs-pagination-hover-border-color: #4d7897;
   --bs-pagination-focus-color: #FFFFFF;
-  --bs-pagination-focus-bg: #81a5bf;
+  --bs-pagination-focus-bg: #4d7897;
   --bs-pagination-active-color: #FFFFFF;
-  --bs-pagination-active-bg: #81a5bf;
-  --bs-pagination-active-border-color: #81a5bf;
-  --bs-pagination-disabled-color: #81a5bf;
+  --bs-pagination-active-bg: #4d7897;
+  --bs-pagination-active-border-color: #4d7897;
+  --bs-pagination-disabled-color: #4d7897;
   --bs-pagination-disabled-bg: #FFFFFF;
-  --bs-pagination-disabled-border-color: #81a5bf;
+  --bs-pagination-disabled-border-color: #4d7897;
 }
 
 .view .views-row {

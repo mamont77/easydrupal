@@ -16,17 +16,18 @@
   }
   .error-number {
     font-size: 82px;
-    color: #81A5BF;
+    color: #4D7897; /* 4.7:1 on white, WCAG 2.2 SC 1.4.3 */
     font-weight: bold;
     margin-bottom: 15px;
   }
   .error-text {
     font-size: 27px;
+    font-weight: normal;
     margin-bottom: 15px;
   }
   .logo {
     font-size: 32px;
-    color: #74B74A;
+    color: #507F33; /* 4.75:1 on white */
     text-decoration: none;
     font-weight: bold;
     margin: 0 0 15px 0;
@@ -37,7 +38,7 @@
     letter-spacing: 0.03em;
     text-transform: uppercase;
     font-weight: 500;
-    background-color: #74B74A;
+    background-color: #507F33; /* white text 4.75:1 */
     padding: 15px 20px;
     color: #fff;
     text-decoration: none;
@@ -63,14 +64,14 @@
   }
 </style>
 
-<div class="wrapper">
+<main id="main-content" class="wrapper" tabindex="-1">
   <div class="left">
-    <img class="drupal-logo" src="/themes/custom/easydrupal/logo.svg"/>
+    <img class="drupal-logo" src="{{ base_path ~ directory }}/logo.svg" alt="" />{# Decorative: the site name link follows. #}
   </div>
   <div class="right">
     <a class="logo" href="/">Make Drupal Easy</a>
     <p class="error-number">404</p>
-    <p class="error-text">... Oops! Something is missing</p>
+    <h1 class="error-text">... Oops! Something is missing</h1>
     <p class="go-home"><a href="/">Home</a></p>
   </div>
-</div>
+</main>

@@ -91,6 +91,15 @@ pre {
   border-radius: 4px;
 }
 
+// highlight.js "github" theme (loaded from the CDN by the highlight_js
+// module) colours built-ins and symbols #e36209, 3.5:1 on white. Darken them
+// to pass WCAG 2.2 SC 1.4.3 on both white and the $color-neutral-6 code
+// background.
+.hljs-built_in,
+.hljs-symbol {
+  color: #b34d07;
+}
+
 blockquote {
   border-left-color: $color-neutral-5;
   color: $color-neutral-7;

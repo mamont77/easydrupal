@@ -113,10 +113,10 @@ header .navbar {
   color: #575756;
 }
 .page-node-type-landingpage .articles h2 {
-  color: #5c8aac;
+  color: #3a5a72;
 }
 .page-node-type-landingpage .articles h2:after {
-  background-color: #5c8aac;
+  background-color: #3a5a72;
 }
 .page-node-type-landingpage .articles .field--name-field-image-media img {
   border: 0.1rem solid #81a5bf;
@@ -176,7 +176,7 @@ header .navbar {
 }
 .page-node-type-landingpage .section.feedback blockquote:before, .page-node-type-landingpage .section.feedback blockquote:after {
   font-family: helvetica, arial, sans-serif;
-  color: #81a5bf;
+  color: #4d7897;
   font-size: 3em;
   line-height: 0.1em;
 }
