@@ -7,10 +7,16 @@ _core:
 id: global
 label: Global
 tags:
-  article_author: 'https://www.facebook.com/ruslan.piskarev'
   bing: 3D3003A221DDAAA0BF0723DB08CA5591
   google_site_verification: 7BPEL8oFrMwJfCTcAqpzLtfQ3qxteBMgrOhUIawQMPM
   norton_safe_web: 3c3oskyqbhbyc2y7cveiqcsq7l5s872zmvv0tpd0gfiinjmis5-t9k39n9-0t93b78geisno7i4bzgup1ldr8gpiyp86gjp071yyy63ytnawbjwnx0-sxjgmk2hc7cu8
+  og_image: '[site:url]themes/custom/easydrupal_b5/android-chrome-512x512.png'
+  og_site_name: '[site:name]'
+  og_title: '[current-page:title]'
+  og_type: website
+  og_url: '[current-page:url:absolute]'
   pinterest: d6e072f3bd77097d62789e16fab0cccc
   robots: 'max-image-preview:large'
   title: '[current-page:title] | [site:name]'
+  twitter_cards_site: '@mamont77'
+  twitter_cards_type: summary

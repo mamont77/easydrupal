@@ -7,6 +7,15 @@ _core:
 id: front
 label: 'Front page'
 tags:
-  title: "Make Drupal Easy: The best Drupal's solutions in one place!"
+  canonical_url: '[site:url]'
   description: "The site provides short guides for how quick and easy to make the Drupal's functionality more scalable and lightweight without tons of additional modules. All guides are described very briefly - take and use."
-  keywords: 'drupal, custom module, tweeks, guide'
+  og_description: "The site provides short guides for how quick and easy to make the Drupal's functionality more scalable and lightweight without tons of additional modules. All guides are described very briefly - take and use."
+  og_title: "Make Drupal Easy: The best Drupal's solutions in one place!"
+  og_url: '[site:url]'
+  schema_web_site_name: '[site:name]'
+  schema_web_site_publisher: 'a:4:{s:4:"name";s:15:"Ruslan Piskarov";s:5:"@type";s:6:"Person";s:3:"url";s:18:"[site:url]about-me";s:6:"sameAs";s:153:"https://www.facebook.com/ruslan.piss, https://twitter.com/mamont77, https://www.drupal.org/u/ruslan-piskarov, https://www.linkedin.com/in/ruslanpiskarev/";}'
+  schema_web_site_type: WebSite
+  schema_web_site_url: '[site:url]'
+  shortlink: '[site:url]'
+  title: "Make Drupal Easy: The best Drupal's solutions in one place!"
+  twitter_cards_title: "Make Drupal Easy: The best Drupal's solutions in one place!"
