@@ -6,8 +6,14 @@
 #   /home/deasy/scripts/deploy.sh
 #
 # Pulls the current branch, installs Composer packages without dev
-# dependencies, runs database updates and rebuilds caches. When started as
-# root, it re-runs itself as the site user, so no file ends up owned by root.
+# dependencies and runs "drush deploy": database updates, configuration
+# import from config/, deploy hooks and cache rebuilds. When started as root,
+# it re-runs itself as the site user, so no file ends up owned by root.
+#
+# It stops before pulling if the active configuration already differs from
+# config/ (for example after a change in the admin UI), because the import
+# would overwrite that change. Export it and commit it first, or set
+# ALLOW_CONFIG_OVERWRITE=1 to discard it on purpose.
 
 set -euo pipefail
 
@@ -24,6 +30,7 @@ if [ "$(id -un)" != "${SITE_USER}" ]; then
   # by the site user.
   cd "${APP_ROOT}"
   exec runuser -u "${SITE_USER}" -- env HOME="/home/${SITE_USER}" \
+    ALLOW_CONFIG_OVERWRITE="${ALLOW_CONFIG_OVERWRITE:-0}" \
     "${APP_ROOT}/scripts/deploy.sh" "$@"
 fi
 
@@ -37,6 +44,14 @@ if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
   exit 1
 fi
 
+changed_config="$(drush config:status --format=list 2>/dev/null)"
+if [ -n "${changed_config}" ] && [ "${ALLOW_CONFIG_OVERWRITE:-0}" != "1" ]; then
+  echo "The active configuration differs from config/; the import would overwrite it:" >&2
+  echo "${changed_config}" >&2
+  echo "Export and commit it first, or rerun with ALLOW_CONFIG_OVERWRITE=1." >&2
+  exit 1
+fi
+
 log "git pull ($(git rev-parse --short HEAD))"
 git pull --ff-only
 log "now at $(git log -1 --oneline)"
@@ -44,10 +59,7 @@ log "now at $(git log -1 --oneline)"
 log "composer install --no-dev"
 "${COMPOSER_BIN}" install --no-dev --optimize-autoloader --no-interaction --no-progress
 
-log "database updates"
-drush updatedb -y
-
-log "cache rebuild"
-drush cache:rebuild
+log "drush deploy (database updates, config import, deploy hooks, cache rebuild)"
+drush deploy -y
 
 log "done"
