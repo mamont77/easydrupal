@@ -1,8 +1,9 @@
 # Project instructions for coding agents
 
 ## Environment
-- Drupal 11.4 on PHP 8.3, running in DDEV (`drupal/legacy-project` layout: the web root is the repository root, there is no `web/` directory). Hosted on Pantheon. Run PHP, Composer, Drush and the checks inside DDEV (`ddev composer ...`, `ddev drush ...`, `ddev exec ...`).
-- Custom modules live in `modules/custom/`. Exported site configuration lives in `config/`.
+- Drupal 11.4 on PHP 8.5, running in DDEV. Composer-built project: the web root is `public_html/`; `composer.json`, `vendor/`, `config/`, `patches/` and `private/` sit one level above it. Hosted on a CWP server (`server83`): the repository is checked out in `/home/deasy`, the web root is `/home/deasy/public_html`. Run PHP, Composer, Drush and the checks inside DDEV (`ddev composer ...`, `ddev drush ...`, `ddev exec ...`).
+- Custom modules live in `public_html/modules/custom/`, the custom theme in `public_html/themes/custom/`. Exported site configuration lives in `config/` (repository root).
+- Not in git, rebuilt by `composer install`: `vendor/`, `public_html/core/`, `public_html/libraries/`, `public_html/modules/contrib/`, `public_html/themes/contrib/` and the scaffold files (`index.php`, `autoload.php`, `update.php`, `sites/default/default.*` and similar). Add or update contrib code only with `ddev composer require/update`, never by copying files. `.htaccess` and `robots.txt` are customised, skipped by the scaffold and committed.
 
 ## Before writing code
 - Check real field and bundle names in `config/field.field.*.yml` and `config/node.type.*.yml`. Never invent them.
@@ -19,27 +20,28 @@
 ## Checks to run before finishing
 Code quality checks come from the DDEV add-on `mandclu/ddev-module-developer`. They mirror the Drupal GitLab CI jobs. Run them inside DDEV (if DDEV is not running, tell the user instead of starting it), and fix every reported error before presenting changes.
 
-1. Run `ddev checks <path>` on the custom module or theme you changed, for example `ddev checks modules/custom/easydrupal_common`. It runs PHP Lint, PHP CodeSniffer (Drupal and DrupalPractice standards), PHPStan, ESLint, Stylelint and CSpell, then PHPUnit if the earlier checks pass.
+1. Run `ddev checks <path>` on the custom module or theme you changed, for example `ddev checks public_html/modules/custom/easydrupal_common`. It runs PHP Lint, PHP CodeSniffer (Drupal and DrupalPractice standards), PHPStan, ESLint, Stylelint and CSpell, then PHPUnit if the earlier checks pass.
 2. If it fails, run `ddev checks-fixes <path>` first (it auto-fixes what it can), fix the remaining issues by hand, and re-run `ddev checks <path>` until it passes.
 3. For deprecated API and Drupal 10 → 11 work, run `ddev rector <path>`. Show the proposed changes to the user before applying them.
 4. Optional extra checks: `ddev checks --bonus <path>` adds PHP Mess Detector and PHP Compatibility. Single tools can be run on their own: `ddev phpcs`, `ddev phpstan`, `ddev phpunit`, `ddev eslint`, `ddev stylelint`, `ddev cspell`.
 
 ## Bug fixing
 - For bugs in custom modules: first write a failing Kernel test that reproduces the bug, run it, confirm it fails. Only then fix.
-- Test command: ddev exec "SIMPLETEST_DB=sqlite://localhost//tmp/test.sqlite vendor/bin/phpunit -c core <path>"
+- Test command: ddev exec "SIMPLETEST_DB=sqlite://localhost//tmp/test.sqlite vendor/bin/phpunit -c public_html/core <path>"
 
-One-time local setup for `ddev checks` (git-ignored, so every developer does it once): `ddev exec "cd core && yarn install --frozen-lockfile"` and `ln -s core/node_modules node_modules`. ESLint needs these because the root `.eslintrc.json` extends core's config. PHPUnit is skipped by `ddev checks` in this project, because the add-on looks for `web/core` and this project has no `web/` directory.
+One-time local setup for `ddev checks` (git-ignored, so every developer does it once, and again after core updates): `ddev exec "cd public_html/core && yarn install --frozen-lockfile"`. The add-on finds core through DDEV's docroot (`public_html`), so ESLint, Stylelint, CSpell and PHPUnit use `public_html/core`.
 
 Rules:
-- Check only the code you changed. Never run checks on `core` or `modules/contrib`, and never "fix" code inside patched contrib modules.
+- Check only the code you changed. Never run checks on `public_html/core` or `public_html/modules/contrib`, and never "fix" code inside patched contrib modules.
 - Do not run `ddev cspell --accept-words` without asking the user.
 - In the final summary, report the `ddev checks` result (passed or failed, and which checks).
 
 ## Project overview
-- Site "makedrupaleasy", hosted on Pantheon. Content types: `article`, `page`, `project`, `landingpage`, `feedback`, `client` (pathauto, metatag and rabbit_hole configured in `config/`).
-- Custom code: `modules/custom/easydrupal_common` (site-wide hooks: front-page library stripping, media name from image alt, file/media delete cascade) and the Bootstrap 5 subtheme `themes/custom/easydrupal_b5`.
-- Theme build (run in `themes/custom/easydrupal_b5/`): `npm install`; `gulp sass` (compile SCSS once), `gulp watch`, `gulp deploy` (production). SCSS lives in `assets/scss/`, compiled CSS in `dist/css/`.
-- Do not modify `core/`. Contrib modules are managed by Composer; local patches live in `patches/` and are declared in `composer.json` under `extra.patches`.
+- Site "makedrupaleasy", hosted on the CWP server `server83`. Content types: `article`, `page`, `project`, `landingpage`, `feedback`, `client` (pathauto, metatag and rabbit_hole configured in `config/`).
+- Custom code: `public_html/modules/custom/easydrupal_common` (site-wide hooks: front-page library stripping, media name from image alt, file/media delete cascade) and the Bootstrap 5 subtheme `public_html/themes/custom/easydrupal_b5`. `public_html/modules/modified/geshifilter` is a locally modified contrib module kept in git.
+- Theme build (run in `public_html/themes/custom/easydrupal_b5/`): `npm install`; `gulp sass` (compile SCSS once), `gulp watch`, `gulp deploy` (production). SCSS lives in `assets/scss/`, compiled CSS in `dist/css/`.
+- Do not modify `public_html/core/` or contrib code. Contrib modules are managed by Composer; local patches live in `patches/` and are declared in `composer.json` under `extra.patches`.
+- Deploy on the server (from `/home/deasy`): `git pull`, `composer install --no-dev --optimize-autoloader`, `vendor/bin/drush updatedb -y`, `vendor/bin/drush cr`. Switch to `vendor/bin/drush deploy` (which also imports `config/`) only after `drush config:status` on production shows no differences.
 
 <!-- ai-best-practices:start -->
 <!-- Do not edit by hand inside the ai-best-practices markers in AGENTS.md; this block is regenerated when you update drupal/ai_best_practices. -->

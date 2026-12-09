@@ -1,13 +1,8 @@
 {
-    "name": "drupal/legacy-project",
-    "description": "Project template for Drupal 8 projects with composer following drupal/drupal layout",
+    "name": "makedrupaleasy/makedrupaleasy",
+    "description": "makedrupaleasy.com: Composer-managed Drupal site with public_html as the web root.",
     "type": "project",
     "license": "GPL-2.0-or-later",
-    "homepage": "https://www.drupal.org/project/drupal",
-    "support": {
-        "docs": "https://www.drupal.org/docs/user_guide/en/index.html",
-        "chat": "https://www.drupal.org/node/314178"
-    },
     "repositories": [
         {
             "type": "composer",
@@ -20,6 +15,7 @@
     ],
     "require": {
         "bower-asset/blazy": "^1.8",
+        "bower-asset/sharrre": "1.3.5",
         "bower-asset/slick-carousel": "^1.8",
         "composer/installers": "^2.2",
         "cweagans/composer-patches": "^1.7",
@@ -37,7 +33,6 @@
         "drupal/config_partial_export": "^2.0@beta",
         "drupal/contact": "^1.0",
         "drupal/core-composer-scaffold": "^11.4",
-        "drupal/core-project-message": "^11.4",
         "drupal/core-recommended": "^11.4",
         "drupal/country": "^2.2",
         "drupal/country_block": "^1.0",
@@ -92,8 +87,8 @@
         "grasmash/drupal-security-warning": "^2.0",
         "mglaman/composer-drupal-lenient": "^2.0",
         "npm-asset/slick-carousel": "1.6.0",
-        "oomphinc/composer-installers-extender": "^2.0",
-        "topfloor/composer-cleanup-vcs-dirs": "^1.1"
+        "npm-asset/waypoints": "4.0.0",
+        "oomphinc/composer-installers-extender": "^2.0"
     },
     "conflict": {
         "drupal/drupal": "*"
@@ -113,15 +108,13 @@
             "dealerdirect/phpcodesniffer-composer-installer": true,
             "drupal/ai_best_practices": true,
             "drupal/core-composer-scaffold": true,
-            "drupal/core-project-message": true,
             "grasmash/drupal-security-warning": true,
             "mglaman/composer-drupal-lenient": true,
             "oomphinc/composer-installers-extender": true,
             "php-http/discovery": true,
             "phpstan/extension-installer": true,
             "symfony/runtime": true,
-            "tbachert/spi": true,
-            "topfloor/composer-cleanup-vcs-dirs": true
+            "tbachert/spi": true
         }
     },
     "extra": {
@@ -131,8 +124,9 @@
                 ".gitattributes": ".gitattributes"
             },
             "locations": {
-                "web-root": "./"
+                "web-root": "public_html/"
             },
+            "gitignore": false,
             "file-mapping": {
                 "[web-root]/.htaccess": {
                     "mode": "skip"
@@ -142,73 +136,51 @@
                 }
             }
         },
-        "merge-plugin": {
-            "include": [
-                "modules/contrib/*/composer.libraries.json",
-                "modules/custom/*/composer.json",
-                "themes/custom/*/composer.json"
-            ]
-        },
         "installer-types": [
             "component",
             "bower-asset",
             "npm-asset"
         ],
         "installer-paths": {
-            "core": [
+            "public_html/core": [
                 "type:drupal-core"
             ],
-            "libraries/chosen": [
+            "public_html/libraries/chosen": [
                 "npm-asset/chosen-js"
             ],
-            "libraries/slick": [
+            "public_html/libraries/slick": [
                 "bower-asset/slick-carousel",
                 "npm-asset/slick-carousel"
             ],
-            "libraries/{$name}": [
+            "public_html/libraries/jquery-waypoints": [
+                "npm-asset/waypoints"
+            ],
+            "public_html/libraries/sharrre": [
+                "bower-asset/sharrre"
+            ],
+            "public_html/libraries/{$name}": [
                 "type:drupal-library",
                 "type:component",
                 "type:bower-asset",
                 "type:npm-asset"
             ],
-            "modules/contrib/{$name}": [
+            "public_html/modules/contrib/{$name}": [
                 "type:drupal-module"
             ],
-            "profiles/contrib/{$name}": [
+            "public_html/profiles/contrib/{$name}": [
                 "type:drupal-profile"
             ],
-            "themes/contrib/{$name}": [
+            "public_html/themes/contrib/{$name}": [
                 "type:drupal-theme"
             ],
             "drush/Commands/contrib/{$name}": [
                 "type:drupal-drush"
             ],
-            "modules/custom/{$name}": [
+            "public_html/modules/custom/{$name}": [
                 "type:drupal-custom-module"
             ],
-            "themes/custom/{$name}": [
+            "public_html/themes/custom/{$name}": [
                 "type:drupal-custom-theme"
-            ]
-        },
-        "drupal-core-project-message": {
-            "include-keys": [
-                "homepage",
-                "support"
-            ],
-            "post-create-project-cmd-message": [
-                "<bg=blue;fg=white>                                                         </>",
-                "<bg=blue;fg=white>  Congratulations, you’ve installed the Drupal codebase  </>",
-                "<bg=blue;fg=white>  from the drupal/legacy-project template!               </>",
-                "<bg=blue;fg=white>                                                         </>",
-                "",
-                "<bg=yellow;fg=black>Next steps</>:",
-                "  * Install the site: https://www.drupal.org/docs/8/install",
-                "  * Read the user guide: https://www.drupal.org/docs/user_guide/en/index.html",
-                "  * Get support: https://www.drupal.org/support",
-                "  * Get involved with the Drupal community:",
-                "      https://www.drupal.org/getting-involved",
-                "  * Remove the plugin that prints this message:",
-                "      composer remove drupal/core-project-message"
             ]
         },
         "enable-patching": true,
@@ -240,24 +212,6 @@
             },
             "npm-asset/slick-carousel": {
                 "3467129: Incompatibility with Drupal 11/jQuery 4": "https://www.drupal.org/files/issues/2025-02-17/compatibility_jQuery_4.patch"
-            }
-        },
-        "old-patches": {
-            "drupal/core": {
-                "2981434: Default theme favicon for administration theme": "https://www.drupal.org/files/issues/2019-12-14/default-theme-favicon-for-administration-theme-2981434-7.patch",
-                "Own: Hide version of Drupal": "patches/drupal-core-hide-version.patch"
-            },
-            "drupal/geshifilter": {
-                "3137937: Theme functions are deprecated in geshifield": "https://www.drupal.org/files/issues/2020-11-06/theme_function_deprecated--3137937-2.patch"
-            },
-            "drupal/disqus": {
-                "1508786: Lazy load / async load Disqus libraries for better performance": "https://www.drupal.org/files/issues/2022-10-20/disqus-1508786-lazyload-intersectionobserver-47-1.x.patch"
-            },
-            "drupal/advagg": {
-                "3375725: Deprecated function: Creation of dynamic property": "https://www.drupal.org/files/issues/2024-01-16/deprecated-function-creation-of-dynamic-property-3375725-17.patch"
-            },
-            "drupal/devel_entity_updates": {
-                "#3454902: D11": "https://git.drupalcode.org/project/devel_entity_updates/-/merge_requests/5.diff"
             }
         },
         "drupal-lenient": {
