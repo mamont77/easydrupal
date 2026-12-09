@@ -149,3 +149,16 @@ function easydrupal_b5_form_user_login_form_alter(&$form, FormStateInterface $fo
   $form['pass']['#attributes']['placeholder'][] = $form['pass']['#title'] . ' *';
   unset($form['pass']['#title'], $form['pass']['#description']);
 }
+
+/**
+ * Implements hook_preprocess_HOOK() for responsive_image_formatter.
+ *
+ * The project screenshot in the front page's projects section
+ * (.section.projects) is near the top of the page and loaded eagerly: ask
+ * the browser to fetch it with high priority.
+ */
+function easydrupal_b5_preprocess_responsive_image_formatter(array &$variables): void {
+  if (($variables['responsive_image_style_id'] ?? NULL) === 'project_landing_page') {
+    $variables['responsive_image']['#attributes']['fetchpriority'] = 'high';
+  }
+}
