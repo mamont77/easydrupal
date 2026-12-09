@@ -10,6 +10,12 @@ tags:
   canonical_url: '[site:url]'
   description: "The site provides short guides for how quick and easy to make the Drupal's functionality more scalable and lightweight without tons of additional modules. All guides are described very briefly - take and use."
   og_description: "The site provides short guides for how quick and easy to make the Drupal's functionality more scalable and lightweight without tons of additional modules. All guides are described very briefly - take and use."
+  og_image: '[site:url]themes/custom/easydrupal_b5/assets/images/og/makedrupaleasy-1200x630.jpg'
+  og_image_alt: 'Make Drupal Easy: short, practical Drupal guides'
+  og_image_height: '630'
+  og_image_secure_url: '[site:url]themes/custom/easydrupal_b5/assets/images/og/makedrupaleasy-1200x630.jpg'
+  og_image_type: image/jpeg
+  og_image_width: '1200'
   og_title: "Make Drupal Easy: The best Drupal's solutions in one place!"
   og_url: '[site:url]'
   schema_web_site_name: '[site:name]'
@@ -18,4 +24,7 @@ tags:
   schema_web_site_url: '[site:url]'
   shortlink: '[site:url]'
   title: "Make Drupal Easy: The best Drupal's solutions in one place!"
+  twitter_cards_image: '[site:url]themes/custom/easydrupal_b5/assets/images/og/makedrupaleasy-1200x630.jpg'
+  twitter_cards_image_alt: 'Make Drupal Easy: short, practical Drupal guides'
   twitter_cards_title: "Make Drupal Easy: The best Drupal's solutions in one place!"
+  twitter_cards_type: summary_large_image
