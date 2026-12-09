@@ -190,7 +190,8 @@
         },
         "patches": {
             "drupal/core": {
-                "2981434: Default theme favicon for administration theme": "https://www.drupal.org/files/issues/2025-11-15/default-theme-favicon-for-administration-theme-2981434-20.patch"
+                "2981434: Default theme favicon for administration theme": "https://www.drupal.org/files/issues/2025-11-15/default-theme-favicon-for-administration-theme-2981434-20.patch",
+                "2671162: Also use text editor (CKEditor) for \"summary\" of a text field": "https://www.drupal.org/files/issues/2025-08-23/2671162-158.patch"
             },
             "drupal/geshifilter": {
                 "3137937: Theme functions are deprecated in geshifield": "https://www.drupal.org/files/issues/2020-11-06/theme_function_deprecated--3137937-2.patch"
