@@ -1,6 +1,6 @@
 cache:
   page:
-    max_age: 16588800
+    max_age: 3600
 css:
   preprocess: true
   compress: true
