@@ -4,10 +4,12 @@ namespace Drupal\asset_injector\Entity;
 
 use Drupal\asset_injector\AssetFileStorage;
 use Drupal\asset_injector\AssetInjectorInterface;
+use Drupal\Core\Condition\ConditionInterface;
 use Drupal\Core\Condition\ConditionPluginCollection;
 use Drupal\Core\Config\Entity\ConfigEntityBase;
 use Drupal\Core\Entity\EntityStorageInterface;
 use Drupal\Core\Entity\EntityWithPluginCollectionInterface;
+use Drupal\Core\Executable\ExecutableManagerInterface;
 
 /**
  * Class AssetInjectorBase: Base asset injector class.
@@ -75,7 +77,7 @@ abstract class AssetInjectorBase extends ConfigEntityBase implements AssetInject
   /**
    * {@inheritdoc}
    */
-  public function libraryNameSuffix() {
+  public function libraryNameSuffix(): string {
     $extension = $this->extension();
     return "$extension.$this->id";
   }
@@ -83,17 +85,17 @@ abstract class AssetInjectorBase extends ConfigEntityBase implements AssetInject
   /**
    * {@inheritdoc}
    */
-  abstract public function libraryInfo();
+  abstract public function libraryInfo(): array;
 
   /**
    * {@inheritdoc}
    */
-  abstract public function extension();
+  abstract public function extension(): string;
 
   /**
    * {@inheritdoc}
    */
-  public function internalFileUri() {
+  public function internalFileUri(): string {
     $storage = new AssetFileStorage($this);
     return $storage->createFile();
   }
@@ -101,7 +103,7 @@ abstract class AssetInjectorBase extends ConfigEntityBase implements AssetInject
   /**
    * {@inheritdoc}
    */
-  public function filePathRelativeToDrupalRoot() {
+  public function filePathRelativeToDrupalRoot(): string {
     $path = \Drupal::service('file_url_generator')
       ->generateAbsoluteString($this->internalFileUri());
     return str_replace(base_path(), '/', parse_url($path, PHP_URL_PATH));
@@ -110,7 +112,7 @@ abstract class AssetInjectorBase extends ConfigEntityBase implements AssetInject
   /**
    * {@inheritdoc}
    */
-  public function getCode() {
+  public function getCode(): string {
     return $this->code;
   }
 
@@ -149,14 +151,14 @@ abstract class AssetInjectorBase extends ConfigEntityBase implements AssetInject
   /**
    * {@inheritdoc}
    */
-  public function getConditions() {
+  public function getConditions(): array {
     return $this->getConditionsCollection()->getConfiguration();
   }
 
   /**
    * {@inheritdoc}
    */
-  public function setConditionsConfig($instance_id, array $configuration) {
+  public function setConditionsConfig($instance_id, array $configuration): self {
     $conditions = $this->getConditionsCollection();
     if (!$conditions->has($instance_id)) {
       $configuration['id'] = $instance_id;
@@ -171,7 +173,7 @@ abstract class AssetInjectorBase extends ConfigEntityBase implements AssetInject
   /**
    * {@inheritdoc}
    */
-  public function getConditionsCollection() {
+  public function getConditionsCollection(): ConditionPluginCollection {
     if (!isset($this->conditionsCollection)) {
       $this->conditionsCollection = new ConditionPluginCollection($this->conditionPluginManager(), $this->get('conditions'));
     }
@@ -181,14 +183,15 @@ abstract class AssetInjectorBase extends ConfigEntityBase implements AssetInject
   /**
    * {@inheritdoc}
    */
-  public function setConditionsCollection(ConditionPluginCollection $conditions) {
+  public function setConditionsCollection(ConditionPluginCollection $conditions): self {
     $this->conditionsCollection = $conditions;
+    return $this;
   }
 
   /**
    * {@inheritdoc}
    */
-  public function getConditionsInstance($instance_id) {
+  public function getConditionsInstance($instance_id): ConditionInterface {
     return $this->getConditionsCollection()->get($instance_id);
   }
 
@@ -198,7 +201,7 @@ abstract class AssetInjectorBase extends ConfigEntityBase implements AssetInject
    * @return \Drupal\Core\Executable\ExecutableManagerInterface
    *   The condition plugin manager.
    */
-  protected function conditionPluginManager() {
+  protected function conditionPluginManager(): ExecutableManagerInterface {
     if (!isset($this->conditionPluginManager)) {
       $this->conditionPluginManager = \Drupal::service('plugin.manager.condition');
     }

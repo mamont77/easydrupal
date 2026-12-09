@@ -1,10 +1,5 @@
 <?php
 
-/**
- * @file
- * Contains \Drupal\smart_ip\DatabaseFileEvent.
- */
-
 namespace Drupal\smart_ip;
 
 use Drupal\Component\EventDispatcher\Event;

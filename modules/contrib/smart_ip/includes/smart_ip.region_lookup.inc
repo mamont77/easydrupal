@@ -1,22 +1,24 @@
 <?php
+
 /**
  * @file
  * Utility to get region name (Federal Information Processing Standards).
  */
 
- /**
+/**
  * Get region name (Federal Information Processing Standards).
  *
- * @param $country_code
+ * @param string $country_code
  *   ISO 3166 2-character country code.
- * @param $region_code
+ * @param string $region_code
  *   Region code (FIPS).
+ *
  * @return string
  *   Region name.
  */
 function smart_ip_get_region($country_code, $region_code): string {
-  $region_codes = array(
-    'AD' => array(
+  $region_codes = [
+    'AD' => [
       '02' => t('Canillo'),
       '03' => t('Encamp'),
       '04' => t('La Massana'),
@@ -24,8 +26,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '06' => t('Sant Julia de Loria'),
       '07' => t('Andorra la Vella'),
       '08' => t('Escaldes-Engordany'),
-    ),
-    'AE' => array(
+    ],
+    'AE' => [
       '01' => t('Abu Dhabi'),
       '02' => t('Ajman'),
       '03' => t('Dubai'),
@@ -33,8 +35,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '05' => t('Ras Al Khaimah'),
       '06' => t('Sharjah'),
       '07' => t('Umm Al Quwain'),
-    ),
-    'AF' => array(
+    ],
+    'AF' => [
       '01' => t('Badakhshan'),
       '02' => t('Badghis'),
       '03' => t('Baghlan'),
@@ -73,8 +75,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '40' => t('Parvan'),
       '41' => t('Daykondi'),
       '42' => t('Panjshir'),
-    ),
-    'AG' => array(
+    ],
+    'AG' => [
       '01' => t('Barbuda'),
       '03' => t('Saint George'),
       '04' => t('Saint John'),
@@ -82,8 +84,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '06' => t('Saint Paul'),
       '07' => t('Saint Peter'),
       '08' => t('Saint Philip'),
-    ),
-    'AL' => array(
+    ],
+    'AL' => [
       '40' => t('Berat'),
       '41' => t('Diber'),
       '42' => t('Durres'),
@@ -96,8 +98,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '49' => t('Shkoder'),
       '50' => t('Tirane'),
       '51' => t('Vlore'),
-    ),
-    'AM' => array(
+    ],
+    'AM' => [
       '01' => t('Aragatsotn'),
       '02' => t('Ararat'),
       '03' => t('Armavir'),
@@ -109,8 +111,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '09' => t('Tavush'),
       '10' => t("Vayots' Dzor"),
       '11' => t('Yerevan'),
-    ),
-    'AO' => array(
+    ],
+    'AO' => [
       '01' => t('Benguela'),
       '02' => t('Bie'),
       '03' => t('Cabinda'),
@@ -130,8 +132,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '18' => t('Lunda Sul'),
       '19' => t('Bengo'),
       '20' => t('Luanda'),
-    ),
-    'AR' => array(
+    ],
+    'AR' => [
       '01' => t('Buenos Aires'),
       '02' => t('Catamarca'),
       '03' => t('Chaco'),
@@ -156,8 +158,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '22' => t('Santiago del Estero'),
       '23' => t('Tierra del Fuego'),
       '24' => t('Tucuman'),
-    ),
-    'AT' => array(
+    ],
+    'AT' => [
       '01' => t('Burgenland'),
       '02' => t('Karnten'),
       '03' => t('Niederosterreich'),
@@ -167,8 +169,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '07' => t('Tirol'),
       '08' => t('Vorarlberg'),
       '09' => t('Wien'),
-    ),
-    'AU' => array(
+    ],
+    'AU' => [
       '01' => t('Australian Capital Territory'),
       '02' => t('New South Wales'),
       '03' => t('Northern Territory'),
@@ -177,8 +179,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '06' => t('Tasmania'),
       '07' => t('Victoria'),
       '08' => t('Western Australia'),
-    ),
-    'AZ' => array(
+    ],
+    'AZ' => [
       '01' => t('Abseron'),
       '02' => t('Agcabadi'),
       '03' => t('Agdam'),
@@ -250,12 +252,12 @@ function smart_ip_get_region($country_code, $region_code): string {
       '69' => t('Zangilan'),
       '70' => t('Zaqatala'),
       '71' => t('Zardab'),
-    ),
-    'BA' => array(
+    ],
+    'BA' => [
       '01' => t('Federation of Bosnia and Herzegovina'),
       '02' => t('Republika Srpska'),
-    ),
-    'BB' => array(
+    ],
+    'BB' => [
       '01' => t('Christ Church'),
       '02' => t('Saint Andrew'),
       '03' => t('Saint George'),
@@ -267,8 +269,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '09' => t('Saint Peter'),
       '10' => t('Saint Philip'),
       '11' => t('Saint Thomas'),
-    ),
-    'BD' => array(
+    ],
+    'BD' => [
       '01' => t('Barisal'),
       '04' => t('Bandarban'),
       '05' => t('Comilla'),
@@ -339,8 +341,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '84' => t('Chittagong'),
       '85' => t('Barisal'),
       '86' => t('Sylhet'),
-    ),
-    'BE' => array(
+    ],
+    'BE' => [
       '01' => t('Antwerpen'),
       '02' => t('Brabant'),
       '03' => t('Hainaut'),
@@ -353,8 +355,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '10' => t('Brabant Wallon'),
       '11' => t('Brussels Hoofdstedelijk Gewest'),
       '12' => t('Vlaams-Brabant'),
-    ),
-    'BF' => array(
+    ],
+    'BF' => [
       '15' => t('Bam'),
       '19' => t('Boulkiemde'),
       '20' => t('Ganzourgou'),
@@ -400,8 +402,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '76' => t('Yatenga'),
       '77' => t('Ziro'),
       '78' => t('Zondoma'),
-    ),
-    'BG' => array(
+    ],
+    'BG' => [
       '33' => t('Mikhaylovgrad'),
       '38' => t('Blagoevgrad'),
       '39' => t('Burgas'),
@@ -431,8 +433,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '63' => t('Vidin'),
       '64' => t('Vratsa'),
       '65' => t('Yambol'),
-    ),
-    'BH' => array(
+    ],
+    'BH' => [
       '01' => t('Al Hadd'),
       '02' => t('Al Manamah'),
       '03' => t('Al Muharraq'),
@@ -451,8 +453,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '17' => t('Al Janubiyah'),
       '18' => t('Ash Shamaliyah'),
       '19' => t('Al Wusta'),
-    ),
-    'BI' => array(
+    ],
+    'BI' => [
       '02' => t('Bujumbura'),
       '09' => t('Bubanza'),
       '10' => t('Bururi'),
@@ -469,8 +471,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '21' => t('Ruyigi'),
       '22' => t('Muramvya'),
       '23' => t('Mwaro'),
-    ),
-    'BJ' => array(
+    ],
+    'BJ' => [
       '01' => t('Atakora'),
       '02' => t('Atlantique'),
       '03' => t('Borgou'),
@@ -489,8 +491,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '16' => t('Oueme'),
       '17' => t('Plateau'),
       '18' => t('Zou'),
-    ),
-    'BM' => array(
+    ],
+    'BM' => [
       '01' => t('Devonshire'),
       '02' => t('Hamilton'),
       '03' => t('Hamilton'),
@@ -502,8 +504,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '09' => t('Smiths'),
       '10' => t('Southampton'),
       '11' => t('Warwick'),
-    ),
-    'BN' => array(
+    ],
+    'BN' => [
       '07' => t('Alibori'),
       '08' => t('Belait'),
       '09' => t('Brunei and Muara'),
@@ -516,8 +518,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '16' => t('Oueme'),
       '17' => t('Plateau'),
       '18' => t('Zou'),
-    ),
-    'BO' => array(
+    ],
+    'BO' => [
       '01' => t('Chuquisaca'),
       '02' => t('Cochabamba'),
       '03' => t('El Beni'),
@@ -527,8 +529,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '07' => t('Potosi'),
       '08' => t('Santa Cruz'),
       '09' => t('Tarija'),
-    ),
-    'BR' => array(
+    ],
+    'BR' => [
       '01' => t('Acre'),
       '02' => t('Alagoas'),
       '03' => t('Amapa'),
@@ -556,8 +558,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '29' => t('Goias'),
       '30' => t('Pernambuco'),
       '31' => t('Tocantins'),
-    ),
-    'BS' => array(
+    ],
+    'BS' => [
       '05' => t('Bimini'),
       '06' => t('Cat Island'),
       '10' => t('Exuma'),
@@ -579,8 +581,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '33' => t('Rock Sound'),
       '34' => t('Sandy Point'),
       '35' => t('San Salvador and Rum Cay'),
-    ),
-    'BT' => array(
+    ],
+    'BT' => [
       '05' => t('Bumthang'),
       '06' => t('Chhukha'),
       '07' => t('Chirang'),
@@ -599,8 +601,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '20' => t('Thimphu'),
       '21' => t('Tongsa'),
       '22' => t('Wangdi Phodrang'),
-    ),
-    'BW' => array(
+    ],
+    'BW' => [
       '01' => t('Central'),
       '03' => t('Ghanzi'),
       '04' => t('Kgalagadi'),
@@ -610,8 +612,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '09' => t('South-East'),
       '10' => t('Southern'),
       '11' => t('North-West'),
-    ),
-    'BY' => array(
+    ],
+    'BY' => [
       '01' => t("Brestskaya Voblasts'"),
       '02' => t("Homyel'skaya Voblasts'"),
       '03' => t("Hrodzyenskaya Voblasts'"),
@@ -619,16 +621,16 @@ function smart_ip_get_region($country_code, $region_code): string {
       '05' => t("Minskaya Voblasts'"),
       '06' => t("Mahilyowskaya Voblasts'"),
       '07' => t("Vitsyebskaya Voblasts'"),
-    ),
-    'BZ' => array(
+    ],
+    'BZ' => [
       '01' => t('Belize'),
       '02' => t('Cayo'),
       '03' => t('Corozal'),
       '04' => t('Orange Walk'),
       '05' => t('Stann Creek'),
       '06' => t('Toledo'),
-    ),
-    'CA' => array(
+    ],
+    'CA' => [
       'AB' => t('Alberta'),
       'BC' => t('British Columbia'),
       'MB' => t('Manitoba'),
@@ -642,8 +644,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       'QC' => t('Quebec'),
       'SK' => t('Saskatchewan'),
       'YT' => t('Yukon Territory'),
-    ),
-    'CD' => array(
+    ],
+    'CD' => [
       '01' => t('Bandundu'),
       '02' => t('Equateur'),
       '04' => t('Kasai-Oriental'),
@@ -656,8 +658,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '11' => t('Nord-Kivu'),
       '12' => t('Sud-Kivu'),
       '13' => t('Cuvette'),
-    ),
-    'CF' => array(
+    ],
+    'CF' => [
       '01' => t('Bamingui-Bangoran'),
       '02' => t('Basse-Kotto'),
       '03' => t('Haute-Kotto'),
@@ -675,8 +677,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '16' => t('Sangha-Mbaere'),
       '17' => t('Ombella-Mpoko'),
       '18' => t('Bangui'),
-    ),
-    'CG' => array(
+    ],
+    'CG' => [
       '01' => t('Bouenza'),
       '03' => t('Cuvette'),
       '04' => t('Kouilou'),
@@ -687,8 +689,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '10' => t('Sangha'),
       '11' => t('Pool'),
       '12' => t('Brazzaville'),
-    ),
-    'CH' => array(
+    ],
+    'CH' => [
       '01' => t('Aargau'),
       '02' => t('Ausser-Rhoden'),
       '03' => t('Basel-Landschaft'),
@@ -715,8 +717,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '24' => t('Zug'),
       '25' => t('Zurich'),
       '26' => t('Jura'),
-    ),
-    'CI' => array(
+    ],
+    'CI' => [
       '05' => t('Atacama'),
       '06' => t('Biobio'),
       '51' => t('Sassandra'),
@@ -740,8 +742,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '90' => t('Vallee du Bandama'),
       '91' => t('Worodougou'),
       '92' => t('Zanzan'),
-    ),
-    'CL' => array(
+    ],
+    'CL' => [
       '01' => t('Valparaiso'),
       '02' => t('Aisen del General Carlos Ibanez del Campo'),
       '03' => t('Antofagasta'),
@@ -755,8 +757,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '11' => t('Maule'),
       '12' => t('Region Metropolitana'),
       '13' => t('Tarapaca'),
-    ),
-    'CM' => array(
+    ],
+    'CM' => [
       '04' => t('Est'),
       '05' => t('Littoral'),
       '07' => t('Nord-Ouest'),
@@ -767,8 +769,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '12' => t('Extreme-Nord'),
       '13' => t('Nord'),
       '14' => t('Sud'),
-    ),
-    'CN' => array(
+    ],
+    'CN' => [
       '01' => t('Anhui'),
       '02' => t('Zhejiang'),
       '03' => t('Jiangxi'),
@@ -800,8 +802,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '31' => t('Hainan'),
       '32' => t('Sichuan'),
       '33' => t('Chongqing'),
-    ),
-    'CO' => array(
+    ],
+    'CO' => [
       '01' => t('Amazonas'),
       '02' => t('Antioquia'),
       '03' => t('Arauca'),
@@ -839,8 +841,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '36' => t('Boyaca'),
       '37' => t('Caldas'),
       '38' => t('Magdalena'),
-    ),
-    'CR' => array(
+    ],
+    'CR' => [
       '01' => t('Alajuela'),
       '02' => t('Cartago'),
       '03' => t('Guanacaste'),
@@ -848,8 +850,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '06' => t('Limon'),
       '07' => t('Puntarenas'),
       '08' => t('San Jose'),
-    ),
-    'CU' => array(
+    ],
+    'CU' => [
       '01' => t('Pinar del Rio'),
       '02' => t('Ciudad de la Habana'),
       '03' => t('Matanzas'),
@@ -865,8 +867,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '14' => t('Sancti Spiritus'),
       '15' => t('Santiago de Cuba'),
       '16' => t('Villa Clara'),
-    ),
-    'CV' => array(
+    ],
+    'CV' => [
       '01' => t('Boa Vista'),
       '02' => t('Brava'),
       '04' => t('Maio'),
@@ -883,16 +885,16 @@ function smart_ip_get_region($country_code, $region_code): string {
       '18' => t('Sao Filipe'),
       '19' => t('Sao Miguel'),
       '20' => t('Tarrafal'),
-    ),
-    'CY' => array(
+    ],
+    'CY' => [
       '01' => t('Famagusta'),
       '02' => t('Kyrenia'),
       '03' => t('Larnaca'),
       '04' => t('Nicosia'),
       '05' => t('Limassol'),
       '06' => t('Paphos'),
-    ),
-    'CZ' => array(
+    ],
+    'CZ' => [
       '03' => t('Blansko'),
       '04' => t('Breclav'),
       '20' => t('Hradec Kralove'),
@@ -922,8 +924,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '88' => t('Stredocesky kraj'),
       '89' => t('Ustecky kraj'),
       '90' => t('Zlinsky kraj'),
-    ),
-    'DE' => array(
+    ],
+    'DE' => [
       '01' => t('Baden-Wurttemberg'),
       '02' => t('Bayern'),
       '03' => t('Bremen'),
@@ -940,16 +942,16 @@ function smart_ip_get_region($country_code, $region_code): string {
       '14' => t('Sachsen-Anhalt'),
       '15' => t('Thuringen'),
       '16' => t('Berlin'),
-    ),
-    'DJ' => array(
+    ],
+    'DJ' => [
       '01' => t('Ali Sabieh'),
       '04' => t('Obock'),
       '05' => t('Tadjoura'),
       '06' => t('Dikhil'),
       '07' => t('Djibouti'),
       '08' => t('Arta'),
-    ),
-    'DK' => array(
+    ],
+    'DK' => [
       '01' => t('Arhus'),
       '02' => t('Bornholm'),
       '03' => t('Frederiksborg'),
@@ -970,8 +972,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '19' => t('Nordjylland'),
       '20' => t('Sjelland'),
       '21' => t('Syddanmark'),
-    ),
-    'DM' => array(
+    ],
+    'DM' => [
       '02' => t('Saint Andrew'),
       '03' => t('Saint David'),
       '04' => t('Saint George'),
@@ -982,8 +984,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '09' => t('Saint Patrick'),
       '10' => t('Saint Paul'),
       '11' => t('Saint Peter'),
-    ),
-    'DO' => array(
+    ],
+    'DO' => [
       '01' => t('Azua'),
       '02' => t('Baoruco'),
       '03' => t('Barahona'),
@@ -1018,8 +1020,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '35' => t('Peravia'),
       '36' => t('San Jose de Ocoa'),
       '37' => t('Santo Domingo'),
-    ),
-    'DZ' => array(
+    ],
+    'DZ' => [
       '01' => t('Alger'),
       '03' => t('Batna'),
       '04' => t('Constantine'),
@@ -1068,8 +1070,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '54' => t('Tindouf'),
       '55' => t('Tipaza'),
       '56' => t('Tissemsilt'),
-    ),
-    'EC' => array(
+    ],
+    'EC' => [
       '01' => t('Galapagos'),
       '02' => t('Azuay'),
       '03' => t('Bolivar'),
@@ -1092,8 +1094,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '22' => t('Sucumbios'),
       '23' => t('Napo'),
       '24' => t('Orellana'),
-    ),
-    'EE' => array(
+    ],
+    'EE' => [
       '01' => t('Harjumaa'),
       '02' => t('Hiiumaa'),
       '03' => t('Ida-Virumaa'),
@@ -1115,8 +1117,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '19' => t('Valgamaa'),
       '20' => t('Viljandimaa'),
       '21' => t('Vorumaa'),
-    ),
-    'EG' => array(
+    ],
+    'EG' => [
       '01' => t('Ad Daqahliyah'),
       '02' => t('Al Bahr al Ahmar'),
       '03' => t('Al Buhayrah'),
@@ -1143,16 +1145,16 @@ function smart_ip_get_region($country_code, $region_code): string {
       '24' => t('Suhaj'),
       '26' => t("Janub Sina'"),
       '27' => t("Shamal Sina'"),
-    ),
-    'ER' => array(
+    ],
+    'ER' => [
       '01' => t('Anseba'),
       '02' => t('Debub'),
       '03' => t("Debubawi K'eyih Bahri"),
       '04' => t('Gash Barka'),
       '05' => t("Ma'akel"),
       '06' => t("Semenawi K'eyih Bahri"),
-    ),
-    'ES' => array(
+    ],
+    'ES' => [
       '07' => t('Islas Baleares'),
       '27' => t('La Rioja'),
       '29' => t('Madrid'),
@@ -1170,8 +1172,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '58' => t('Galicia'),
       '59' => t('Pais Vasco'),
       '60' => t('Comunidad Valenciana'),
-    ),
-    'ET' => array(
+    ],
+    'ET' => [
       '02' => t('Amhara'),
       '07' => t('Somali'),
       '08' => t('Gambella'),
@@ -1191,29 +1193,29 @@ function smart_ip_get_region($country_code, $region_code): string {
       '52' => t('Sumale'),
       '53' => t('Tigray'),
       '54' => t('YeDebub Biheroch Bihereseboch na Hizboch'),
-    ),
-    'FI' => array(
+    ],
+    'FI' => [
       '01' => t('Aland'),
       '06' => t('Lapland'),
       '08' => t('Oulu'),
       '13' => t('Southern Finland'),
       '14' => t('Eastern Finland'),
       '15' => t('Western Finland'),
-    ),
-    'FJ' => array(
+    ],
+    'FJ' => [
       '01' => t('Central'),
       '02' => t('Eastern'),
       '03' => t('Northern'),
       '04' => t('Rotuma'),
       '05' => t('Western'),
-    ),
-    'FM' => array(
+    ],
+    'FM' => [
       '01' => t('Kosrae'),
       '02' => t('Pohnpei'),
       '03' => t('Chuuk'),
       '04' => t('Yap'),
-    ),
-    'FR' => array(
+    ],
+    'FR' => [
       '97' => t('Aquitaine'),
       '98' => t('Auvergne'),
       '99' => t('Basse-Normandie'),
@@ -1236,8 +1238,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       'B8' => t("Provence-Alpes-Cote d'Azur"),
       'B9' => t('Rhone-Alpes'),
       'C1' => t('Alsace'),
-    ),
-    'GA' => array(
+    ],
+    'GA' => [
       '01' => t('Estuaire'),
       '02' => t('Haut-Ogooue'),
       '03' => t('Moyen-Ogooue'),
@@ -1247,8 +1249,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '07' => t('Ogooue-Lolo'),
       '08' => t('Ogooue-Maritime'),
       '09' => t('Woleu-Ntem'),
-    ),
-    'GB' => array(
+    ],
+    'GB' => [
       '01' => t('Avon'),
       '03' => t('Berkshire'),
       '07' => t('Cleveland'),
@@ -1501,16 +1503,16 @@ function smart_ip_get_region($country_code, $region_code): string {
       'Z2' => t('Torfaen'),
       'Z3' => t('Vale of Glamorgan, The'),
       'Z4' => t('Wrexham'),
-    ),
-    'GD' => array(
+    ],
+    'GD' => [
       '01' => t('Saint Andrew'),
       '02' => t('Saint David'),
       '03' => t('Saint George'),
       '04' => t('Saint John'),
       '05' => t('Saint Mark'),
       '06' => t('Saint Patrick'),
-    ),
-    'GE' => array(
+    ],
+    'GE' => [
       '01' => t('Abashis Raioni'),
       '02' => t('Abkhazia'),
       '03' => t('Adigenis Raioni'),
@@ -1575,8 +1577,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '62' => t("Zestap'onis Raioni"),
       '63' => t('Zugdidi'),
       '64' => t('Zugdidis Raioni'),
-    ),
-    'GH' => array(
+    ],
+    'GH' => [
       '01' => t('Greater Accra'),
       '02' => t('Ashanti'),
       '03' => t('Brong-Ahafo'),
@@ -1587,21 +1589,21 @@ function smart_ip_get_region($country_code, $region_code): string {
       '09' => t('Western'),
       '10' => t('Upper East'),
       '11' => t('Upper West'),
-    ),
-    'GL' => array(
+    ],
+    'GL' => [
       '01' => t('Nordgronland'),
       '02' => t('Ostgronland'),
       '03' => t('Vestgronland'),
-    ),
-    'GM' => array(
+    ],
+    'GM' => [
       '01' => t('Banjul'),
       '02' => t('Lower River'),
       '03' => t('Central River'),
       '04' => t('Upper River'),
       '05' => t('Western'),
       '07' => t('North Bank'),
-    ),
-    'GN' => array(
+    ],
+    'GN' => [
       '01' => t('Beyla'),
       '02' => t('Boffa'),
       '03' => t('Boke'),
@@ -1636,8 +1638,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '37' => t('Mandiana'),
       '38' => t('Nzerekore'),
       '39' => t('Siguiri'),
-    ),
-    'GQ' => array(
+    ],
+    'GQ' => [
       '03' => t('Annobon'),
       '04' => t('Bioko Norte'),
       '05' => t('Bioko Sur'),
@@ -1645,8 +1647,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '07' => t('Kie-Ntem'),
       '08' => t('Litoral'),
       '09' => t('Wele-Nzas'),
-    ),
-    'GR' => array(
+    ],
+    'GR' => [
       '01' => t('Evros'),
       '02' => t('Rodhopi'),
       '03' => t('Xanthi'),
@@ -1698,8 +1700,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '49' => t('Kikladhes'),
       '50' => t('Khios'),
       '51' => t('Lesvos'),
-    ),
-    'GT' => array(
+    ],
+    'GT' => [
       '01' => t('Alta Verapaz'),
       '02' => t('Baja Verapaz'),
       '03' => t('Chimaltenango'),
@@ -1722,8 +1724,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '20' => t('Suchitepequez'),
       '21' => t('Totonicapan'),
       '22' => t('Zacapa'),
-    ),
-    'GW' => array(
+    ],
+    'GW' => [
       '01' => t('Bafata'),
       '02' => t('Quinara'),
       '04' => t('Oio'),
@@ -1733,8 +1735,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '10' => t('Gabu'),
       '11' => t('Bissau'),
       '12' => t('Biombo'),
-    ),
-    'GY' => array(
+    ],
+    'GY' => [
       '10' => t('Barima-Waini'),
       '11' => t('Cuyuni-Mazaruni'),
       '12' => t('Demerara-Mahaica'),
@@ -1745,8 +1747,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '17' => t('Potaro-Siparuni'),
       '18' => t('Upper Demerara-Berbice'),
       '19' => t('Upper Takutu-Upper Essequibo'),
-    ),
-    'HN' => array(
+    ],
+    'HN' => [
       '01' => t('Atlantida'),
       '02' => t('Choluteca'),
       '03' => t('Colon'),
@@ -1765,8 +1767,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '16' => t('Santa Barbara'),
       '17' => t('Valle'),
       '18' => t('Yoro'),
-    ),
-    'HR' => array(
+    ],
+    'HR' => [
       '01' => t('Bjelovarsko-Bilogorska'),
       '02' => t('Brodsko-Posavska'),
       '03' => t('Dubrovacko-Neretvanska'),
@@ -1788,8 +1790,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '19' => t('Zadarska'),
       '20' => t('Zagrebacka'),
       '21' => t('Grad Zagreb'),
-    ),
-    'HT' => array(
+    ],
+    'HT' => [
       '03' => t('Nord-Ouest'),
       '06' => t('Artibonite'),
       '07' => t('Centre'),
@@ -1800,8 +1802,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '13' => t('Sud-Est'),
       '14' => t("Grand' Anse"),
       '15' => t('Nippes'),
-    ),
-    'HU' => array(
+    ],
+    'HU' => [
       '01' => t('Bacs-Kiskun'),
       '02' => t('Baranya'),
       '03' => t('Bekes'),
@@ -1844,8 +1846,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '40' => t('Zalaegerszeg'),
       '41' => t('Salgotarjan'),
       '42' => t('Szekszard'),
-    ),
-    'ID' => array(
+    ],
+    'ID' => [
       '01' => t('Aceh'),
       '02' => t('Bali'),
       '03' => t('Bengkulu'),
@@ -1886,8 +1888,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '39' => t('Irian Jaya Barat'),
       '40' => t('Kepulauan Riau'),
       '41' => t('Sulawesi Barat'),
-    ),
-    'IE' => array(
+    ],
+    'IE' => [
       '01' => t('Carlow'),
       '02' => t('Cavan'),
       '03' => t('Clare'),
@@ -1914,16 +1916,16 @@ function smart_ip_get_region($country_code, $region_code): string {
       '29' => t('Westmeath'),
       '30' => t('Wexford'),
       '31' => t('Wicklow'),
-    ),
-    'IL' => array(
+    ],
+    'IL' => [
       '01' => t('HaDarom'),
       '02' => t('HaMerkaz'),
       '03' => t('HaZafon'),
       '04' => t('Hefa'),
       '05' => t('Tel Aviv'),
       '06' => t('Yerushalayim'),
-    ),
-    'IN' => array(
+    ],
+    'IN' => [
       '01' => t('Andaman and Nicobar Islands'),
       '02' => t('Andhra Pradesh'),
       '03' => t('Assam'),
@@ -1959,8 +1961,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '37' => t('Chhattisgarh'),
       '38' => t('Jharkhand'),
       '39' => t('Uttarakhand'),
-    ),
-    'IQ' => array(
+    ],
+    'IQ' => [
       '01' => t('Al Anbar'),
       '02' => t('Al Basrah'),
       '03' => t('Al Muthanna'),
@@ -1979,8 +1981,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '16' => t('Wasit'),
       '17' => t('An Najaf'),
       '18' => t('Salah ad Din'),
-    ),
-    'IR' => array(
+    ],
+    'IR' => [
       '01' => t('Azarbayjan-e Bakhtari'),
       '02' => t('Azarbayjan-e Khavari'),
       '03' => t('Chahar Mahall va Bakhtiari'),
@@ -2021,8 +2023,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '41' => t('Khorasan-e Janubi'),
       '42' => t('Khorasan-e Razavi'),
       '43' => t('Khorasan-e Shemali'),
-    ),
-    'IS' => array(
+    ],
+    'IS' => [
       '03' => t('Arnessysla'),
       '05' => t('Austur-Hunavatnssysla'),
       '06' => t('Austur-Skaftafellssysla'),
@@ -2049,8 +2051,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '43' => t('Suournes'),
       '44' => t('Vestfiroir'),
       '45' => t('Vesturland'),
-    ),
-    'IT' => array(
+    ],
+    'IT' => [
       '01' => t('Abruzzi'),
       '02' => t('Basilicata'),
       '03' => t('Calabria'),
@@ -2071,8 +2073,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '18' => t('Umbria'),
       '19' => t("Valle d'Aosta"),
       '20' => t('Veneto'),
-    ),
-    'JM' => array(
+    ],
+    'JM' => [
       '01' => t('Clarendon'),
       '02' => t('Hanover'),
       '04' => t('Manchester'),
@@ -2087,8 +2089,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '15' => t('Trelawny'),
       '16' => t('Westmoreland'),
       '17' => t('Kingston'),
-    ),
-    'JO' => array(
+    ],
+    'JO' => [
       '02' => t("Al Balqa'"),
       '07' => t('Ma'),
       '09' => t('Al Karak'),
@@ -2098,8 +2100,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '13' => t('Az Zarqa'),
       '14' => t('Irbid'),
       '16' => t('Amman'),
-    ),
-    'JP' => array(
+    ],
+    'JP' => [
       '01' => t('Aichi'),
       '02' => t('Akita'),
       '03' => t('Aomori'),
@@ -2147,8 +2149,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '45' => t('Yamaguchi'),
       '46' => t('Yamanashi'),
       '47' => t('Okinawa'),
-    ),
-    'KE' => array(
+    ],
+    'KE' => [
       '01' => t('Central'),
       '02' => t('Coast'),
       '03' => t('Eastern'),
@@ -2157,8 +2159,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '07' => t('Nyanza'),
       '08' => t('Rift Valley'),
       '09' => t('Western'),
-    ),
-    'KG' => array(
+    ],
+    'KG' => [
       '01' => t('Bishkek'),
       '02' => t('Chuy'),
       '03' => t('Jalal-Abad'),
@@ -2168,8 +2170,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '07' => t('Ysyk-Kol'),
       '08' => t('Osh'),
       '09' => t('Batken'),
-    ),
-    'KH' => array(
+    ],
+    'KH' => [
       '00' => t('Banteay Meanchey'),
       '01' => t('Batdambang'),
       '02' => t('Kampong Cham'),
@@ -2192,18 +2194,18 @@ function smart_ip_get_region($country_code, $region_code): string {
       '19' => t('Takeo'),
       '29' => t('Batdambang'),
       '30' => t('Pailin'),
-    ),
-    'KI' => array(
+    ],
+    'KI' => [
       '01' => t('Gilbert Islands'),
       '02' => t('Line Islands'),
       '03' => t('Phoenix Islands'),
-    ),
-    'KM' => array(
+    ],
+    'KM' => [
       '01' => t('Anjouan'),
       '02' => t('Grande Comore'),
       '03' => t('Moheli'),
-    ),
-    'KN' => array(
+    ],
+    'KN' => [
       '01' => t('Christ Church Nichola Town'),
       '02' => t('Saint Anne Sandy Point'),
       '03' => t('Saint George Basseterre'),
@@ -2218,8 +2220,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '12' => t('Saint Thomas Lowland'),
       '13' => t('Saint Thomas Middle Island'),
       '15' => t('Trinity Palmetto Point'),
-    ),
-    'KP' => array(
+    ],
+    'KP' => [
       '01' => t('Chagang-do'),
       '03' => t('Hamgyong-namdo'),
       '06' => t('Hwanghae-namdo'),
@@ -2233,8 +2235,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '15' => t("P'yongan-namdo"),
       '17' => t('Hamgyong-bukto'),
       '18' => t('Najin Sonbong-si'),
-    ),
-    'KR' => array(
+    ],
+    'KR' => [
       '01' => t('Cheju-do'),
       '03' => t('Cholla-bukto'),
       '05' => t("Ch'ungch'ong-bukto"),
@@ -2251,16 +2253,16 @@ function smart_ip_get_region($country_code, $region_code): string {
       '19' => t('Taejon-jikhalsi'),
       '20' => t('Kyongsang-namdo'),
       '21' => t('Ulsan-gwangyoksi'),
-    ),
-    'KW' => array(
+    ],
+    'KW' => [
       '01' => t('Al Ahmadi'),
       '02' => t('Al Kuwayt'),
       '05' => t('Al Jahra'),
       '07' => t('Al Farwaniyah'),
       '08' => t('Hawalli'),
       '09' => t('Mubarak al Kabir'),
-    ),
-    'KY' => array(
+    ],
+    'KY' => [
       '01' => t('Creek'),
       '02' => t('Eastern'),
       '03' => t('Midland'),
@@ -2269,8 +2271,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '06' => t('Stake Bay'),
       '07' => t('West End'),
       '08' => t('Western'),
-    ),
-    'KZ' => array(
+    ],
+    'KZ' => [
       '01' => t('Almaty'),
       '02' => t('Almaty City'),
       '03' => t('Aqmola'),
@@ -2288,8 +2290,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '15' => t('East Kazakhstan'),
       '16' => t('North Kazakhstan'),
       '17' => t('Zhambyl'),
-    ),
-    'LA' => array(
+    ],
+    'LA' => [
       '01' => t('Attapu'),
       '02' => t('Champasak'),
       '03' => t('Houaphan'),
@@ -2303,8 +2305,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '13' => t('Xaignabouri'),
       '14' => t('Xiangkhoang'),
       '17' => t('Louangphrabang'),
-    ),
-    'LB' => array(
+    ],
+    'LB' => [
       '01' => t('Beqaa'),
       '02' => t('Al Janub'),
       '03' => t('Liban-Nord'),
@@ -2316,8 +2318,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '09' => t('Liban-Nord'),
       '10' => t('Aakk,r'),
       '11' => t('Baalbek-Hermel'),
-    ),
-    'LC' => array(
+    ],
+    'LC' => [
       '01' => t('Anse-la-Raye'),
       '02' => t('Dauphin'),
       '03' => t('Castries'),
@@ -2329,8 +2331,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '09' => t('Soufriere'),
       '10' => t('Vieux-Fort'),
       '11' => t('Praslin'),
-    ),
-    'LI' => array(
+    ],
+    'LI' => [
       '01' => t('Balzers'),
       '02' => t('Eschen'),
       '03' => t('Gamprin'),
@@ -2344,8 +2346,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '11' => t('Vaduz'),
       '21' => t('Gbarpolu'),
       '22' => t('River Gee'),
-    ),
-    'LK' => array(
+    ],
+    'LK' => [
       '01' => t('Amparai'),
       '02' => t('Anuradhapura'),
       '03' => t('Badulla'),
@@ -2378,8 +2380,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '34' => t('Southern'),
       '35' => t('Uva'),
       '36' => t('Western'),
-    ),
-    'LR' => array(
+    ],
+    'LR' => [
       '01' => t('Bong'),
       '04' => t('Grand Cape Mount'),
       '05' => t('Lofa'),
@@ -2397,8 +2399,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '20' => t('Lofa'),
       '21' => t('Gbarpolu'),
       '22' => t('River Gee'),
-    ),
-    'LS' => array(
+    ],
+    'LS' => [
       '10' => t('Berea'),
       '11' => t('Butha-Buthe'),
       '12' => t('Leribe'),
@@ -2409,8 +2411,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '17' => t('Qachas Nek'),
       '18' => t('Quthing'),
       '19' => t('Thaba-Tseka'),
-    ),
-    'LT' => array(
+    ],
+    'LT' => [
       '56' => t('Alytaus Apskritis'),
       '57' => t('Kauno Apskritis'),
       '58' => t('Klaipedos Apskritis'),
@@ -2421,13 +2423,13 @@ function smart_ip_get_region($country_code, $region_code): string {
       '63' => t('Telsiu Apskritis'),
       '64' => t('Utenos Apskritis'),
       '65' => t('Vilniaus Apskritis'),
-    ),
-    'LU' => array(
+    ],
+    'LU' => [
       '01' => t('Diekirch'),
       '02' => t('Grevenmacher'),
       '03' => t('Luxembourg'),
-    ),
-    'LV' => array(
+    ],
+    'LV' => [
       '01' => t('Aizkraukles'),
       '02' => t('Aluksnes'),
       '03' => t('Balvu'),
@@ -2461,8 +2463,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '31' => t('Valmieras'),
       '32' => t('Ventspils'),
       '33' => t('Ventspils'),
-    ),
-    'LY' => array(
+    ],
+    'LY' => [
       '03' => t('Al Aziziyah'),
       '05' => t('Al Jufrah'),
       '08' => t('Al Kufrah'),
@@ -2488,8 +2490,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '60' => t('Surt'),
       '61' => t('Tarabulus'),
       '62' => t('Yafran'),
-    ),
-    'MA' => array(
+    ],
+    'MA' => [
       '01' => t('Agadir'),
       '02' => t('Al Hoceima'),
       '03' => t('Azilal'),
@@ -2544,13 +2546,13 @@ function smart_ip_get_region($country_code, $region_code): string {
       '57' => t('Tanger-Tetouan'),
       '58' => t('Taza-Al Hoceima-Taounate'),
       '59' => t('La,youne-Boujdour-Sakia El Hamra'),
-    ),
-    'MC' => array(
+    ],
+    'MC' => [
       '01' => t('La Condamine'),
       '02' => t('Monaco'),
       '03' => t('Monte-Carlo'),
-    ),
-    'MD' => array(
+    ],
+    'MD' => [
       '46' => t('Balti'),
       '47' => t('Cahul'),
       '48' => t('Chisinau'),
@@ -2596,16 +2598,16 @@ function smart_ip_get_region($country_code, $region_code): string {
       '90' => t('Taraclia'),
       '91' => t('Telenesti'),
       '92' => t('Ungheni'),
-    ),
-    'MG' => array(
+    ],
+    'MG' => [
       '01' => t('Antsiranana'),
       '02' => t('Fianarantsoa'),
       '03' => t('Mahajanga'),
       '04' => t('Toamasina'),
       '05' => t('Antananarivo'),
       '06' => t('Toliara'),
-    ),
-    'MK' => array(
+    ],
+    'MK' => [
       '01' => t('Aracinovo'),
       '02' => t('Bac'),
       '03' => t('Belcista'),
@@ -2729,8 +2731,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       'C4' => t('Zitose'),
       'C5' => t('Zletovo'),
       'C6' => t('Zrnovci'),
-    ),
-    'ML' => array(
+    ],
+    'ML' => [
       '01' => t('Bamako'),
       '03' => t('Kayes'),
       '04' => t('Mopti'),
@@ -2740,8 +2742,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '08' => t('Tombouctou'),
       '09' => t('Gao'),
       '10' => t('Kidal'),
-    ),
-    'MM' => array(
+    ],
+    'MM' => [
       '01' => t('Rakhine State'),
       '02' => t('Chin State'),
       '03' => t('Irrawaddy'),
@@ -2757,8 +2759,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '13' => t('Mon State'),
       '14' => t('Rangoon'),
       '17' => t('Yangon'),
-    ),
-    'MN' => array(
+    ],
+    'MN' => [
       '01' => t('Arhangay'),
       '02' => t('Bayanhongor'),
       '03' => t('Bayan-Olgiy'),
@@ -2783,12 +2785,12 @@ function smart_ip_get_region($country_code, $region_code): string {
       '23' => t('Darhan-Uul'),
       '24' => t('Govisumber'),
       '25' => t('Orhon'),
-    ),
-    'MO' => array(
+    ],
+    'MO' => [
       '01' => t('Ilhas'),
       '02' => t('Macau'),
-    ),
-    'MR' => array(
+    ],
+    'MR' => [
       '01' => t('Hodh Ech Chargui'),
       '02' => t('Hodh El Gharbi'),
       '03' => t('Assaba'),
@@ -2801,13 +2803,13 @@ function smart_ip_get_region($country_code, $region_code): string {
       '10' => t('Guidimaka'),
       '11' => t('Tiris Zemmour'),
       '12' => t('Inchiri'),
-    ),
-    'MS' => array(
+    ],
+    'MS' => [
       '01' => t('Saint Anthony'),
       '02' => t('Saint Georges'),
       '03' => t('Saint Peter'),
-    ),
-    'MU' => array(
+    ],
+    'MU' => [
       '12' => t('Black River'),
       '13' => t('Flacq'),
       '14' => t('Grand Port'),
@@ -2820,8 +2822,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '21' => t('Agalega Islands'),
       '22' => t('Cargados Carajos'),
       '23' => t('Rodrigues'),
-    ),
-    'MV' => array(
+    ],
+    'MV' => [
       '01' => t('Seenu'),
       '02' => t('Aliff'),
       '03' => t('Laviyani'),
@@ -2842,8 +2844,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '28' => t('Gaafu Daalu'),
       '29' => t('Naviyani'),
       '40' => t('Male'),
-    ),
-    'MW' => array(
+    ],
+    'MW' => [
       '02' => t('Chikwawa'),
       '03' => t('Chiradzulu'),
       '04' => t('Chitipa'),
@@ -2871,8 +2873,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '28' => t('Machinga'),
       '29' => t('Mulanje'),
       '30' => t('Phalombe'),
-    ),
-    'MX' => array(
+    ],
+    'MX' => [
       '01' => t('Aguascalientes'),
       '02' => t('Baja California'),
       '03' => t('Baja California Sur'),
@@ -2905,8 +2907,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '30' => t('Veracruz-Llave'),
       '31' => t('Yucatan'),
       '32' => t('Zacatecas'),
-    ),
-    'MY' => array(
+    ],
+    'MY' => [
       '01' => t('Johor'),
       '02' => t('Kedah'),
       '03' => t('Kelantan'),
@@ -2923,8 +2925,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '15' => t('Labuan'),
       '16' => t('Sabah'),
       '17' => t('Putrajaya'),
-    ),
-    'MZ' => array(
+    ],
+    'MZ' => [
       '01' => t('Cabo Delgado'),
       '02' => t('Gaza'),
       '03' => t('Inhambane'),
@@ -2936,8 +2938,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '09' => t('Zambezia'),
       '10' => t('Manica'),
       '11' => t('Maputo'),
-    ),
-    'NA' => array(
+    ],
+    'NA' => [
       '01' => t('Bethanien'),
       '02' => t('Caprivi Oos'),
       '03' => t('Boesmanland'),
@@ -2976,8 +2978,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '37' => t('Oshana'),
       '38' => t('Oshikoto'),
       '39' => t('Otjozondjupa'),
-    ),
-    'NE' => array(
+    ],
+    'NE' => [
       '01' => t('Agadez'),
       '02' => t('Diffa'),
       '03' => t('Dosso'),
@@ -2986,8 +2988,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '06' => t('Tahoua'),
       '07' => t('Zinder'),
       '08' => t('Niamey'),
-    ),
-    'NG' => array(
+    ],
+    'NG' => [
       '05' => t('Lagos'),
       '10' => t('Rivers'),
       '11' => t('Federal Capital Territory'),
@@ -3029,8 +3031,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '55' => t('Gombe'),
       '56' => t('Nassarawa'),
       '57' => t('Zamfara'),
-    ),
-    'NI' => array(
+    ],
+    'NI' => [
       '01' => t('Boaco'),
       '02' => t('Carazo'),
       '03' => t('Chinandega'),
@@ -3049,8 +3051,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '16' => t('Zelaya'),
       '17' => t('Autonoma Atlantico Norte'),
       '18' => t('Region Autonoma Atlantico Sur'),
-    ),
-    'NL' => array(
+    ],
+    'NL' => [
       '01' => t('Drenthe'),
       '02' => t('Friesland'),
       '03' => t('Gelderland'),
@@ -3067,8 +3069,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '14' => t('Lelystad'),
       '15' => t('Overijssel'),
       '16' => t('Flevoland'),
-    ),
-    'NO' => array(
+    ],
+    'NO' => [
       '01' => t('Akershus'),
       '02' => t('Aust-Agder'),
       '04' => t('Buskerud'),
@@ -3088,8 +3090,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '18' => t('Troms'),
       '19' => t('Vest-Agder'),
       '20' => t('Vestfold'),
-    ),
-    'NP' => array(
+    ],
+    'NP' => [
       '01' => t('Bagmati'),
       '02' => t('Bheri'),
       '03' => t('Dhawalagiri'),
@@ -3104,8 +3106,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '12' => t('Rapti'),
       '13' => t('Sagarmatha'),
       '14' => t('Seti'),
-    ),
-    'NR' => array(
+    ],
+    'NR' => [
       '01' => t('Aiwo'),
       '02' => t('Anabar'),
       '03' => t('Anetan'),
@@ -3120,8 +3122,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '12' => t('Nibok'),
       '13' => t('Uaboe'),
       '14' => t('Yaren'),
-    ),
-    'NZ' => array(
+    ],
+    'NZ' => [
       '10' => t('Chatham Islands'),
       '85' => t('Waikato'),
       'E7' => t('Auckland'),
@@ -3139,8 +3141,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       'G1' => t('Waikato'),
       'G2' => t('Wellington'),
       'G3' => t('West Coast'),
-    ),
-    'OM' => array(
+    ],
+    'OM' => [
       '01' => t('Ad Dakhiliyah'),
       '02' => t('Al Batinah'),
       '03' => t('Al Wusta'),
@@ -3149,8 +3151,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '06' => t('Masqat'),
       '07' => t('Musandam'),
       '08' => t('Zufar'),
-    ),
-    'PA' => array(
+    ],
+    'PA' => [
       '01' => t('Bocas del Toro'),
       '02' => t('Chiriqui'),
       '03' => t('Cocle'),
@@ -3161,8 +3163,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '08' => t('Panama'),
       '09' => t('San Blas'),
       '10' => t('Veraguas'),
-    ),
-    'PE' => array(
+    ],
+    'PE' => [
       '01' => t('Amazonas'),
       '02' => t('Ancash'),
       '03' => t('Apurimac'),
@@ -3188,8 +3190,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '23' => t('Tacna'),
       '24' => t('Tumbes'),
       '25' => t('Ucayali'),
-    ),
-    'PG' => array(
+    ],
+    'PG' => [
       '01' => t('Central'),
       '02' => t('Gulf'),
       '03' => t('Milne Bay'),
@@ -3210,8 +3212,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '18' => t('Sandaun'),
       '19' => t('Enga'),
       '20' => t('National Capital'),
-    ),
-    'PH' => array(
+    ],
+    'PH' => [
       '01' => t('Abra Province'),
       '02' => t('Agusan del Norte Province'),
       '03' => t('Agusan del Sur Province'),
@@ -3347,8 +3349,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       'G8' => t('Aurora Province'),
       'H2' => t('Quezon Province'),
       'H3' => t('Negros Occidental Chartered City'),
-    ),
-    'PK' => array(
+    ],
+    'PK' => [
       '01' => t('Federally Administered Tribal Areas'),
       '02' => t('Balochistan'),
       '03' => t('North-West Frontier'),
@@ -3357,8 +3359,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '06' => t('Azad Kashmir'),
       '07' => t('Northern Areas'),
       '08' => t('Islamabad'),
-    ),
-    'PL' => array(
+    ],
+    'PL' => [
       '23' => t('Biala Podlaska'),
       '24' => t('Bialystok'),
       '25' => t('Bielsko'),
@@ -3424,12 +3426,12 @@ function smart_ip_get_region($country_code, $region_code): string {
       '85' => t('Warminsko-Mazurskie'),
       '86' => t('Wielkopolskie'),
       '87' => t('Zachodniopomorskie'),
-    ),
-    'PS' => array(
+    ],
+    'PS' => [
       'GZ' => t('Gaza'),
       'WE' => t('West Bank'),
-    ),
-    'PT' => array(
+    ],
+    'PT' => [
       '02' => t('Aveiro'),
       '03' => t('Beja'),
       '04' => t('Braga'),
@@ -3450,8 +3452,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '21' => t('Vila Real'),
       '22' => t('Viseu'),
       '23' => t('Azores'),
-    ),
-    'PY' => array(
+    ],
+    'PY' => [
       '01' => t('Alto Parana'),
       '02' => t('Amambay'),
       '03' => t('Boqueron'),
@@ -3471,8 +3473,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '20' => t('Chaco'),
       '21' => t('Nueva Asuncion'),
       '23' => t('Alto Paraguay'),
-    ),
-    'QA' => array(
+    ],
+    'QA' => [
       '01' => t('Ad Dawhah'),
       '02' => t('Al Ghuwariyah'),
       '03' => t('Al Jumaliyah'),
@@ -3484,8 +3486,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '10' => t('Al Wakrah'),
       '11' => t('Jariyan al Batnah'),
       '12' => t("Umm Sa'id"),
-    ),
-    'RO' => array(
+    ],
+    'RO' => [
       '01' => t('Alba'),
       '02' => t('Arad'),
       '03' => t('Arges'),
@@ -3528,12 +3530,12 @@ function smart_ip_get_region($country_code, $region_code): string {
       '41' => t('Calarasi'),
       '42' => t('Giurgiu'),
       '43' => t('Ilfov'),
-    ),
-    'RS' => array(
+    ],
+    'RS' => [
       '01' => t('Kosovo'),
       '02' => t('Vojvodina'),
-    ),
-    'RU' => array(
+    ],
+    'RU' => [
       '01' => t('Adygeya, Republic of'),
       '02' => t('Aginsky Buryatsky AO'),
       '03' => t('Gorno-Altay'),
@@ -3626,8 +3628,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '90' => t('Permskiy Kray'),
       '91' => t('Krasnoyarskiy Kray'),
       'CI' => t('Chechnya Republic'),
-    ),
-    'RW' => array(
+    ],
+    'RW' => [
       '01' => t('Butare'),
       '06' => t('Gitarama'),
       '07' => t('Kibungo'),
@@ -3637,8 +3639,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '13' => t('Nord'),
       '14' => t('Ouest'),
       '15' => t('Sud'),
-    ),
-    'SA' => array(
+    ],
+    'SA' => [
       '02' => t('Al Bahah'),
       '03' => t('Al Jawf'),
       '05' => t('Al Madinah'),
@@ -3653,8 +3655,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '17' => t('Jizan'),
       '19' => t('Tabuk'),
       '20' => t('Al Jawf'),
-    ),
-    'SB' => array(
+    ],
+    'SB' => [
       '03' => t('Malaita'),
       '06' => t('Guadalcanal'),
       '07' => t('Isabel'),
@@ -3664,8 +3666,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '11' => t('Western'),
       '12' => t('Choiseul'),
       '13' => t('Rennell and Bellona'),
-    ),
-    'SC' => array(
+    ],
+    'SC' => [
       '01' => t('Anse aux Pins'),
       '02' => t('Anse Boileau'),
       '03' => t('Anse Etoile'),
@@ -3689,8 +3691,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '21' => t('Port Glaud'),
       '22' => t('Saint Louis'),
       '23' => t('Takamaka'),
-    ),
-    'SD' => array(
+    ],
+    'SD' => [
       '27' => t('Al Wusta'),
       '28' => t("Al Istiwa'iyah"),
       '29' => t('Al Khartum'),
@@ -3702,8 +3704,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '35' => t('Upper Nile'),
       '40' => t('Al Wahadah State'),
       '44' => t('Central Equatoria State'),
-    ),
-    'SE' => array(
+    ],
+    'SE' => [
       '01' => t('Alvsborgs Lan'),
       '02' => t('Blekinge Lan'),
       '03' => t('Gavleborgs Lan'),
@@ -3730,13 +3732,13 @@ function smart_ip_get_region($country_code, $region_code): string {
       '26' => t('Stockholms Lan'),
       '27' => t('Skane Lan'),
       '28' => t('Vastra Gotaland'),
-    ),
-    'SH' => array(
+    ],
+    'SH' => [
       '01' => t('Ascension'),
       '02' => t('Saint Helena'),
       '03' => t('Tristan da Cunha'),
-    ),
-    'SI' => array(
+    ],
+    'SI' => [
       '01' => t('Ajdovscina'),
       '02' => t('Beltinci'),
       '03' => t('Bled'),
@@ -3878,8 +3880,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       'N2' => t('Videm'),
       'N3' => t('Vojnik'),
       'N5' => t('Zalec'),
-    ),
-    'SK' => array(
+    ],
+    'SK' => [
       '01' => t('Banska Bystrica'),
       '02' => t('Bratislava'),
       '03' => t('Kosice'),
@@ -3888,14 +3890,14 @@ function smart_ip_get_region($country_code, $region_code): string {
       '06' => t('Trencin'),
       '07' => t('Trnava'),
       '08' => t('Zilina'),
-    ),
-    'SL' => array(
+    ],
+    'SL' => [
       '01' => t('Eastern'),
       '02' => t('Northern'),
       '03' => t('Southern'),
       '04' => t('Western Area'),
-    ),
-    'SM' => array(
+    ],
+    'SM' => [
       '01' => t('Acquaviva'),
       '02' => t('Chiesanuova'),
       '03' => t('Domagnano'),
@@ -3905,8 +3907,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '07' => t('San Marino'),
       '08' => t('Monte Giardino'),
       '09' => t('Serravalle'),
-    ),
-    'SN' => array(
+    ],
+    'SN' => [
       '01' => t('Dakar'),
       '03' => t('Diourbel'),
       '04' => t('Saint-Louis'),
@@ -3920,8 +3922,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '13' => t('Louga'),
       '14' => t('Saint-Louis'),
       '15' => t('Matam'),
-    ),
-    'SO' => array(
+    ],
+    'SO' => [
       '01' => t('Bakool'),
       '02' => t('Banaadir'),
       '03' => t('Bari'),
@@ -3942,8 +3944,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '20' => t('Woqooyi Galbeed'),
       '21' => t('Awdal'),
       '22' => t('Sool'),
-    ),
-    'SR' => array(
+    ],
+    'SR' => [
       '10' => t('Brokopondo'),
       '11' => t('Commewijne'),
       '12' => t('Coronie'),
@@ -3954,12 +3956,12 @@ function smart_ip_get_region($country_code, $region_code): string {
       '17' => t('Saramacca'),
       '18' => t('Sipaliwini'),
       '19' => t('Wanica'),
-    ),
-    'ST' => array(
+    ],
+    'ST' => [
       '01' => t('Principe'),
       '02' => t('Sao Tome'),
-    ),
-    'SV' => array(
+    ],
+    'SV' => [
       '01' => t('Ahuachapan'),
       '02' => t('Cabanas'),
       '03' => t('Chalatenango'),
@@ -3974,8 +3976,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '12' => t('San Vicente'),
       '13' => t('Sonsonate'),
       '14' => t('Usulutan'),
-    ),
-    'SY' => array(
+    ],
+    'SY' => [
       '01' => t('Al Hasakah'),
       '02' => t('Al Ladhiqiyah'),
       '03' => t('Al Qunaytirah'),
@@ -3990,15 +3992,15 @@ function smart_ip_get_region($country_code, $region_code): string {
       '12' => t('Idlib'),
       '13' => t('Dimashq'),
       '14' => t('Tartus'),
-    ),
-    'SZ' => array(
+    ],
+    'SZ' => [
       '01' => t('Hhohho'),
       '02' => t('Lubombo'),
       '03' => t('Manzini'),
       '04' => t('Shiselweni'),
       '05' => t('Praslin'),
-    ),
-    'TD' => array(
+    ],
+    'TD' => [
       '01' => t('Batha'),
       '02' => t('Biltine'),
       '03' => t('Borkou-Ennedi-Tibesti'),
@@ -4013,8 +4015,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '12' => t('Ouaddai'),
       '13' => t('Salamat'),
       '14' => t('Tandjile'),
-    ),
-    'TG' => array(
+    ],
+    'TG' => [
       '09' => t('Lama-Kara'),
       '18' => t('Tsevie'),
       '22' => t('Centrale'),
@@ -4022,8 +4024,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '24' => t('Maritime'),
       '25' => t('Plateaux'),
       '26' => t('Savanes'),
-    ),
-    'TH' => array(
+    ],
+    'TH' => [
       '01' => t('Mae Hong Son'),
       '02' => t('Chiang Mai'),
       '03' => t('Chiang Rai'),
@@ -4102,20 +4104,20 @@ function smart_ip_get_region($country_code, $region_code): string {
       '78' => t('Mukdahan'),
       '79' => t('Nong Bua Lamphu'),
       '80' => t('Sa Kaeo'),
-    ),
-    'TJ' => array(
+    ],
+    'TJ' => [
       '01' => t('Kuhistoni Badakhshon'),
       '02' => t('Khatlon'),
       '03' => t('Sughd'),
-    ),
-    'TM' => array(
+    ],
+    'TM' => [
       '01' => t('Ahal'),
       '02' => t('Balkan'),
       '03' => t('Dashoguz'),
       '04' => t('Lebap'),
       '05' => t('Mary'),
-    ),
-    'TN' => array(
+    ],
+    'TN' => [
       '02' => t('Kasserine'),
       '03' => t('Kairouan'),
       '06' => t('Jendouba'),
@@ -4139,13 +4141,13 @@ function smart_ip_get_region($country_code, $region_code): string {
       '35' => t('Tozeur'),
       '36' => t('Tunis'),
       '37' => t('Zaghouan'),
-    ),
-    'TO' => array(
+    ],
+    'TO' => [
       '01' => t('Ha'),
       '02' => t('Tongatapu'),
       '03' => t('Vava'),
-    ),
-    'TR' => array(
+    ],
+    'TR' => [
       '02' => t('Adiyaman'),
       '03' => t('Afyonkarahisar'),
       '04' => t('Agri'),
@@ -4227,8 +4229,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '91' => t('Osmaniye'),
       '92' => t('Yalova'),
       '93' => t('Duzce'),
-    ),
-    'TT' => array(
+    ],
+    'TT' => [
       '01' => t('Arima'),
       '02' => t('Caroni'),
       '03' => t('Mayaro'),
@@ -4241,14 +4243,14 @@ function smart_ip_get_region($country_code, $region_code): string {
       '10' => t('San Fernando'),
       '11' => t('Tobago'),
       '12' => t('Victoria'),
-    ),
-    'TW' => array(
+    ],
+    'TW' => [
       '01' => t('Fu-chien'),
       '02' => t('Kao-hsiung'),
       '03' => t("T'ai-pei"),
       '04' => t("T'ai-wan"),
-    ),
-    'TZ' => array(
+    ],
+    'TZ' => [
       '02' => t('Pwani'),
       '03' => t('Dodoma'),
       '04' => t('Iringa'),
@@ -4275,8 +4277,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '25' => t('Zanzibar Urban'),
       '26' => t('Arusha'),
       '27' => t('Manyara'),
-    ),
-    'UA' => array(
+    ],
+    'UA' => [
       '01' => t("Cherkas'ka Oblast'"),
       '02' => t("Chernihivs'ka Oblast'"),
       '03' => t("Chernivets'ka Oblast'"),
@@ -4304,8 +4306,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '25' => t("Zakarpats'ka Oblast'"),
       '26' => t("Zaporiz'ka Oblast'"),
       '27' => t("Zhytomyrs'ka Oblast'"),
-    ),
-    'UG' => array(
+    ],
+    'UG' => [
       '05' => t('Busoga'),
       '08' => t('Karamoja'),
       '12' => t('South Buganda'),
@@ -4350,8 +4352,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '95' => t('Soroti'),
       '96' => t('Wakiso'),
       '97' => t('Yumbe'),
-    ),
-    'US' => array(
+    ],
+    'US' => [
       'AA' => t('Armed Forces Americas'),
       'AE' => t('Armed Forces Europe, Middle East, & Canada'),
       'AK' => t('Alaska'),
@@ -4414,8 +4416,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       'WI' => t('Wisconsin'),
       'WV' => t('West Virginia'),
       'WY' => t('Wyoming'),
-    ),
-    'UY' => array(
+    ],
+    'UY' => [
       '01' => t('Artigas'),
       '02' => t('Canelones'),
       '03' => t('Cerro Largo'),
@@ -4435,8 +4437,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '17' => t('Soriano'),
       '18' => t('Tacuarembo'),
       '19' => t('Treinta y Tres'),
-    ),
-    'UZ' => array(
+    ],
+    'UZ' => [
       '01' => t('Andijon'),
       '02' => t('Bukhoro'),
       '03' => t('Farghona'),
@@ -4451,16 +4453,16 @@ function smart_ip_get_region($country_code, $region_code): string {
       '12' => t('Surkhondaryo'),
       '13' => t('Toshkent'),
       '14' => t('Toshkent'),
-    ),
-    'VC' => array(
+    ],
+    'VC' => [
       '01' => t('Charlotte'),
       '02' => t('Saint Andrew'),
       '03' => t('Saint David'),
       '04' => t('Saint George'),
       '05' => t('Saint Patrick'),
       '06' => t('Grenadines'),
-    ),
-    'VE' => array(
+    ],
+    'VE' => [
       '01' => t('Amazonas'),
       '02' => t('Anzoategui'),
       '03' => t('Apure'),
@@ -4486,8 +4488,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '24' => t('Dependencias Federales'),
       '25' => t('Distrito Federal'),
       '26' => t('Vargas'),
-    ),
-    'VN' => array(
+    ],
+    'VN' => [
       '01' => t('An Giang'),
       '02' => t('Bac Thai'),
       '03' => t('Ben Tre'),
@@ -4576,8 +4578,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '91' => t('Dak Nong'),
       '92' => t('Dien Bien'),
       '93' => t('Hau Giang'),
-    ),
-    'VU' => array(
+    ],
+    'VU' => [
       '05' => t('Ambrym'),
       '06' => t('Aoba'),
       '07' => t('Torba'),
@@ -4592,8 +4594,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '16' => t('Malampa'),
       '17' => t('Penama'),
       '18' => t('Shefa'),
-    ),
-    'WS' => array(
+    ],
+    'WS' => [
       '02' => t('Aiga-i-le-Tai'),
       '03' => t('Atua'),
       '04' => t('Fa'),
@@ -4604,8 +4606,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '09' => t('Satupa'),
       '10' => t('Tuamasaga'),
       '11' => t('Vaisigano'),
-    ),
-    'YE' => array(
+    ],
+    'YE' => [
       '01' => t('Abyan'),
       '02' => t('Adan'),
       '03' => t('Al Mahrah'),
@@ -4624,8 +4626,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '23' => t('Ibb'),
       '24' => t('Lahij'),
       '25' => t('Ta'),
-    ),
-    'ZA' => array(
+    ],
+    'ZA' => [
       '01' => t('North-Western Province'),
       '02' => t('KwaZulu-Natal'),
       '03' => t('Free State'),
@@ -4636,8 +4638,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '09' => t('Limpopo'),
       '10' => t('North-West'),
       '11' => t('Western Cape'),
-    ),
-    'ZM' => array(
+    ],
+    'ZM' => [
       '01' => t('Western'),
       '02' => t('Central'),
       '03' => t('Eastern'),
@@ -4647,8 +4649,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '07' => t('Southern'),
       '08' => t('Copperbelt'),
       '09' => t('Lusaka'),
-    ),
-    'ZW' => array(
+    ],
+    'ZW' => [
       '01' => t('Manicaland'),
       '02' => t('Midlands'),
       '03' => t('Mashonaland Central'),
@@ -4659,8 +4661,8 @@ function smart_ip_get_region($country_code, $region_code): string {
       '08' => t('Masvingo'),
       '09' => t('Bulawayo'),
       '10' => t('Harare'),
-    ),
-  );
+    ],
+  ];
 
   // Allow other modules to modify country list via
   // hook_smart_ip_region_predefined_list()

@@ -1,12 +1,10 @@
 <?php
-/**
- * @file
- * Contains \Drupal\smart_ip_ip2location_bin_db\Ip2locationBinDb.
- */
 
 namespace Drupal\smart_ip_ip2location_bin_db;
 
-
+/**
+ * IP2Location binary database constants.
+ */
 class Ip2locationBinDb {
 
   /**
@@ -55,8 +53,9 @@ class Ip2locationBinDb {
   const MEMORY_CACHE = 'memory_cache';
 
   /**
-   * Cache whole database into system memory and share among other scripts and
-   * websites.
+   * Cache whole database into system memory and share it.
+   *
+   * Shared among other scripts and websites.
    */
   const SHARED_MEMORY = 'shared_memory';
 

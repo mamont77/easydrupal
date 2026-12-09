@@ -1,12 +1,10 @@
 <?php
-/**
- * @file
- * Contains \Drupal\smart_ip_maxmind_geoip2_web_service\MaxmindGeoip2WebService.
- */
 
 namespace Drupal\smart_ip_maxmind_geoip2_web_service;
 
-
+/**
+ * MaxMind GeoIP2 Precision web service constants.
+ */
 class MaxmindGeoip2WebService {
 
   /**

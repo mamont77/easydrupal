@@ -1,10 +1,5 @@
 <?php
 
-/**
- * @file
- * Contains \Drupal\smart_ip\SmartIpLocationInterface.
- */
-
 namespace Drupal\smart_ip;
 
 /**
@@ -30,10 +25,11 @@ interface SmartIpLocationInterface {
   const W3C = 'w3c';
 
   /**
-   * Sets the Smart IP location data
+   * Sets the Smart IP location data.
    *
    * @param array $location
    *   An array of Smart IP location data.
+   *
    * @return \Drupal\smart_ip\SmartIpLocationInterface
    *   Smart IP's data location.
    */
@@ -65,20 +61,22 @@ interface SmartIpLocationInterface {
   public function getData(bool $update = TRUE): array;
 
   /**
-   * Gets an item in Smart IP location data or all the Smart IP location data
-   * if supplied no parameter.
+   * Gets an item in Smart IP location data.
    *
-   * @param string|null $key
+   * Returns all the Smart IP location data if no parameter is supplied.
+   *
+   * @param string $key
    *   Name of the item in Smart IP location data.
    *
    * @return mixed
    *   Value of the requested item in Smart IP location data or an array of it.
    */
-  public function get(?string $key = NULL): mixed;
+  public function get(string $key): mixed;
 
   /**
-   * Saves the Smart IP location data to user data and session (for anonymous,
-   * saves to session only).
+   * Saves the Smart IP location data to user data and session.
+   *
+   * For anonymous users, saves to session only.
    *
    * @return \Drupal\smart_ip\SmartIpLocationInterface
    *   Smart IP's data location.

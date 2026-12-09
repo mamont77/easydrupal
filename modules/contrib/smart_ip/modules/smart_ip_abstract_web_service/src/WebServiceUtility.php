@@ -1,10 +1,5 @@
 <?php
 
-/**
- * @file
- * Contains \Drupal\smart_ip_abstract_web_service\WebServiceUtility.
- */
-
 namespace Drupal\smart_ip_abstract_web_service;
 
 use Drupal\smart_ip_abstract_web_service\EventSubscriber\SmartIpEventSubscriber;
@@ -35,6 +30,7 @@ class WebServiceUtility extends WebServiceUtilityBase {
 
   /**
    * {@inheritdoc}
+   *
    * @throws \GuzzleHttp\Exception\GuzzleException
    */
   public static function getGeolocation(?string $ipAddress = NULL): array {

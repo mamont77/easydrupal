@@ -1,8 +1,4 @@
 <?php
-/**
- * @file
- * Contains \Drupal\smart_ip\SmartIpEvents.
- */
 
 namespace Drupal\smart_ip;
 
@@ -26,8 +22,7 @@ final class SmartIpEvents {
   const QUERY_IP = 'smart_ip.query_ip_location';
 
   /**
-   * The GET_CONFIG_NAME event occurs when Smart IP admin settings'
-   * getEditableConfigNames() is called.
+   * The GET_CONFIG_NAME event occurs when getEditableConfigNames() is called.
    *
    * This event allows you to add Smart IP source module's config name.
    *
@@ -38,8 +33,7 @@ final class SmartIpEvents {
   const GET_CONFIG_NAME = 'smart_ip.get_editable_config_names';
 
   /**
-   * The DATA_ACQUIRED event occurs when querying for geolocation is finished
-   * and data is already acquired.
+   * The DATA_ACQUIRED event occurs when geolocation data is acquired.
    *
    * This event allows you to alter the queried geolocation data.
    *
@@ -50,8 +44,7 @@ final class SmartIpEvents {
   const DATA_ACQUIRED = 'smart_ip.data_acquired';
 
   /**
-   * The DISPLAY_SETTINGS event occurs when Smart IP admin page settings is
-   * displayed.
+   * The DISPLAY_SETTINGS event occurs when Smart IP admin settings display.
    *
    * This event allows you to alter the Smart IP admin page settings.
    *
@@ -62,8 +55,7 @@ final class SmartIpEvents {
   const DISPLAY_SETTINGS = 'smart_ip.display_admin_settings';
 
   /**
-   * The VALIDATE_SETTINGS event occurs when Smart IP admin page settings is
-   * validated.
+   * The VALIDATE_SETTINGS event occurs when Smart IP admin settings validate.
    *
    * This event allows you to alter the Smart IP admin page settings validation.
    *
@@ -74,8 +66,7 @@ final class SmartIpEvents {
   const VALIDATE_SETTINGS = 'smart_ip.validate_admin_settings';
 
   /**
-   * The SUBMIT_SETTINGS event occurs when Smart IP admin page settings is
-   * submitted.
+   * The SUBMIT_SETTINGS event occurs when Smart IP admin settings submit.
    *
    * This event allows you to alter the Smart IP admin page settings submission.
    *
@@ -97,8 +88,7 @@ final class SmartIpEvents {
   const CRON_RUN = 'smart_ip.cron_run';
 
   /**
-   * The MANUAL_UPDATE event occurs when Smart IP admin page settings is
-   * executed manual database update.
+   * The MANUAL_UPDATE event occurs on a manual database update.
    *
    * This event allows you to act on manual database update.
    *

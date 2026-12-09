@@ -1,14 +1,10 @@
 <?php
 
-/**
- * @file
- * Contains \Drupal\smart_ip_ipinfodb_web_service\EventSubscriber\SmartIpEventSubscriber.
- */
-
 namespace Drupal\smart_ip_ipinfodb_web_service\EventSubscriber;
 
 use Drupal\smart_ip_ipinfodb_web_service\WebServiceUtility;
 use Drupal\smart_ip\GetLocationEvent;
+use Drupal\smart_ip\RegionLookup;
 use Drupal\smart_ip\AdminSettingsEvent;
 use Drupal\smart_ip\DatabaseFileEvent;
 use Drupal\smart_ip\SmartIpEventSubscriberBase;
@@ -17,11 +13,16 @@ use Drupal\Core\Url;
 
 /**
  * Core functionality of this Smart IP data source module.
+ *
  * Listens to Smart IP override events.
  *
  * @package Drupal\smart_ip_ipinfodb_web_service\EventSubscriber
  */
 class SmartIpEventSubscriber extends SmartIpEventSubscriberBase {
+
+  public function __construct(
+    protected RegionLookup $regionLookup,
+  ) {}
 
   /**
    * {@inheritdoc}
@@ -58,22 +59,21 @@ class SmartIpEventSubscriber extends SmartIpEventSubscriberBase {
       if ($version == 2) {
         $region = '';
         if (isset($record['RegionCode']) && isset($record['CountryCode'])) {
-          $regionResult = smart_ip_get_region_static($record['CountryCode'], $record['RegionCode']);
-          $region = $regionResult[$record['CountryCode']][$record['RegionCode']];
+          $region = $this->regionLookup->getRegion($record['CountryCode'], $record['RegionCode']);
         }
         elseif (isset($record['RegionName'])) {
           $region = $record['RegionName'];
         }
-        $country       = isset($record['CountryName']) ? $record['CountryName'] : '';
-        $countryCode   = isset($record['CountryCode']) ? $record['CountryCode'] : '';
-        $regionCode    = isset($record['RegionCode']) ? $record['RegionCode'] : '';
-        $city          = isset($record['City']) ? $record['City'] : '';
-        $zip           = isset($record['ZipPostalCode']) ? $record['ZipPostalCode'] : '';
-        $latitude      = isset($record['Latitude']) ? $record['Latitude'] : '';
-        $longitude     = isset($record['Longitude']) ? $record['Longitude'] : '';
-        $timeZone      = isset($record['TimeZone']) ? $record['TimeZone'] : '';
-        $isEuCountry   = isset($record['isEuCountry']) ? $record['isEuCountry'] : '';
-        $isGdprCountry = isset($record['isGdprCountry']) ? $record['isGdprCountry'] : '';
+        $country       = $record['CountryName'] ?? '';
+        $countryCode   = $record['CountryCode'] ?? '';
+        $regionCode    = $record['RegionCode'] ?? '';
+        $city          = $record['City'] ?? '';
+        $zip           = $record['ZipPostalCode'] ?? '';
+        $latitude      = $record['Latitude'] ?? '';
+        $longitude     = $record['Longitude'] ?? '';
+        $timeZone      = $record['TimeZone'] ?? '';
+        $isEuCountry   = $record['isEuCountry'] ?? '';
+        $isGdprCountry = $record['isGdprCountry'] ?? '';
         $location->set('originalData', $record)
           ->set('country', $country)
           ->set('countryCode', mb_strtoupper($countryCode))
@@ -88,17 +88,17 @@ class SmartIpEventSubscriber extends SmartIpEventSubscriberBase {
           ->set('isGdprCountry', $isGdprCountry);
       }
       elseif ($version == 3) {
-        $country       = isset($record['countryName']) ? $record['countryName'] : '';
-        $countryCode   = isset($record['countryCode']) ? $record['countryCode'] : '';
-        $region        = isset($record['regionName']) ? $record['regionName'] : '';
-        $regionCode    = isset($record['regionCode']) ? $record['regionCode'] : '';
-        $city          = isset($record['cityName']) ? $record['cityName'] : '';
-        $zip           = isset($record['zipCode']) ? $record['zipCode'] : '';
-        $latitude      = isset($record['latitude']) ? $record['latitude'] : '';
-        $longitude     = isset($record['longitude']) ? $record['longitude'] : '';
-        $timeZone      = isset($record['timeZone']) ? $record['timeZone'] : '';
-        $isEuCountry   = isset($record['isEuCountry']) ? $record['isEuCountry'] : '';
-        $isGdprCountry = isset($record['isGdprCountry']) ? $record['isGdprCountry'] : '';
+        $country       = $record['countryName'] ?? '';
+        $countryCode   = $record['countryCode'] ?? '';
+        $region        = $record['regionName'] ?? '';
+        $regionCode    = $record['regionCode'] ?? '';
+        $city          = $record['cityName'] ?? '';
+        $zip           = $record['zipCode'] ?? '';
+        $latitude      = $record['latitude'] ?? '';
+        $longitude     = $record['longitude'] ?? '';
+        $timeZone      = $record['timeZone'] ?? '';
+        $isEuCountry   = $record['isEuCountry'] ?? '';
+        $isGdprCountry = $record['isGdprCountry'] ?? '';
         $location->set('originalData', $record)
           ->set('country', $country)
           ->set('countryCode', mb_strtoupper($countryCode))
@@ -119,8 +119,8 @@ class SmartIpEventSubscriber extends SmartIpEventSubscriberBase {
    * {@inheritdoc}
    */
   public function formSettings(AdminSettingsEvent $event) {
-    $config = \Drupal::config(self::configName());
-    $form   = $event->getForm();
+    $config                                                                                       = \Drupal::config(self::configName());
+    $form                                                                                         = $event->getForm();
     $form['smart_ip_data_source_selection']['smart_ip_data_source']['#options'][self::sourceId()] = t(
       "Use @ipinfodb web service. The @ip2location free version database is used
       by @ipinfodb in their web service. You will need an API key to use this
@@ -131,7 +131,7 @@ class SmartIpEventSubscriber extends SmartIpEventSubscriberBase {
         '@ip2location' => Link::fromTextAndUrl(t('IP2Location'), Url::fromUri('http://www.ip2location.com'))->toString(),
         '@login'       => Link::fromTextAndUrl(t('logged in'), Url::fromUri('http://ipinfodb.com/login.php'))->toString(),
       ]);
-    $form['smart_ip_data_source_selection']['ipinfodb_api_version'] = [
+    $form['smart_ip_data_source_selection']['ipinfodb_api_version']                               = [
       '#type'          => 'select',
       '#title'         => t('IPInfoDB API version'),
       '#default_value' => $config->get('version'),
@@ -143,12 +143,13 @@ class SmartIpEventSubscriber extends SmartIpEventSubscriberBase {
         ],
       ],
     ];
-    $form['smart_ip_data_source_selection']['ipinfodb_api_key'] = [
+    $form['smart_ip_data_source_selection']['ipinfodb_api_key']                                   = [
       '#type'          => 'textfield',
       '#title'         => t('IPInfoDB API key'),
       '#description'   => t(
         'The use of IPInfoDB.com service requires API key. Registration for the
-        new API key is free, sign up @here.', [
+        new API key is free, sign up @here.',
+        [
           '@here' => Link::fromTextAndUrl(t('here'), Url::fromUri('http://www.ipinfodb.com/register.php'))->toString(),
         ]
       ),
@@ -167,7 +168,7 @@ class SmartIpEventSubscriber extends SmartIpEventSubscriberBase {
    */
   public function validateFormSettings(AdminSettingsEvent $event) {
     /** @var \Drupal\Core\Form\FormStateInterface $formState */
-    $formState  = $event->getFormState();
+    $formState = $event->getFormState();
     if ($formState->getValue('smart_ip_data_source') == self::sourceId()) {
       if ($formState->isValueEmpty('ipinfodb_api_key')) {
         $formState->setErrorByName('ipinfodb_api_key', t('Please provide IPInfoDB API key.'));

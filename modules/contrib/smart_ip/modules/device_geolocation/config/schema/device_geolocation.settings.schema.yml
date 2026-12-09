@@ -17,4 +17,3 @@ device_geolocation.settings:
     google_map_language:
       type: string
       label: 'Google map localization.'
-

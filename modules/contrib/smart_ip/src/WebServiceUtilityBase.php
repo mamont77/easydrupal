@@ -1,10 +1,5 @@
 <?php
 
-/**
- * @file
- * Contains \Drupal\smart_ip\WebServiceUtilityBase.
- */
-
 namespace Drupal\smart_ip;
 
 /**
@@ -16,6 +11,7 @@ abstract class WebServiceUtilityBase implements WebServiceUtilityInterface {
 
   /**
    * {@inheritdoc}
+   *
    * @throws \GuzzleHttp\Exception\GuzzleException
    */
   public static function sendRequest(?string $url = NULL): string {

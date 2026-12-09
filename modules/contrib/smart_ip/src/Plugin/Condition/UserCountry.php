@@ -1,24 +1,21 @@
 <?php
 
-/**
- * @file
- * Contains \Drupal\smart_ip\Plugin\Condition\UserCountry.
- */
-
+declare(strict_types=1);
 
 namespace Drupal\smart_ip\Plugin\Condition;
 
+use Drupal\Core\Condition\Attribute\Condition;
 use Drupal\Core\Condition\ConditionPluginBase;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 
 /**
  * Provides 'Countries' condition.
- *
- * @Condition(
- *   id = "countries",
- *   label = @Translation("Countries"),
- * )
  */
+#[Condition(
+  id: 'countries',
+  label: new TranslatableMarkup('Countries'),
+)]
 class UserCountry extends ConditionPluginBase {
 
   /**

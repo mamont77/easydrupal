@@ -2,55 +2,64 @@
 
 namespace Drupal\asset_injector\Entity;
 
+use Drupal\asset_injector\AssetInjectorAccessControlHandler;
+use Drupal\asset_injector\AssetInjectorListBuilder;
+use Drupal\asset_injector\Form\AssetInjectorDeleteForm;
+use Drupal\asset_injector\Form\AssetInjectorDisableForm;
+use Drupal\asset_injector\Form\AssetInjectorEnableForm;
+use Drupal\asset_injector\Form\AssetInjectorJsDuplicateForm;
+use Drupal\asset_injector\Form\AssetInjectorJsForm;
+use Drupal\Core\Entity\Attribute\ConfigEntityType;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+
 /**
  * Defines the JS Injector entity.
- *
- * @ConfigEntityType(
- *   id = "asset_injector_js",
- *   label = @Translation("JS Injector"),
- *   list_cache_tags = { "library_info" },
- *   handlers = {
- *     "access" = "Drupal\asset_injector\AssetInjectorAccessControlHandler",
- *     "list_builder" = "Drupal\asset_injector\AssetInjectorListBuilder",
- *     "form" = {
- *       "add" = "Drupal\asset_injector\Form\AssetInjectorJsForm",
- *       "edit" = "Drupal\asset_injector\Form\AssetInjectorJsForm",
- *       "delete" = "Drupal\asset_injector\Form\AssetInjectorDeleteForm",
- *       "enable" = "Drupal\asset_injector\Form\AssetInjectorEnableForm",
- *       "disable" = "Drupal\asset_injector\Form\AssetInjectorDisableForm",
- *       "duplicate" = "Drupal\asset_injector\Form\AssetInjectorJsDuplicateForm",
- *     }
- *   },
- *   config_prefix = "js",
- *   admin_permission = "administer js assets injector",
- *   entity_keys = {
- *     "id" = "id",
- *     "label" = "label",
- *     "status" = "status",
- *   },
- *   links = {
- *     "canonical" = "/admin/config/development/asset-injector/js/{asset_injector_js}",
- *     "edit-form" = "/admin/config/development/asset-injector/js/{asset_injector_js}",
- *     "delete-form" = "/admin/config/development/asset-injector/js/{asset_injector_js}/delete",
- *     "enable" = "/admin/config/development/asset-injector/js/{asset_injector_js}/enable",
- *     "disable" = "/admin/config/development/asset-injector/js/{asset_injector_js}/disable",
- *     "collection" = "/admin/structure/conditions_group"
- *   },
- *   config_export = {
- *     "id",
- *     "label",
- *     "code",
- *     "conditions_require_all",
- *     "conditions",
- *     "contexts",
- *     "header",
- *     "preprocess",
- *     "jquery",
- *     "noscript",
- *     "noscriptRegion"
- *   }
- * )
  */
+#[ConfigEntityType(
+  id: 'asset_injector_js',
+  label: new TranslatableMarkup('JS Injector'),
+  config_prefix: 'js',
+  entity_keys: [
+    'id' => 'id',
+    'label' => 'label',
+    'status' => 'status',
+  ],
+  handlers: [
+    'access' => AssetInjectorAccessControlHandler::class,
+    'list_builder' => AssetInjectorListBuilder::class,
+    'form' => [
+      'add' => AssetInjectorJsForm::class,
+      'edit' => AssetInjectorJsForm::class,
+      'delete' => AssetInjectorDeleteForm::class,
+      'enable' => AssetInjectorEnableForm::class,
+      'disable' => AssetInjectorDisableForm::class,
+      'duplicate' => AssetInjectorJsDuplicateForm::class,
+    ],
+  ],
+  links: [
+    'canonical' => '/admin/config/development/asset-injector/js/[asset_injector_js]',
+    'edit-form' => '/admin/config/development/asset-injector/js/[asset_injector_js]',
+    'delete-form' => '/admin/config/development/asset-injector/js/[asset_injector_js]/delete',
+    'enable' => '/admin/config/development/asset-injector/js/[asset_injector_js]/enable',
+    'disable' => '/admin/config/development/asset-injector/js/[asset_injector_js]/disable',
+    'collection' => '/admin/structure/conditions_group',
+  ],
+  admin_permission: 'administer js assets injector',
+  list_cache_tags: ['library_info'],
+  config_export: [
+    'id',
+    'label',
+    'code',
+    'conditions_require_all',
+    'conditions',
+    'contexts',
+    'header',
+    'preprocess',
+    'jquery',
+    'noscript',
+    'noscriptRegion',
+  ]
+)]
 class AssetInjectorJs extends AssetInjectorBase {
 
   /**
@@ -94,14 +103,14 @@ class AssetInjectorJs extends AssetInjectorBase {
    * @return string
    *   JS extension.
    */
-  public function extension() {
+  public function extension(): string {
     return 'js';
   }
 
   /**
    * {@inheritdoc}
    */
-  public function libraryInfo() {
+  public function libraryInfo(): array {
     $path = $this->filePathRelativeToDrupalRoot();
     $library_info = [
       'header' => $this->header,

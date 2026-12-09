@@ -1,10 +1,5 @@
 <?php
 
-/**
- * @file
- * Contains \Drupal\smart_ip_ip2location_bin_db\DatabaseFileUtility.
- */
-
 namespace Drupal\smart_ip_ip2location_bin_db;
 
 use Drupal\smart_ip_ip2location_bin_db\EventSubscriber\SmartIpEventSubscriber;
@@ -54,6 +49,7 @@ class DatabaseFileUtility extends DatabaseFileUtilityBase {
 
   /**
    * Download IP2Location binary database file and extract it.
+   *
    * Only perform this action when the database is out of date or under specific
    * direction.
    *
@@ -73,31 +69,30 @@ class DatabaseFileUtility extends DatabaseFileUtilityBase {
       $token    = $config->get('token');
       $urlIpv4  = Ip2locationBinDb::LINCENSED_DL_URL;
       $urlIpv4 .= '?' . UrlHelper::buildQuery([
-          'token' => $token,
-          'file'  => $edition . 'BIN',
-        ]);
+        'token' => $token,
+        'file'  => $edition . 'BIN',
+      ]);
       $urlIpv6  = Ip2locationBinDb::LINCENSED_DL_URL;
       $urlIpv6 .= '?' . UrlHelper::buildQuery([
-          'token' => $token,
-          'file'  => $edition . 'BINIPV6',
-        ]);
+        'token' => $token,
+        'file'  => $edition . 'BINIPV6',
+      ]);
     }
     elseif ($version == Ip2locationBinDb::LITE_VERSION) {
       $urlIpv4  = Ip2locationBinDb::LITE_DL_URL;
       $urlIpv4 .= '?' . UrlHelper::buildQuery([
-          'db'      => $edition,
-          'type'    => 'bin',
-          'version' => Ip2locationBinDb::IPV4_VERSION,
-        ]);
+        'db'      => $edition,
+        'type'    => 'bin',
+        'version' => Ip2locationBinDb::IPV4_VERSION,
+      ]);
       $urlIpv6  = Ip2locationBinDb::LITE_DL_URL;
       $urlIpv6 .= '?' . UrlHelper::buildQuery([
-          'db'      => $edition,
-          'type'    => 'bin',
-          'version' => Ip2locationBinDb::IPV6_VERSION,
-        ]);
-      // TODO:
-      // The IP2Location lite account needs to be logged in first to be able
-      // to download the bin files.
+        'db'      => $edition,
+        'type'    => 'bin',
+        'version' => Ip2locationBinDb::IPV6_VERSION,
+      ]);
+      // @todo Log in to the IP2Location lite account first to be able to
+      //   download the bin files.
       return;
     }
 
@@ -106,7 +101,7 @@ class DatabaseFileUtility extends DatabaseFileUtilityBase {
       \Drupal::state()->set('smart_ip_ip2location_bin_db.current_ip_version_queue', Ip2locationBinDb::IPV6_VERSION);
     }
     elseif ($currentIp == Ip2locationBinDb::IPV6_VERSION && parent::requestDatabaseFile($urlIpv6, $file, $sourceId)) {
-      // All IPv4 and IPv6 IP2Location binary database files are already updated.
+      // All IPv4 and IPv6 IP2Location binary database files are updated.
       \Drupal::state()->set('smart_ip_ip2location_bin_db.last_update_time', \Drupal::time()->getRequestTime());
       \Drupal::state()->set('smart_ip_ip2location_bin_db.current_ip_version_queue', NULL);
     }

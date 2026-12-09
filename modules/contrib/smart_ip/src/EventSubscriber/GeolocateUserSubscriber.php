@@ -1,17 +1,11 @@
 <?php
 
-/**
- * @file
- * Contains \Drupal\smart_ip\EventSubscriber\GeolocateUserSubscriber.
- */
-
 namespace Drupal\smart_ip\EventSubscriber;
 
 use Drupal\smart_ip\SmartIp;
 use Symfony\Component\HttpKernel\KernelEvents;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
-
 
 /**
  * Allows Smart IP to act on HTTP request event.

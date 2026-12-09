@@ -1,10 +1,5 @@
 <?php
 
-/**
- * @file
- * Contains \Drupal\smart_ip\SmartIpEventSubscriberBase.
- */
-
 namespace Drupal\smart_ip;
 
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
@@ -26,8 +21,8 @@ abstract class SmartIpEventSubscriberBase implements EventSubscriberInterface, S
   /**
    * {@inheritdoc}
    */
-  static function getSubscribedEvents(): array {
-    $events[SmartIpEvents::QUERY_IP][] = ['processQuery'];
+  public static function getSubscribedEvents(): array {
+    $events[SmartIpEvents::QUERY_IP][]          = ['processQuery'];
     $events[SmartIpEvents::DISPLAY_SETTINGS][]  = ['formSettings'];
     $events[SmartIpEvents::VALIDATE_SETTINGS][] = ['validateFormSettings'];
     $events[SmartIpEvents::SUBMIT_SETTINGS][]   = ['submitFormSettings'];

@@ -1,12 +1,10 @@
 <?php
-/**
- * @file
- * Contains \Drupal\smart_ip_ipinfodb_web_service\IpinfodbWebService.
- */
 
 namespace Drupal\smart_ip_ipinfodb_web_service;
 
-
+/**
+ * IPInfoDB web service constants.
+ */
 class IpinfodbWebService {
 
   /**

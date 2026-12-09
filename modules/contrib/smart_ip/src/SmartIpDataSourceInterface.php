@@ -1,10 +1,5 @@
 <?php
 
-/**
- * @file
- * Contains \Drupal\smart_ip\SmartIpDataSourceInterface.
- */
-
 namespace Drupal\smart_ip;
 
 /**
@@ -31,8 +26,10 @@ interface SmartIpDataSourceInterface {
   public static function configName(): string;
 
   /**
-   * Act on \Drupal\smart_ip\SmartIp::query() when executed and if selected as
-   * Smart IP data source, query the IP address against its database.
+   * Act on \Drupal\smart_ip\SmartIp::query() when executed.
+   *
+   * If selected as Smart IP data source, query the IP address against its
+   * database.
    *
    * @param \Drupal\smart_ip\GetLocationEvent $event
    *   Smart IP query location override event for event listeners.
@@ -48,8 +45,7 @@ interface SmartIpDataSourceInterface {
   public function includeEditableConfigNames(AdminSettingsEvent $event);
 
   /**
-   * Add the form elements of this Smart IP data source to main admin settings
-   * page of Smart IP.
+   * Add the form elements of this Smart IP data source to the admin settings.
    *
    * @param \Drupal\smart_ip\AdminSettingsEvent $event
    *   Smart IP admin settings override event for event listeners.

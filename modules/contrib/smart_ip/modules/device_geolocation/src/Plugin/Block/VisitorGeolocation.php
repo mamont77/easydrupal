@@ -4,7 +4,6 @@ namespace Drupal\device_geolocation\Plugin\Block;
 
 use Drupal\Core\Block\BlockBase;
 
-
 /**
  * Defines Device Geolocation block plugins.
  *
@@ -17,6 +16,7 @@ class VisitorGeolocation extends BlockBase {
 
   /**
    * {@inheritdoc}
+   *
    * @throws \Exception
    */
   public function build(): array {

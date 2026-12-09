@@ -1,10 +1,5 @@
 <?php
 
-/**
- * @file
- * Contains \Drupal\smart_ip_maxmind_geoip2_bin_db\DatabaseFileUtility.
- */
-
 namespace Drupal\smart_ip_maxmind_geoip2_bin_db;
 
 use Drupal\smart_ip_maxmind_geoip2_bin_db\EventSubscriber\SmartIpEventSubscriber;
@@ -22,10 +17,14 @@ class DatabaseFileUtility extends DatabaseFileUtilityBase {
    * Get MaxMind GeoIP2 binary database filename.
    *
    * @param string $version
+   *   The MaxMind GeoIP2 version: licensed or lite.
    * @param string $edition
+   *   The MaxMind GeoIP2 edition: city or country.
    * @param bool $withExt
+   *   Whether to include the file extension.
    *
    * @return string
+   *   The binary database filename.
    */
   public static function getFilename(string $version = MaxmindGeoip2BinDb::LITE_VERSION, string $edition = MaxmindGeoip2BinDb::CITY_EDITION, bool $withExt = TRUE): string {
     if ($version == MaxmindGeoip2BinDb::LINCENSED_VERSION && $edition == MaxmindGeoip2BinDb::COUNTRY_EDITION) {
@@ -48,16 +47,17 @@ class DatabaseFileUtility extends DatabaseFileUtilityBase {
 
   /**
    * Download MaxMind GeoIP2 binary database file and extract it.
+   *
    * Only perform this action when the database is out of date or under specific
    * direction.
    */
   public static function downloadDatabaseFile() {
-    $config     = \Drupal::config(SmartIpEventSubscriber::configName());
-    $version    = $config->get('version');
-    $edition    = $config->get('edition');
-    $sourceId   = SmartIpEventSubscriber::sourceId();
-    $file       = self::getFilename($version, $edition);
-    $url        = '';
+    $config   = \Drupal::config(SmartIpEventSubscriber::configName());
+    $version  = $config->get('version');
+    $edition  = $config->get('edition');
+    $sourceId = SmartIpEventSubscriber::sourceId();
+    $file     = self::getFilename($version, $edition);
+    $url      = '';
     if ($version == MaxmindGeoip2BinDb::LINCENSED_VERSION) {
       $url = MaxmindGeoip2BinDb::LINCENSED_DL_URL;
       $url .= '?' . UrlHelper::buildQuery([

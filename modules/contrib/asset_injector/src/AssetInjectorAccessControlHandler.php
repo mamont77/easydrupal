@@ -9,12 +9,10 @@ use Drupal\Core\Cache\CacheableDependencyInterface;
 use Drupal\Core\Condition\ConditionAccessResolverTrait;
 use Drupal\Core\Entity\EntityAccessControlHandler;
 use Drupal\Core\Entity\EntityHandlerInterface;
-use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Entity\EntityTypeInterface;
 use Drupal\Core\Plugin\Context\ContextHandlerInterface;
 use Drupal\Core\Plugin\Context\ContextRepositoryInterface;
 use Drupal\Core\Plugin\ContextAwarePluginInterface;
-use Drupal\Core\Session\AccountInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
@@ -69,17 +67,20 @@ class AssetInjectorAccessControlHandler extends EntityAccessControlHandler imple
   }
 
   /**
-   * {@inheritdoc}
+   * Determine if the asset should be attached to the current page.
+   *
+   * This evaluates the asset's status and visibility conditions only and is
+   * not an access check. Do not use it to grant access to the asset entity.
+   *
+   * @param \Drupal\asset_injector\AssetInjectorInterface $entity
+   *   The asset entity.
+   *
+   * @return \Drupal\Core\Access\AccessResultInterface
+   *   Allowed if the asset should be attached, forbidden otherwise, with
+   *   cacheability metadata from the asset and its conditions.
    */
-  protected function checkAccess(EntityInterface $entity, $operation, AccountInterface $account) {
-    // "View" operation is used as an indicator that the asset will be added
-    // to the page. This doesn't restrict access to view the asset via the url.
-    if ($operation != 'view') {
-      return parent::checkAccess($entity, $operation, $account);
-    }
-
-    /** @var \Drupal\asset_injector\AssetInjectorInterface $entity */
-    // Don't grant access to disabled assets.
+  public function shouldAttach(AssetInjectorInterface $entity) {
+    // Don't attach disabled assets.
     if (!$entity->status()) {
       return AccessResult::forbidden()->addCacheableDependency($entity);
     }

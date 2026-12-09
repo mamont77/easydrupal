@@ -1,10 +1,5 @@
 <?php
 
-/**
- * @file
- * Contains \Drupal\smart_ip\SmartIpLocation.
- */
-
 namespace Drupal\smart_ip;
 
 /**
@@ -47,7 +42,7 @@ class SmartIpLocation implements SmartIpLocationInterface {
    *
    * @var string
    */
-  private string $ipVersion = '';
+  private ?string $ipVersion = NULL;
 
   /**
    * The country.
@@ -96,14 +91,14 @@ class SmartIpLocation implements SmartIpLocationInterface {
    *
    * @var float
    */
-  private float $longitude = 0;
+  private ?float $longitude = NULL;
 
   /**
    * The latitude.
    *
    * @var float
    */
-  private float $latitude = 0;
+  private ?float $latitude = NULL;
 
   /**
    * EU country flag.
@@ -122,7 +117,7 @@ class SmartIpLocation implements SmartIpLocationInterface {
   /**
    * The timestamp of the request made.
    *
-   * @var integer
+   * @var int
    */
   private int $timestamp = 0;
 
@@ -151,11 +146,12 @@ class SmartIpLocation implements SmartIpLocationInterface {
 
   /**
    * {@inheritdoc}
+   *
    * @throws \Exception
    */
   public function get(?string $key = NULL): mixed {
     if (!empty($key)) {
-      $value = $this->{$key};
+      $value = property_exists($this, $key) ? $this->{$key} : NULL;
       if (!empty($value)) {
         return $value;
       }
@@ -172,6 +168,7 @@ class SmartIpLocation implements SmartIpLocationInterface {
 
   /**
    * {@inheritdoc}
+   *
    * @throws \Exception
    */
   public function getData(bool $update = FALSE): array {
@@ -185,7 +182,7 @@ class SmartIpLocation implements SmartIpLocationInterface {
       if (empty($data['location']) && $user->id() != 0) {
         /** @var \Drupal\user\UserData $userData */
         $userData = \Drupal::service('user.data');
-        // Get current user's stored location from user_data
+        // Get current user's stored location from user_data.
         $data = $userData->get('smart_ip', $user->id(), 'geoip_location');
       }
       if (!empty($data['location'])) {
@@ -197,10 +194,10 @@ class SmartIpLocation implements SmartIpLocationInterface {
   }
 
   /**
-   * {@inh  eritdoc}
+   * {@inheritdoc}
    */
   public function set(string $key, mixed $value): SmartIpLocationInterface|static {
-    if (isset($this->{$key})) {
+    if (property_exists($this, $key)) {
       // Type cast values to match property types to avoid PHP 8 type errors.
       switch ($key) {
         case 'latitude':
@@ -238,6 +235,7 @@ class SmartIpLocation implements SmartIpLocationInterface {
 
   /**
    * {@inheritdoc}
+   *
    * @throws \Exception
    */
   public function save(): SmartIpLocationInterface|static {
@@ -261,7 +259,7 @@ class SmartIpLocation implements SmartIpLocationInterface {
       if ($uid != 0) {
         /** @var \Drupal\user\UserData $userData */
         $userData = \Drupal::service('user.data');
-        // Save the Smart IP location to current user's user_data
+        // Save the Smart IP location to current user's user_data.
         $userData->set('smart_ip', $uid, 'geoip_location', $data);
       }
     }
@@ -273,7 +271,7 @@ class SmartIpLocation implements SmartIpLocationInterface {
    */
   public function delete(): SmartIpLocationInterface|static {
     $user = \Drupal::currentUser();
-    $uid  = $user->id();
+    $uid = $user->id();
     $this->allData = [];
     // Save the Smart IP location in current user's session.
     SmartIp::setSession('smart_ip', NULL);

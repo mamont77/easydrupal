@@ -1,10 +1,5 @@
 <?php
 
-/**
- * @file
- * Contains \Drupal\smart_ip_abstract_web_service\EventSubscriber\SmartIpEventSubscriber.
- */
-
 namespace Drupal\smart_ip_abstract_web_service\EventSubscriber;
 
 use Drupal\smart_ip_abstract_web_service\WebServiceUtility;
@@ -17,6 +12,7 @@ use Drupal\Core\Url;
 
 /**
  * Core functionality of this Smart IP data source module.
+ *
  * Listens to Smart IP override events.
  *
  * @package Drupal\smart_ip_abstract_web_service\EventSubscriber
@@ -49,17 +45,17 @@ class SmartIpEventSubscriber extends SmartIpEventSubscriberBase {
       $version = $config->get('version');
       if (!empty($record) && !isset($record['error'])) {
         if ($version == 1) {
-          $country = isset($record['country']) ? $record['country'] : '';
-          $countryCode = isset($record['country_code']) ? $record['country_code'] : '';
-          $region = isset($record['region']) ? $record['region'] : '';
-          $regionCode = isset($record['region_iso_code']) ? $record['region_iso_code'] : '';
-          $city = isset($record['city']) ? $record['city'] : '';
-          $zip = isset($record['postal_code']) ? $record['postal_code'] : '';
-          $latitude = isset($record['latitude']) ? $record['latitude'] : '';
-          $longitude = isset($record['longitude']) ? $record['longitude'] : '';
-          $timeZone = isset($record['timezone']['name']) ? $record['timezone']['name'] : '';
-          $isEuCountry = isset($record['isEuCountry']) ? $record['isEuCountry'] : '';
-          $isGdprCountry = isset($record['isGdprCountry']) ? $record['isGdprCountry'] : '';
+          $country = $record['country'] ?? '';
+          $countryCode = $record['country_code'] ?? '';
+          $region = $record['region'] ?? '';
+          $regionCode = $record['region_iso_code'] ?? '';
+          $city = $record['city'] ?? '';
+          $zip = $record['postal_code'] ?? '';
+          $latitude = $record['latitude'] ?? '';
+          $longitude = $record['longitude'] ?? '';
+          $timeZone = $record['timezone']['name'] ?? '';
+          $isEuCountry = $record['isEuCountry'] ?? '';
+          $isGdprCountry = $record['isGdprCountry'] ?? '';
           $location->set('originalData', $record)
             ->set('country', $country)
             ->set('countryCode', mb_strtoupper($countryCode))
@@ -81,8 +77,8 @@ class SmartIpEventSubscriber extends SmartIpEventSubscriberBase {
    * {@inheritdoc}
    */
   public function formSettings(AdminSettingsEvent $event) {
-    $config = \Drupal::config(self::configName());
-    $form   = $event->getForm();
+    $config                                                                                       = \Drupal::config(self::configName());
+    $form                                                                                         = $event->getForm();
     $form['smart_ip_data_source_selection']['smart_ip_data_source']['#options'][self::sourceId()] = t(
       "Use @abstract web service. You will need a unique API key to use this and
       you must @register an Abstract account and @login to get and view your
@@ -92,7 +88,7 @@ class SmartIpEventSubscriber extends SmartIpEventSubscriberBase {
         '@login'    => Link::fromTextAndUrl(t('logged in'), Url::fromUri('https://app.abstractapi.com/users/login'))->toString(),
         '@api'      => Link::fromTextAndUrl(t('unique API'), Url::fromUri('https://app.abstractapi.com/api/ip-geolocation/tester'))->toString(),
       ]);
-    $form['smart_ip_data_source_selection']['abstract_api_version'] = [
+    $form['smart_ip_data_source_selection']['abstract_api_version']                               = [
       '#type'          => 'select',
       '#title'         => t('Abstract IP Geolocation web service version'),
       '#default_value' => $config->get('version'),
@@ -104,12 +100,13 @@ class SmartIpEventSubscriber extends SmartIpEventSubscriberBase {
         ],
       ],
     ];
-    $form['smart_ip_data_source_selection']['abstract_api_key'] = [
+    $form['smart_ip_data_source_selection']['abstract_api_key']                                   = [
       '#type'          => 'textfield',
       '#title'         => t('Abstract IP Geolocation web service API key'),
       '#description'   => t(
         'The use of Abstract IP Geolocation web service requires API key. Registration for the
-        new API key is free, sign up @here.', [
+        new API key is free, sign up @here.',
+        [
           '@here' => Link::fromTextAndUrl(t('here'), Url::fromUri('https://app.abstractapi.com/users/signup'))->toString(),
         ]
       ),
@@ -128,7 +125,7 @@ class SmartIpEventSubscriber extends SmartIpEventSubscriberBase {
    */
   public function validateFormSettings(AdminSettingsEvent $event) {
     /** @var \Drupal\Core\Form\FormStateInterface $formState */
-    $formState  = $event->getFormState();
+    $formState = $event->getFormState();
     if ($formState->getValue('smart_ip_data_source') == self::sourceId()) {
       if ($formState->isValueEmpty('abstract_api_key')) {
         $formState->setErrorByName('abstract_api_key', t('Please provide Abstract IP Geolocation web service API key.'));

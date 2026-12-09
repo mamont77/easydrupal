@@ -1,15 +1,9 @@
 <?php
 
-/**
- * @file
- * Contains \Drupal\smart_ip\DatabaseFileUtilityInterface.
- */
-
 namespace Drupal\smart_ip;
 
 /**
- * Provides an interface for Smart IP's data source modules for its database
- * file.
+ * Provides an interface for Smart IP data source modules' database files.
  *
  * @package Drupal\smart_ip
  */

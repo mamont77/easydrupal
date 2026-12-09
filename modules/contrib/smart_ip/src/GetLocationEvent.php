@@ -1,13 +1,8 @@
 <?php
-/**
- * @file
- * Contains \Drupal\smart_ip\GetLocationEvent.
- */
 
 namespace Drupal\smart_ip;
 
 use Drupal\Component\EventDispatcher\Event;
-
 
 /**
  * Provides Smart IP query location override event for event listeners.

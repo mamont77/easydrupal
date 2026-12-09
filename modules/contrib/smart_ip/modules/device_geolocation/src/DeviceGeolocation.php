@@ -1,10 +1,5 @@
 <?php
 
-/**
- * @file
- * Contains \Drupal\device_geolocation\DeviceGeolocation.
- */
-
 namespace Drupal\device_geolocation;
 
 use Drupal\device_geolocation\EventSubscriber\SmartIpEventSubscriber;
@@ -21,9 +16,10 @@ class DeviceGeolocation {
    * Check if user's location needs update via client side.
    *
    * @return bool
+   *   TRUE if the location needs an update, FALSE otherwise.
    */
   public static function isNeedUpdate(): bool {
-    $config = \Drupal::config(SmartIpEventSubscriber::configName());
+    $config         = \Drupal::config(SmartIpEventSubscriber::configName());
     $frequencyCheck = $config->get('frequency_check');
     $timestamp      = (int) SmartIp::getSession('device_geolocation_last_attempt');
     if ($frequencyCheck === NULL) {
@@ -31,7 +27,7 @@ class DeviceGeolocation {
       return FALSE;
     }
     elseif (is_null(SmartIp::getSession('device_geolocation')) && empty($timestamp)) {
-      // The user has not allowed to share his/her location yet then return that
+      // The user has not allowed to share their location yet then return that
       // user's location needs update and start the timer.
       SmartIp::setSession('device_geolocation_last_attempt', \Drupal::time()->getRequestTime());
       return TRUE;

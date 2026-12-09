@@ -1,12 +1,10 @@
 <?php
-/**
- * @file
- * Contains \Drupal\smart_ip_abstract_web_service\AbstractWebService.
- */
 
 namespace Drupal\smart_ip_abstract_web_service;
 
-
+/**
+ * Abstract IP Geolocation web service constants.
+ */
 class AbstractWebService {
 
   /**

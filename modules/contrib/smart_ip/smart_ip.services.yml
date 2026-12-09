@@ -12,3 +12,13 @@ services:
     class: Drupal\smart_ip\AdminSettingsEvent
   smart_ip.database_file_event:
     class: Drupal\smart_ip\DatabaseFileEvent
+  Drupal\smart_ip\Hook\SmartIpHooks:
+    class: Drupal\smart_ip\Hook\SmartIpHooks
+    autowire: true
+  Drupal\smart_ip\RegionLookup:
+    class: Drupal\smart_ip\RegionLookup
+    autowire: true
+  # Per-request cache of lookups; core's cache.memory bin needs 11.3.
+  smart_ip.memory_cache:
+    class: Drupal\Core\Cache\MemoryCache\MemoryCache
+    arguments: ['@datetime.time']

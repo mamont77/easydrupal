@@ -1,10 +1,5 @@
 <?php
 
-/**
- * @file
- * Contains \Drupal\device_geolocation\Controller\DeviceGeolocationController.
- */
-
 namespace Drupal\device_geolocation\Controller;
 
 use Drupal\device_geolocation\DeviceGeolocation;
@@ -77,7 +72,7 @@ class DeviceGeolocationController extends ControllerBase {
       // Send current user's geolocation to javascript.
       $json['device_geolocation'] = $location->getData(FALSE);
       $debugMode = SmartIp::isUserDebugMode();
-      //$debugMode = FALSE;
+      // $debugMode = FALSE;
       $json['device_geolocation']['debugMode']    = $debugMode;
       $json['device_geolocation']['askGeolocate'] = TRUE;
     }

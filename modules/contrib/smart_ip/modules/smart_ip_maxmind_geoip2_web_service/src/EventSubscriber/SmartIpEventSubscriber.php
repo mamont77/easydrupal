@@ -1,10 +1,5 @@
 <?php
 
-/**
- * @file
- * Contains \Drupal\smart_ip_maxmind_geoip2_web_service\EventSubscriber\SmartIpEventSubscriber.
- */
-
 namespace Drupal\smart_ip_maxmind_geoip2_web_service\EventSubscriber;
 
 use Drupal\smart_ip_maxmind_geoip2_web_service\WebServiceUtility;
@@ -18,6 +13,7 @@ use Drupal\Core\Url;
 
 /**
  * Core functionality of this Smart IP data source module.
+ *
  * Listens to Smart IP override events.
  *
  * @package Drupal\smart_ip_maxmind_geoip2_web_service\EventSubscriber
@@ -52,17 +48,17 @@ class SmartIpEventSubscriber extends SmartIpEventSubscriberBase {
         // default language.
         $lang = 'en';
       }
-      $country       = isset($record['country']['names'][$lang]) ? $record['country']['names'][$lang] : '';
-      $countryCode   = isset($record['country']['iso_code']) ? $record['country']['iso_code'] : '';
-      $region        = isset($record['subdivisions'][0]['names'][$lang]) ? $record['subdivisions'][0]['names'][$lang] : '';
-      $regionCode    = isset($record['subdivisions'][0]['iso_code']) ? $record['subdivisions'][0]['iso_code'] : '';
-      $city          = isset($record['city']['names'][$lang]) ? $record['city']['names'][$lang] : '';
-      $zip           = isset($record['postal']['code']) ? $record['postal']['code'] : '';
-      $latitude      = isset($record['location']['latitude']) ? $record['location']['latitude'] : '';
-      $longitude     = isset($record['location']['longitude']) ? $record['location']['longitude'] : '';
-      $timeZone      = isset($record['location']['time_zone']) ? $record['location']['time_zone'] : '';
-      $isEuCountry   = isset($record['country']['is_in_european_union']) ? $record['country']['is_in_european_union'] : '';
-      $isGdprCountry = isset($record['country']['isGdprCountry']) ? $record['country']['isGdprCountry'] : '';
+      $country       = $record['country']['names'][$lang] ?? '';
+      $countryCode   = $record['country']['iso_code'] ?? '';
+      $region        = $record['subdivisions'][0]['names'][$lang] ?? '';
+      $regionCode    = $record['subdivisions'][0]['iso_code'] ?? '';
+      $city          = $record['city']['names'][$lang] ?? '';
+      $zip           = $record['postal']['code'] ?? '';
+      $latitude      = $record['location']['latitude'] ?? '';
+      $longitude     = $record['location']['longitude'] ?? '';
+      $timeZone      = $record['location']['time_zone'] ?? '';
+      $isEuCountry   = $record['country']['is_in_european_union'] ?? '';
+      $isGdprCountry = $record['country']['isGdprCountry'] ?? '';
       $location->set('originalData', $record)
         ->set('country', $country)
         ->set('countryCode', mb_strtoupper($countryCode))
@@ -82,18 +78,19 @@ class SmartIpEventSubscriber extends SmartIpEventSubscriberBase {
    * {@inheritdoc}
    */
   public function formSettings(AdminSettingsEvent $event) {
-    $config = \Drupal::config(self::configName());
-    $form   = $event->getForm();
+    $config                                                                                       = \Drupal::config(self::configName());
+    $form                                                                                         = $event->getForm();
     $form['smart_ip_data_source_selection']['smart_ip_data_source']['#options'][self::sourceId()] = t(
       "Use @maxmind web service. A user ID and license key is required here. You
       will need to @buy one of their services and they will provide you the
       login details. You can view your user ID and license key inside your
-      @account.", [
+      @account.",
+      [
         '@maxmind' => Link::fromTextAndUrl(t('MaxMind GeoIP2 Precision'), Url::fromUri('http://dev.maxmind.com/geoip/geoip2/web-services'))->toString(),
         '@buy'     => Link::fromTextAndUrl(t('buy'), Url::fromUri('https://www.maxmind.com/en/geoip2-precision-services'))->toString(),
         '@account' => Link::fromTextAndUrl(t('MaxMind account'), Url::fromUri('https://www.maxmind.com/en/my_license_key'))->toString(),
       ]);
-    $form['smart_ip_data_source_selection']['maxmind_geoip2_web_service_type'] = [
+    $form['smart_ip_data_source_selection']['maxmind_geoip2_web_service_type']                    = [
       '#type'        => 'select',
       '#title'       => t('MaxMind GeoIP2 Precision Web Services'),
       '#description' => t('Choose type of service.'),
@@ -109,12 +106,13 @@ class SmartIpEventSubscriber extends SmartIpEventSubscriberBase {
         ],
       ],
     ];
-    $form['smart_ip_data_source_selection']['maxmind_geoip2_web_service_uid'] = [
+    $form['smart_ip_data_source_selection']['maxmind_geoip2_web_service_uid']                     = [
       '#type'        => 'textfield',
       '#title'       => t('MaxMind GeoIP2 Precision user ID'),
       '#description' => t(
         "Enter your MaxMind GeoIP2 Precision account's user ID (view your user
-        ID @here).", [
+        ID @here).",
+        [
           '@here' => Link::fromTextAndUrl(t('here'), Url::fromUri('https://www.maxmind.com/en/my_license_key'))->toString(),
         ]),
       '#default_value' => $config->get('user_id'),
@@ -125,15 +123,16 @@ class SmartIpEventSubscriber extends SmartIpEventSubscriberBase {
         ],
       ],
     ];
-    $form['smart_ip_data_source_selection']['maxmind_geoip2_web_service_license_key'] = [
+    $form['smart_ip_data_source_selection']['maxmind_geoip2_web_service_license_key']             = [
       '#type'          => 'textfield',
       '#title'         => t('MaxMind GeoIP2 Precision license key'),
       '#default_value' => $config->get('license_key'),
       '#description'   => t(
         "Enter your MaxMind GeoIP2 Precision account's license key (view your
-        license key @here).", [
+        license key @here).",
+        [
           '@here' => Link::fromTextAndUrl(t('here'), Url::fromUri('https://www.maxmind.com/en/my_license_key'))->toString(),
-       ]),
+        ]),
       '#size' => 30,
       '#states' => [
         'visible' => [
@@ -149,7 +148,7 @@ class SmartIpEventSubscriber extends SmartIpEventSubscriberBase {
    */
   public function validateFormSettings(AdminSettingsEvent $event) {
     /** @var \Drupal\Core\Form\FormStateInterface $formState */
-    $formState  = $event->getFormState();
+    $formState = $event->getFormState();
     if ($formState->getValue('smart_ip_data_source') == self::sourceId()) {
       if ($formState->isValueEmpty('maxmind_geoip2_web_service_uid')) {
         $formState->setErrorByName('maxmind_geoip2_web_service_uid', t('Please enter your Maxmind GeoIP2 Precision Web Services user ID.'));

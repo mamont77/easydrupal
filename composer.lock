@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "4129866c81b1eb18ed438e0cb11c4832",
+    "content-hash": "fd6a06687951942bc9c8c208165d3612",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -1682,23 +1682,24 @@
         },
         {
             "name": "drupal/admin_toolbar",
-            "version": "3.6.3",
+            "version": "3.8.0",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/admin_toolbar.git",
-                "reference": "3.6.3"
+                "reference": "3.8.0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/admin_toolbar-3.6.3.zip",
-                "reference": "3.6.3",
-                "shasum": "9dfd1088a96464237998c3606b63c2d71644a1bf"
+                "url": "https://ftp.drupal.org/files/projects/admin_toolbar-3.8.0.zip",
+                "reference": "3.8.0",
+                "shasum": "f77316291652279495532b2d08b23aac8f986772"
             },
             "require": {
-                "drupal/core": "^9.5 || ^10 || ^11",
+                "drupal/core": "^10.3 || ^11 || ^12",
                 "drupal/toolbar": "*"
             },
             "conflict": {
+                "drupal/automatic_updates": "<4",
                 "drupal/project_browser": "<2.1.0"
             },
             "require-dev": {
@@ -1707,8 +1708,8 @@
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "3.6.3",
-                    "datestamp": "1767318997",
+                    "version": "3.8.0",
+                    "datestamp": "1796768858",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
@@ -1773,7 +1774,7 @@
                 "source": "https://git.drupalcode.org/project/admin_toolbar",
                 "issues": "https://www.drupal.org/project/issues/admin_toolbar"
             },
-            "published-time": "2025-12-30T20:41:04+00:00"
+            "published-time": "2026-12-08T22:27:17+00:00"
         },
         {
             "name": "drupal/advupdate",
@@ -1831,17 +1832,17 @@
         },
         {
             "name": "drupal/asset_injector",
-            "version": "2.21.0",
+            "version": "2.23.0",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/asset_injector.git",
-                "reference": "8.x-2.21"
+                "reference": "8.x-2.23"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/asset_injector-8.x-2.21.zip",
-                "reference": "8.x-2.21",
-                "shasum": "24dc111e995d6a33cb9f11f106b0d1e716e92767"
+                "url": "https://ftp.drupal.org/files/projects/asset_injector-8.x-2.23.zip",
+                "reference": "8.x-2.23",
+                "shasum": "7f7f6192b57db87831110dbd8020481856f3343a"
             },
             "require": {
                 "drupal/core": "^10.3 || ^11"
@@ -1849,8 +1850,8 @@
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "8.x-2.21",
-                    "datestamp": "1723044656",
+                    "version": "8.x-2.23",
+                    "datestamp": "1796761677",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
@@ -1873,11 +1874,15 @@
             ],
             "description": "Adds CSS or JS to the page output based on configurable rules.",
             "homepage": "http://drupal.org/project/asset_injector",
+            "keywords": [
+                "Actively maintained",
+                "Developer tools"
+            ],
             "support": {
                 "source": "https://git.drupalcode.org/project/asset_injector",
                 "issues": "https://www.drupal.org/project/issues/asset_injector"
             },
-            "published-time": "2024-08-07T15:29:18+00:00"
+            "published-time": "2026-12-08T17:18:36+00:00"
         },
         {
             "name": "drupal/backup_migrate",
@@ -5450,28 +5455,28 @@
         },
         {
             "name": "drupal/smart_ip",
-            "version": "5.0.0-alpha4",
+            "version": "5.0.0-alpha5",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/smart_ip.git",
-                "reference": "5.0.0-alpha4"
+                "reference": "5.0.0-alpha5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/smart_ip-5.0.0-alpha4.zip",
-                "reference": "5.0.0-alpha4",
-                "shasum": "e2e59b7849a608cbf647608aad1fc1b926da11ab"
+                "url": "https://ftp.drupal.org/files/projects/smart_ip-5.0.0-alpha5.zip",
+                "reference": "5.0.0-alpha5",
+                "shasum": "4b1f28bf4c22ecafbf4c6f61721440088247d3b1"
             },
             "require": {
-                "drupal/core": "^10.1 || ^11",
+                "drupal/core": "^10.5 || ^11 || ^12",
                 "geoip2/geoip2": "~2.0",
                 "ip2location/ip2location-php": "~8.0 || ~9.0"
             },
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "5.0.0-alpha4",
-                    "datestamp": "1732813039",
+                    "version": "5.0.0-alpha5",
+                    "datestamp": "1796748207",
                     "security-coverage": {
                         "status": "not-covered",
                         "message": "Alpha releases are not covered by Drupal security advisories."
@@ -5511,10 +5516,14 @@
             ],
             "description": "Smart IP identify visitor's geographical location (longitude/latitude), country, region, city and postal code based on the IP address of the visitor.",
             "homepage": "https://drupal.org/project/smart_ip",
+            "keywords": [
+                "Actively maintained",
+                "Integrations"
+            ],
             "support": {
                 "source": "https://git.drupalcode.org/project/smart_ip"
             },
-            "published-time": "2024-11-28T16:57:13+00:00"
+            "published-time": "2026-12-08T16:43:06+00:00"
         },
         {
             "name": "drupal/sophron",
@@ -7487,16 +7496,16 @@
         },
         {
             "name": "laravel/prompts",
-            "version": "v0.3.28",
+            "version": "v0.3.29",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laravel/prompts.git",
-                "reference": "72247703c4d4ac1d6122955c90433aa9429bd236"
+                "reference": "2620e1a43526a13e9e22a55fc5d3a681718e9ff2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laravel/prompts/zipball/72247703c4d4ac1d6122955c90433aa9429bd236",
-                "reference": "72247703c4d4ac1d6122955c90433aa9429bd236",
+                "url": "https://api.github.com/repos/laravel/prompts/zipball/2620e1a43526a13e9e22a55fc5d3a681718e9ff2",
+                "reference": "2620e1a43526a13e9e22a55fc5d3a681718e9ff2",
                 "shasum": ""
             },
             "require": {
@@ -7539,10 +7548,10 @@
             ],
             "description": "Add beautiful and user-friendly forms to your command-line applications.",
             "support": {
-                "source": "https://github.com/laravel/prompts/tree/v0.3.28"
+                "source": "https://github.com/laravel/prompts/tree/v0.3.29"
             },
-            "time": "2026-11-23T14:41:10+00:00",
-            "published-time": "2026-11-24T16:27:03+00:00"
+            "time": "2026-12-07T15:51:45+00:00",
+            "published-time": "2026-12-08T16:31:50+00:00"
         },
         {
             "name": "league/container",

@@ -6,11 +6,13 @@
  */
 
 use Drupal\asset_injector\AssetFileStorage;
+use Drupal\asset_injector\AssetInjectorAccessControlHandler;
 use Drupal\asset_injector\AssetInjectorInterface;
 use Drupal\Core\Asset\AttachedAssetsInterface;
 use Drupal\Core\Config\Entity\ConfigEntityType;
 use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\editor\Entity\Editor;
+use Drupal\Core\Cache\CacheableMetadata;
 
 /**
  * Implements hook_help().
@@ -143,6 +145,20 @@ function _asset_injector_add_element_libraries(array &$element) {
     $element['#attached']['library'][] = 'asset_injector/' . $asset->libraryNameSuffix();
     $renderer->addCacheableDependency($element, $asset);
   }
+
+  // Add the list cache data from the asset type definitions. Without doing
+  // this, when a new asset injector is added, page caches won't be invalidated
+  // and the new asset won't be displayed until someone manually clears cache.
+  $cacheMetadata = new CacheableMetadata();
+  $entityTypeManager = \Drupal::entityTypeManager();
+  foreach (['asset_injector_css', 'asset_injector_js'] as $typeId) {
+    $type = $entityTypeManager->getDefinition($typeId, FALSE);
+    if ($type) {
+      $cacheMetadata->addCacheTags($type->getListCacheTags());
+      $cacheMetadata->addCacheContexts($type->getListCacheContexts());
+    }
+  }
+  $renderer->addCacheableDependency($element, $cacheMetadata);
 }
 
 /**
@@ -162,6 +178,7 @@ function asset_injector_get_assets($active = NULL, array $types = []) {
   $assets = [];
   foreach (asset_injector_get_entity_types($types) as $entity_type_id => $entity_type) {
     $entity_type_storage = $entity_type_manager->getStorage($entity_type_id);
+    $access_handler = $entity_type_manager->getAccessControlHandler($entity_type_id);
     $asset_ids = $entity_type_storage->getQuery()
       ->accessCheck(TRUE)
       ->execute();
@@ -172,7 +189,11 @@ function asset_injector_get_assets($active = NULL, array $types = []) {
         $assets[] = $asset;
       }
       else {
-        $access = $asset->access('view');
+        // Attachment is decided by the asset's status and conditions, not by
+        // entity access which requires the admin permission.
+        $access = $access_handler instanceof AssetInjectorAccessControlHandler
+          ? $access_handler->shouldAttach($asset)->isAllowed()
+          : $asset->access('view');
 
         // Get only active assets.
         if ($active && $access) {

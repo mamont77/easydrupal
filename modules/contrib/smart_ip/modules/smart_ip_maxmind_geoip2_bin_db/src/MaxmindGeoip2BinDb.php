@@ -1,12 +1,10 @@
 <?php
-/**
- * @file
- * Contains \Drupal\smart_ip_maxmind_geoip2_bin_db\MaxmindGeoip2BinDb.
- */
 
 namespace Drupal\smart_ip_maxmind_geoip2_bin_db;
 
-
+/**
+ * MaxMind GeoIP2 binary database constants.
+ */
 class MaxmindGeoip2BinDb {
 
   /**
@@ -25,7 +23,7 @@ class MaxmindGeoip2BinDb {
   const CITY_EDITION = 'city';
 
   /**
-   * MaxMind GeoIP2 "Coutry" edition.
+   * MaxMind GeoIP2 "Country" edition.
    */
   const COUNTRY_EDITION = 'country';
 
@@ -41,29 +39,29 @@ class MaxmindGeoip2BinDb {
 
   /**
    * MaxMind GeoIP2 licensed version city edition binary database filename.
-   * Can be verified at:
-   * http://updates.maxmind.com/app/update_getfilename?product_id=GeoIP2-City
+   *
+   * @see http://updates.maxmind.com/app/update_getfilename?product_id=GeoIP2-City
    */
   const FILENAME_LINCENSED_CITY = 'GeoIP2-City';
 
   /**
    * MaxMind GeoIP2 lite or free version city edition binary database filename.
-   * Can be verified at:
-   * http://updates.maxmind.com/app/update_getfilename?product_id=GeoLite2-City
+   *
+   * @see http://updates.maxmind.com/app/update_getfilename?product_id=GeoLite2-City
    */
   const FILENAME_LITE_CITY = 'GeoLite2-City';
 
   /**
    * MaxMind GeoIP2 licensed version country edition binary database filename.
-   * Can be verified at:
-   * http://updates.maxmind.com/app/update_getfilename?product_id=GeoIP2-Country
+   *
+   * @see http://updates.maxmind.com/app/update_getfilename?product_id=GeoIP2-Country
    */
   const FILENAME_LINCENSED_COUNTRY = 'GeoIP2-Country';
 
   /**
-   * MaxMind GeoIP2 lite or free version country edition binary database
-   * filename. Can be verified at:
-   * http://updates.maxmind.com/app/update_getfilename?product_id=GeoLite2-Country
+   * MaxMind GeoIP2 lite or free version country edition database filename.
+   *
+   * @see http://updates.maxmind.com/app/update_getfilename?product_id=GeoLite2-Country
    */
   const FILENAME_LITE_COUNTRY = 'GeoLite2-Country';
 

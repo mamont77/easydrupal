@@ -1,18 +1,10 @@
 <?php
 
-/**
- * @file
- * Contains \Drupal\smart_ip\DatabaseFileUtilityBase.
- */
-
 namespace Drupal\smart_ip;
 
+use Drupal\Core\File\FileExists;
 use Drupal\Core\Link;
 use Drupal\Core\Url;
-use Drupal\Core\Archiver\Zip;
-use Drupal\Core\Archiver\Tar;
-use Drupal\Core\File\FileSystemInterface;
-
 
 /**
  * Database file utility methods class wrapper.
@@ -22,13 +14,12 @@ use Drupal\Core\File\FileSystemInterface;
 abstract class DatabaseFileUtilityBase implements DatabaseFileUtilityInterface {
 
   /**
-   * Download Smart IP's data source module's database timout.
+   * Download Smart IP's data source module's database timeout.
    */
   const DOWNLOAD_TIMEOUT = 600;
 
   /**
-   * Fixed Drupal folder path of Smart IP data source module's database file is
-   * stored.
+   * Fixed Drupal folder path where data source database files are stored.
    */
   const DRUPAL_FOLDER = 'private://smart_ip';
 
@@ -48,14 +39,18 @@ abstract class DatabaseFileUtilityBase implements DatabaseFileUtilityInterface {
   const DOWNLOAD_MONTHLY = 1;
 
   /**
-   * Get Smart IP's data source module's database file's path. This should
-   * return the fixed Drupal folder if auto update is on or if custom path is
-   * empty with auto update off.
+   * Get Smart IP's data source module's database file's path.
+   *
+   * This returns the fixed Drupal folder if auto update is on or if custom path
+   * is empty with auto update off.
    *
    * @param bool $autoUpdate
+   *   Whether the database auto update is on.
    * @param string $customPath
+   *   The custom path of the database file.
    *
    * @return string
+   *   The database file's path.
    */
   public static function getPath(bool $autoUpdate, string $customPath): string {
     if ($autoUpdate == TRUE || ($autoUpdate == FALSE && empty($customPath))) {
@@ -99,6 +94,7 @@ abstract class DatabaseFileUtilityBase implements DatabaseFileUtilityInterface {
    *   extension name.
    * @param string $sourceId
    *   Smart IP data source module's source ID.
+   *
    * @return bool
    *   Returns FALSE if process failed.
    */
@@ -134,10 +130,10 @@ abstract class DatabaseFileUtilityBase implements DatabaseFileUtilityInterface {
       $uriData = $client->fromOptions(['timeout' => self::DOWNLOAD_TIMEOUT])
         ->get($url);
       /** @var \Psr\Http\Message\StreamInterface $data */
-      $data = $uriData->getBody();
+      $data             = $uriData->getBody();
       $parsedUrl        = parse_url($url);
-      $archivePath      = "$source/" . $filesystem->basename($parsedUrl['path']);
-      $savedArchivePath = $filesystem->saveData($data, $archivePath, FileSystemInterface::EXISTS_REPLACE);
+      $archivePath      = "$source/" . basename($parsedUrl['path']);
+      $savedArchivePath = $filesystem->saveData($data, $archivePath, FileExists::Replace);
       if (!$savedArchivePath) {
         $message = t('Failed to download %source.', ['%source' => $url]);
         \Drupal::state()->set('smart_ip.request_db_error_source_id', $sourceId);
@@ -145,56 +141,41 @@ abstract class DatabaseFileUtilityBase implements DatabaseFileUtilityInterface {
         \Drupal::logger('smart_ip')->error($message);
         return FALSE;
       }
-      $savedArchiveRealPath  = $filesystem->realpath($savedArchivePath);
-      $sourceFilePath        = "$source/$file";
-      $sourceFileRealPath    = "$sourceRealPath/$file";
+      $savedArchiveRealPath = $filesystem->realpath($savedArchivePath);
+      $sourceFilePath       = "$source/$file";
+      $sourceFileRealPath   = "$sourceRealPath/$file";
       if (file_exists($sourceFilePath)) {
         // Remove old database file from temp extract directory if still exist.
         $sourceStream->unlink($sourceFilePath);
       }
-      // Extract it.
-      try {
-        // Previous function used: update_manager_archive_extract().
-        $finfo = new \finfo(FILEINFO_MIME_TYPE);
-        if ($finfo->file($savedArchiveRealPath) == 'application/zip') {
-          $archive = new Zip($savedArchiveRealPath);
+      // Extract it. Core's archivers are deprecated in 11.3 and gone in 12;
+      // PharData reads both zip and tar archives.
+      $extractError = TRUE;
+      if (class_exists('PharData')) {
+        try {
+          $archive = new \PharData($savedArchiveRealPath);
+          $archive->extractTo($sourceRealPath, NULL, TRUE);
+          $extractError = FALSE;
         }
-        else {
-          $archive = new Tar($savedArchiveRealPath);
+        catch (\Exception $e) {
+          \Drupal::logger('smart_ip')->debug($e->getMessage());
         }
-        $archive->extract($sourceRealPath);
       }
-      catch (\Exception $e) {
-        $extractError = TRUE;
-        \Drupal::logger('smart_ip')->debug($e->getMessage());
-        if (class_exists('PharData')) {
-          try {
-            $extractError = FALSE;
-            $archive = new \PharData($savedArchiveRealPath);
-            $archive->extractTo($sourceRealPath);
-          }
-          catch (\Exception $e) {
-            \Drupal::logger('smart_ip')->debug($e->getMessage());
-            if (!file_exists($sourceFilePath)) {
-              $extractError = TRUE;
-            }
-          }
+      // Not an archive: a single gzipped database file.
+      if ($extractError) {
+        $sourceFp = gzopen($savedArchiveRealPath, 'rb');
+        $targetFp = fopen($sourceFileRealPath, 'w');
+        while (!gzeof($sourceFp)) {
+          $data = gzread($sourceFp, 4096);
+          fwrite($targetFp, $data, strlen($data));
         }
-        if ($extractError) {
-          $sourceFp = gzopen($savedArchiveRealPath, 'rb');
-          $targetFp = fopen($sourceFileRealPath, 'w');
-          while (!gzeof($sourceFp)) {
-            $data = gzread($sourceFp, 4096);
-            fwrite($targetFp, $data, strlen($data));
-          }
-          gzclose($sourceFp);
-          fclose($targetFp);
-        }
+        gzclose($sourceFp);
+        fclose($targetFp);
       }
       $sourceScanFiles = $filesystem->scanDirectory($sourceRealPath, "/^$file$/");
       foreach ($sourceScanFiles as $sourceScanFile) {
         if ($sourceScanFile->filename == $file) {
-          $filesystem->move($sourceScanFile->uri, $sourceFilePath, FileSystemInterface::EXISTS_REPLACE);
+          $filesystem->move($sourceScanFile->uri, $sourceFilePath, FileExists::Replace);
           break;
         }
       }
@@ -229,9 +210,9 @@ abstract class DatabaseFileUtilityBase implements DatabaseFileUtilityInterface {
         \Drupal::state()->set('smart_ip.request_db_error_source_id', '');
         \Drupal::state()->set('smart_ip.request_db_error_message', '');
         \Drupal::logger('smart_ip')->info(t('The database file %file successfully downloaded to %destination', [
-            '%file' => $file,
-            '%destination' => $destinationFileRealPath,
-          ])
+          '%file' => $file,
+          '%destination' => $destinationFileRealPath,
+        ])
         );
       }
     }

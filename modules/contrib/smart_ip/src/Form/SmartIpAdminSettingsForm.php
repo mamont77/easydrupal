@@ -1,10 +1,5 @@
 <?php
 
-/**
- * @file
- * Contains \Drupal\smart_ip\Form\SmartIpAdminSettingsForm.
- */
-
 namespace Drupal\smart_ip\Form;
 
 use Drupal\smart_ip\SmartIp;
@@ -48,7 +43,7 @@ class SmartIpAdminSettingsForm extends ConfigFormBase {
   /**
    * {@inheritdoc}
    */
-  public function buildForm(array $form, FormStateInterface $form_state) {
+  public function buildForm(array $form, FormStateInterface $form_state): array {
     $config     = $this->config('smart_ip.settings');
     $dataSource = $config->get('data_source');
     $thisClass  = get_class($this);
@@ -98,7 +93,7 @@ class SmartIpAdminSettingsForm extends ConfigFormBase {
       ];
 
       $storage = $form_state->getStorage();
-      $lookupResponse = isset($storage['smart_ip_message']) ? $storage['smart_ip_message'] : '';
+      $lookupResponse = $storage['smart_ip_message'] ?? '';
       $form['smart_ip_manual_lookup']['smart_ip_lookup_button'] = [
         '#type'   => 'submit',
         '#value'  => $this->t('Lookup'),
@@ -170,16 +165,16 @@ class SmartIpAdminSettingsForm extends ConfigFormBase {
           'Cloudflare IP Geolocation: your website must be using
           Cloudflare CDN and "IP Geolocation" option must be enabled at your
           @settings (@status)', [
-          '@settings' => Link::fromTextAndUrl($this->t('Cloudflare settings'), Url::fromUri('https://www.cloudflare.com/cloudflare-settings'))->toString(),
-          '@status'   => $cfHeaderStat,
-        ]),
+            '@settings' => Link::fromTextAndUrl($this->t('Cloudflare settings'), Url::fromUri('https://www.cloudflare.com/cloudflare-settings'))->toString(),
+            '@status'   => $cfHeaderStat,
+          ]),
         $this->t(
           'Akamai EdgeScape: your website must be using Akamai CDN and
           "EdgeScape Geolocation" option must be enabled at your @settings
           (@status)', [
-          '@settings' => Link::fromTextAndUrl($this->t('Akamai settings'), Url::fromUri('https://control.akamai.com/apps/auth'))->toString(),
-          '@status'   => $esHeaderStat,
-        ]),
+            '@settings' => Link::fromTextAndUrl($this->t('Akamai settings'), Url::fromUri('https://control.akamai.com/apps/auth'))->toString(),
+            '@status'   => $esHeaderStat,
+          ]),
       ],
     ];
 
@@ -264,7 +259,8 @@ class SmartIpAdminSettingsForm extends ConfigFormBase {
         "Specify pages by using their paths. Enter one path per line. The '*'
         character is a wildcard. Example paths are %user for the current user's
         page and %user-wildcard for every user page. %front is the front page.
-        Leave blank if all pages.", [
+        Leave blank if all pages.",
+        [
           '%user' => '/user',
           '%user-wildcard' => '/user/*',
           '%front' => '<front>',
@@ -299,8 +295,8 @@ class SmartIpAdminSettingsForm extends ConfigFormBase {
       '#collapsed'   => FALSE,
       '#weight'      => 1,
     ];
-    $rolesDebug   = $config->get('roles_in_debug_mode');
-    $rolesDebugIp = $config->get('roles_in_debug_mode_ip');
+    $rolesDebug                  = $config->get('roles_in_debug_mode');
+    $rolesDebugIp                = $config->get('roles_in_debug_mode_ip');
     /** @var \Drupal\user\Entity\Role $role */
     foreach ($roles as $roleId => $role) {
       $form['smart_ip_debug_tool']["smart_ip_debug_$roleId"] = [
@@ -319,7 +315,7 @@ class SmartIpAdminSettingsForm extends ConfigFormBase {
         '#title' => $this->t('IP address to use for @role role testing', [
           '@role' => $role->get('label'),
         ]),
-        '#default_value' => isset($rolesDebugIp[$roleId]) ? $rolesDebugIp[$roleId] : NULL,
+        '#default_value' => $rolesDebugIp[$roleId] ?? NULL,
       ];
     }
 
@@ -337,7 +333,8 @@ class SmartIpAdminSettingsForm extends ConfigFormBase {
       $form['smart_ip_data_source_selection']['smart_ip_data_source'] = [
         '#markup' => $this->t(
           'You do not have any Smart IP data source module enabled. Please
-          enable at least one @here.', [
+          enable at least one @here.',
+          [
             '@here' => Link::fromTextAndUrl($this->t('here'), Url::fromRoute('system.modules_list', [], ['fragment' => 'edit-modules-smart-ip-data-source']))->toString(),
           ]
         ),
@@ -348,8 +345,7 @@ class SmartIpAdminSettingsForm extends ConfigFormBase {
   }
 
   /**
-   * Triggers manual database update event to Smart IP data source module
-   * listeners.
+   * Triggers manual database update event to data source module listeners.
    */
   public static function manualUpdate() {
     /** @var \Drupal\smart_ip\DatabaseFileEvent $event */
@@ -365,6 +361,7 @@ class SmartIpAdminSettingsForm extends ConfigFormBase {
    *   An associative array containing the structure of the form.
    * @param \Drupal\Core\Form\FormStateInterface $form_state
    *   The current state of the form.
+   *
    * @see \Drupal\smart_ip\Form\SmartIpAdminSettingsForm::manualLookupAjax
    */
   public static function manualLookup(array $form, FormStateInterface $form_state) {
@@ -373,7 +370,7 @@ class SmartIpAdminSettingsForm extends ConfigFormBase {
     if (isset($location['countryCode'])) {
       $isEuCountry   = $location['isEuCountry'] ? t('Yes') : t('No');
       $isGdprCountry = $location['isGdprCountry'] ? t('Yes') : t('No');
-      $message = '<p>' . t('IP Address @ip is assigned to the following location details:', ['@ip' => $ip]) . '</p>' .
+      $message       = '<p>' . t('IP Address @ip is assigned to the following location details:', ['@ip' => $ip]) . '</p>' .
         '<dl>' .
           '<dt>' . t('Country:') . '</dt>' .
           '<dd>' . t('%country', ['%country' => $location['country']]) . '</dd>' .
@@ -414,14 +411,16 @@ class SmartIpAdminSettingsForm extends ConfigFormBase {
    *   An associative array containing the structure of the form.
    * @param \Drupal\Core\Form\FormStateInterface $form_state
    *   The current state of the form.
+   *
    * @return \Drupal\Core\Ajax\AjaxResponse
    *   An AJAX response representing the form and its AJAX commands.
+   *
    * @see \Drupal\smart_ip\Form\SmartIpAdminSettingsForm::manualLookup
    */
   public static function manualLookupAjax(array $form, FormStateInterface $form_state) {
     $response = new AjaxResponse();
     $storage  = $form_state->getStorage();
-    $value    = isset($storage['smart_ip_message']) ? $storage['smart_ip_message'] : '';
+    $value    = $storage['smart_ip_message'] ?? '';
     $response->addCommand(new HtmlCommand('#smart-ip-location-manual-lookup', $value));
     return $response;
   }

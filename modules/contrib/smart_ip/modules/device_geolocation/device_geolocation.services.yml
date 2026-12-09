@@ -3,3 +3,6 @@ services:
     class: Drupal\device_geolocation\EventSubscriber\SmartIpEventSubscriber
     tags:
       - { name: event_subscriber }
+  Drupal\device_geolocation\Hook\DeviceGeolocationHooks:
+    class: Drupal\device_geolocation\Hook\DeviceGeolocationHooks
+    autowire: true

@@ -2,14 +2,16 @@
 
 namespace Drupal\Tests\smart_ip\Functional;
 
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use Drupal\Core\Url;
 use Drupal\Tests\BrowserTestBase;
 
 /**
  * Test Smart IP module.
- *
- * @group smart_ip
  */
+#[Group('smart_ip')]
+#[RunTestsInSeparateProcesses]
 class SmartIpTest extends BrowserTestBase {
 
   /**

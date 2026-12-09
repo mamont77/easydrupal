@@ -1,12 +1,8 @@
 <?php
 
-/**
- * @file
- * Contains \Drupal\smart_ip_maxmind_geoip2_bin_db\EventSubscriber\SmartIpEventSubscriber.
- */
-
 namespace Drupal\smart_ip_maxmind_geoip2_bin_db\EventSubscriber;
 
+use MaxMind\Db\Reader;
 use Drupal\smart_ip_maxmind_geoip2_bin_db\DatabaseFileUtility;
 use Drupal\smart_ip_maxmind_geoip2_bin_db\MaxmindGeoip2BinDb;
 use Drupal\smart_ip\DatabaseFileUtilityBase;
@@ -17,9 +13,11 @@ use Drupal\smart_ip\SmartIpEventSubscriberBase;
 use Drupal\Core\StreamWrapper\PrivateStream;
 use Drupal\Core\Link;
 use Drupal\Core\Url;
+use GeoIp2\Database\Reader as GeoIp2Reader;
 
 /**
  * Core functionality of this Smart IP data source module.
+ *
  * Listens to Smart IP override events.
  *
  * @package Drupal\smart_ip_maxmind_geoip2_bin_db\EventSubscriber
@@ -42,7 +40,9 @@ class SmartIpEventSubscriber extends SmartIpEventSubscriberBase {
 
   /**
    * {@inheritdoc}
-   * @throws \MaxMind\Db\Reader\InvalidDatabaseException|\GeoIp2\Exception\AddressNotFoundException
+   *
+   * @throws \MaxMind\Db\Reader\InvalidDatabaseException
+   * @throws \GeoIp2\Exception\AddressNotFoundException
    * @throws \Exception
    */
   public function processQuery(GetLocationEvent $event) {
@@ -59,17 +59,17 @@ class SmartIpEventSubscriber extends SmartIpEventSubscriberBase {
       $dbFile     = "$folder/$file";
       if (!file_exists($dbFile)) {
         \Drupal::logger('smart_ip')->error(t('The database file %file does not exist or has been moved.', [
-            '%file' => $dbFile,
-          ])
+          '%file' => $dbFile,
+        ])
         );
         return;
       }
       if (class_exists('\MaxMind\Db\Reader')) {
-        $reader = new \MaxMind\Db\Reader($dbFile);
+        $reader = new Reader($dbFile);
         $raw    = $reader->get($ipAddress);
       }
       else {
-        $reader  = new \GeoIp2\Database\Reader($dbFile);
+        $reader  = new GeoIp2Reader($dbFile);
         $edition = $config->get('edition');
         if ($edition == MaxmindGeoip2BinDb::COUNTRY_EDITION) {
           $record = $reader->country($ipAddress);
@@ -88,17 +88,17 @@ class SmartIpEventSubscriber extends SmartIpEventSubscriberBase {
         // default language.
         $lang = 'en';
       }
-      $country       = isset($raw['country']['names'][$lang]) ? $raw['country']['names'][$lang] : '';
-      $countryCode   = isset($raw['country']['iso_code']) ? $raw['country']['iso_code'] : '';
-      $region        = isset($raw['subdivisions'][0]['names'][$lang]) ? $raw['subdivisions'][0]['names'][$lang] : '';
-      $regionCode    = isset($raw['subdivisions'][0]['iso_code']) ? $raw['subdivisions'][0]['iso_code'] : '';
-      $city          = isset($raw['city']['names'][$lang]) ? $raw['city']['names'][$lang] : '';
-      $zip           = isset($raw['postal']['code']) ? $raw['postal']['code'] : '';
-      $latitude      = isset($raw['location']['latitude']) ? $raw['location']['latitude'] : '';
-      $longitude     = isset($raw['location']['longitude']) ? $raw['location']['longitude'] : '';
-      $timeZone      = isset($raw['location']['time_zone']) ? $raw['location']['time_zone'] : '';
-      $isEuCountry   = isset($raw['country']['is_in_european_union']) ? $raw['country']['is_in_european_union'] : '';
-      $isGdprCountry = isset($record['country']['isGdprCountry']) ? $record['country']['isGdprCountry'] : '';
+      $country       = $raw['country']['names'][$lang] ?? '';
+      $countryCode   = $raw['country']['iso_code'] ?? '';
+      $region        = $raw['subdivisions'][0]['names'][$lang] ?? '';
+      $regionCode    = $raw['subdivisions'][0]['iso_code'] ?? '';
+      $city          = $raw['city']['names'][$lang] ?? '';
+      $zip           = $raw['postal']['code'] ?? '';
+      $latitude      = $raw['location']['latitude'] ?? '';
+      $longitude     = $raw['location']['longitude'] ?? '';
+      $timeZone      = $raw['location']['time_zone'] ?? '';
+      $isEuCountry   = $raw['country']['is_in_european_union'] ?? '';
+      $isGdprCountry = $record['country']['isGdprCountry'] ?? '';
       $location->set('originalData', $raw)
         ->set('country', $country)
         ->set('countryCode', mb_strtoupper($countryCode))
@@ -122,9 +122,9 @@ class SmartIpEventSubscriber extends SmartIpEventSubscriberBase {
     $autoUpdate = $config->get('db_auto_update');
     $form       = $event->getForm();
     /** @var \Drupal\Core\File\FileSystem $filesystem */
-    $filesystem    = \Drupal::service('file_system');
-    $privateFolder = $filesystem->realpath(DatabaseFileUtilityBase::DRUPAL_FOLDER);
-    $errorSourceId = \Drupal::state()->get('smart_ip.request_db_error_source_id') ?: '';
+    $filesystem        = \Drupal::service('file_system');
+    $privateFolder     = $filesystem->realpath(DatabaseFileUtilityBase::DRUPAL_FOLDER);
+    $errorSourceId     = \Drupal::state()->get('smart_ip.request_db_error_source_id') ?: '';
     $autoDbUpdateLabel = t('Automatic MaxMind GeoIP2 binary database update');
     if (!$autoUpdate && $errorSourceId == self::sourceId()) {
       $form['smart_ip_bin_database_update']['#access'] = FALSE;
@@ -153,7 +153,8 @@ class SmartIpEventSubscriber extends SmartIpEventSubscriberBase {
       uploaded to your server at @path or to your defined custom path (Note: It
       is your responsibility to update them manually every month and to define
       such a path, please set '@auto_update_label' to 'No', and fill in the
-      field which will then appear).", [
+      field which will then appear).",
+      [
         '@maxmind_db_reader_api' => Link::fromTextAndUrl(t('MaxMind DB Reader PHP API'), Url::fromUri('https://github.com/maxmind/MaxMind-DB-Reader-php'))->toString(),
         '@install'    => Link::fromTextAndUrl(t('install'), Url::fromUri('https://www.webfoobar.com/node/71#install-maxmind-php-c-extension'))->toString(),
         '@geoip2_api' => Link::fromTextAndUrl(t('GeoIP2 PHP API'), Url::fromUri('http://maxmind.github.io/GeoIP2-php'))->toString(),
@@ -209,7 +210,7 @@ class SmartIpEventSubscriber extends SmartIpEventSubscriberBase {
       '#states' => [
         'visible' => [
           ':input[name="smart_ip_data_source"]' => ['value' => self::sourceId()],
-          ':input[name="maxmind_geoip2_bin_db_version"]' =>['value' => MaxmindGeoip2BinDb::LITE_VERSION],
+          ':input[name="maxmind_geoip2_bin_db_version"]' => ['value' => MaxmindGeoip2BinDb::LITE_VERSION],
           ':input[name="maxmind_geoip2_bin_db_auto_update"]' => ['value' => '1'],
         ],
       ],
@@ -219,7 +220,8 @@ class SmartIpEventSubscriber extends SmartIpEventSubscriberBase {
       '#title' => t('MaxMind GeoIP2 license key'),
       '#description' => t(
         "Enter your MaxMind GeoIP2 account's license key (view your
-        license key @here). This is required for lite and licensed version.", [
+        license key @here). This is required for lite and licensed version.",
+        [
           '@here' => Link::fromTextAndUrl(t('here'), Url::fromUri('https://www.maxmind.com/en/my_license_key'))->toString(),
         ]
       ),
@@ -239,7 +241,8 @@ class SmartIpEventSubscriber extends SmartIpEventSubscriberBase {
         'MaxMind GeoIP2 binary database will be automatically updated via
         cron.php every Wednesday (for licensed and lite/free versions).
         MaxMind GeoIP2 updates their database every Tuesday for licensed
-        and free versions. @cron must be enabled for this to work.', [
+        and free versions. @cron must be enabled for this to work.',
+        [
           '@cron'   => Link::fromTextAndUrl(t('Cron'), Url::fromRoute('system.cron_settings'))->toString(),
         ]
       ),
@@ -301,7 +304,8 @@ class SmartIpEventSubscriber extends SmartIpEventSubscriberBase {
         if (empty(PrivateStream::basePath())) {
           $formState->setErrorByName('maxmind_geoip2_bin_db_auto_update', t(
               'Your private file system path is not yet configured.
-              Please check your @filesystem.', [
+              Please check your @filesystem.',
+              [
                 '@filesystem' => Link::fromTextAndUrl(t('File system'), Url::fromRoute('system.file_system_settings'))->toString(),
               ]
             )
@@ -323,10 +327,11 @@ class SmartIpEventSubscriber extends SmartIpEventSubscriberBase {
                 $message = t(
                   'Initially you need to manually download the @file and
                    upload it to your server at @path. The next succeeding
-                   updates should be automatic.', [
-                  '@file' => $file,
-                  '@path' => $privateFolder,
-                ]);
+                   updates should be automatic.',
+                   [
+                     '@file' => $file,
+                     '@path' => $privateFolder,
+                   ]);
               }
             }
             else {
@@ -344,9 +349,9 @@ class SmartIpEventSubscriber extends SmartIpEventSubscriberBase {
         $file = DatabaseFileUtility::getFilename($formState->getValue('maxmind_geoip2_bin_db_version'), $formState->getValue('maxmind_geoip2_bin_db_edition'));
         if (!file_exists("$folder/$file")) {
           $formState->setErrorByName('maxmind_geoip2_bin_db_auto_update', t('Please upload the @file at @path.', [
-              '@file' => $file,
-              '@path' => $folder,
-            ])
+            '@file' => $file,
+            '@path' => $folder,
+          ])
           );
         }
       }
@@ -382,10 +387,12 @@ class SmartIpEventSubscriber extends SmartIpEventSubscriberBase {
   }
 
   /**
+   * Downloads the binary database on cron when it is out of date.
+   *
    * MaxMind GeoIP2 updates the binary database every Tuesday (both lite and
-   * licensed versions), and we download every Wednesday.
-   * That means that we only want to download if the current database was
-   * downloaded prior to the most recently available version.
+   * licensed versions), and we download every Wednesday. That means that we
+   * only want to download if the current database was downloaded prior to the
+   * most recently available version.
    */
   public function cronRun(DatabaseFileEvent $event) {
     $dataSource = \Drupal::config('smart_ip.settings')->get('data_source');

@@ -3,7 +3,6 @@
  * Block behaviors.
  */
 (function ($, window, Drupal) {
-  'use strict';
   /**
    * Provide the summary information for the block settings vertical tabs.
    *
@@ -13,8 +12,7 @@
    *   Attaches the behavior for the block settings summaries.
    */
   Drupal.behaviors.smartIpBlockSettingsSummary = {
-    attach: function (context) {
-
+    attach(context) {
       /**
        * Create a summary for 'select' in the provided context.
        *
@@ -25,10 +23,10 @@
        *   A string with the summary.
        */
       function selectElementSummary(context) {
-        var vals = [];
-        var $options = $(context).find('select option:selected');
-        var il = $options.length;
-        for (var i = 0; i < il; i++) {
+        const vals = [];
+        const $options = $(context).find('select option:selected');
+        const il = $options.length;
+        for (let i = 0; i < il; i++) {
           vals.push($($options[i]).html());
         }
         if (!vals.length) {
@@ -36,7 +34,9 @@
         }
         return vals.join(', ');
       }
-      $('[data-drupal-selector="edit-visibility-countries"]').drupalSetSummary(selectElementSummary);
-    }
+      $('[data-drupal-selector="edit-visibility-countries"]').drupalSetSummary(
+        selectElementSummary,
+      );
+    },
   };
 })(jQuery, window, Drupal);

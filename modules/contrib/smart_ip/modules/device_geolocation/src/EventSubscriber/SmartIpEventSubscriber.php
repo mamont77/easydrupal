@@ -1,10 +1,5 @@
 <?php
 
-/**
- * @file
- * Contains \Drupal\device_geolocation\EventSubscriber\SmartIpEventSubscriber.
- */
-
 namespace Drupal\device_geolocation\EventSubscriber;
 
 use Drupal\smart_ip\GetLocationEvent;
@@ -16,6 +11,7 @@ use Drupal\Core\Url;
 
 /**
  * Core functionality of this Smart IP data source module.
+ *
  * Listens to Smart IP override events.
  *
  * @package Drupal\device_geolocation\EventSubscriber
@@ -40,23 +36,23 @@ class SmartIpEventSubscriber extends SmartIpEventSubscriberBase {
    * {@inheritdoc}
    */
   public function formSettings(AdminSettingsEvent $event) {
-    $config = \Drupal::config(self::configName());
-    $form   = $event->getForm();
-    $form['device_geolocation_preferences'] = [
+    $config                                                                           = \Drupal::config(self::configName());
+    $form                                                                             = $event->getForm();
+    $form['device_geolocation_preferences']                                           = [
       '#type'        => 'fieldset',
       '#title'       => t('Device Geolocation settings'),
       '#collapsible' => FALSE,
       '#collapsed'   => FALSE,
     ];
-    $form['device_geolocation_preferences']['device_geolocation_use_ajax_check'] = [
+    $form['device_geolocation_preferences']['device_geolocation_use_ajax_check']      = [
       '#type'  => 'checkbox',
       '#title' => t(
         "Use AJAX in user's geolocation checking (useful if the site or pages
         listed above are cached)"),
       '#default_value' => $config->get('use_ajax_check'),
     ];
-    $frequencyCheck = $config->get('frequency_check');
-    $form['device_geolocation_preferences']['device_geolocation_frequency_check'] = [
+    $frequencyCheck                                                                   = $config->get('frequency_check');
+    $form['device_geolocation_preferences']['device_geolocation_frequency_check']     = [
       '#title'       => t("Frequency of user's geolocation checking"),
       '#type'        => 'textfield',
       '#size'        => 10,
@@ -66,7 +62,7 @@ class SmartIpEventSubscriber extends SmartIpEventSubscriberBase {
       '#default_value' => $frequencyCheck === NULL ? '' : $frequencyCheck / 3600,
       '#field_suffix'  => t('hours'),
     ];
-    $form['device_geolocation_preferences']['device_geolocation_google_map_api_key'] = array(
+    $form['device_geolocation_preferences']['device_geolocation_google_map_api_key']  = [
       '#title'       => t('Google map API key'),
       '#type'        => 'textfield',
       '#description' => t(
@@ -74,14 +70,15 @@ class SmartIpEventSubscriber extends SmartIpEventSubscriberBase {
           '@here' => Link::fromTextAndUrl(t('here'), Url::fromUri('https://developers.google.com/maps/documentation/javascript/get-api-key'))->toString(),
         ]),
       '#default_value' => $config->get('google_map_api_key'),
-    );
-    $form['device_geolocation_preferences']['device_geolocation_google_map_region'] = [
+    ];
+    $form['device_geolocation_preferences']['device_geolocation_google_map_region']   = [
       '#type' => 'textfield',
       '#title' => t('Google map region'),
       '#default_value' => $config->get('google_map_region'),
       '#description' => t(
         "Specify a region code, which alters the Google map service's behavior based
-        on a given country or territory. See @google_localization_region", [
+        on a given country or territory. See @google_localization_region",
+        [
           '@google_localization_region' => Link::fromTextAndUrl(t('Google Maps API - Localizing the Map (Region localization)'), Url::fromUri('https://developers.google.com/maps/documentation/javascript/localization#Region'))->toString(),
         ]),
     ];
@@ -91,7 +88,8 @@ class SmartIpEventSubscriber extends SmartIpEventSubscriberBase {
       '#default_value' => $config->get('google_map_language'),
       '#description' => t(
         'Change the Google map service default language settings.
-        See @google_localization_language', [
+        See @google_localization_language',
+        [
           '@google_localization_language' => Link::fromTextAndUrl(t('Google Maps API - Localizing the Map (Language localization)'), Url::fromUri('https://developers.google.com/maps/documentation/javascript/localization#Language'))->toString(),
         ]),
     ];

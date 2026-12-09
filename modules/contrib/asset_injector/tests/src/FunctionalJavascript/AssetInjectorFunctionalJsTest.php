@@ -27,11 +27,9 @@ final class AssetInjectorFunctionalJsTest extends WebDriverTestBase {
   protected static $modules = ['asset_injector', 'test_page_test'];
 
   /**
-   * An admin user.
-   *
-   * @var \Drupal\user\UserInterface
+   * {@inheritdoc}
    */
-  protected $adminUser;
+  protected $failOnJavascriptConsoleErrors = FALSE;
 
   /**
    * {@inheritdoc}
@@ -39,25 +37,28 @@ final class AssetInjectorFunctionalJsTest extends WebDriverTestBase {
   protected function setUp(): void {
     parent::setUp();
     $this->config('system.site')->set('page.front', '/test-page')->save();
-    $this->adminUser = $this->drupalCreateUser([
-      'administer css assets injector',
-      'administer js assets injector',
-      'administer site configuration',
-    ]);
-    $this->drupalLogin($this->adminUser);
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  protected function tearDown(): void {
+    if (AssetInjectorJs::loadMultiple()) {
+      $this->getSession()->getDriver()->getWebDriverSession()->accept_alert();
+    }
+    parent::tearDown();
   }
 
   /**
    * Tests whether injected JS works correctly.
    */
   public function testInjectedJs() {
-    $driver = $this->getSession()->getDriver();
     // Create a new JS injector and set an alert for the front page.
     AssetInjectorJs::create([
       'type' => 'asset_injector_js',
       'id' => 'test_js',
       'label' => 'test_js',
-      'status' => TRUE,
+      'status' => FALSE,
       'code' => 'alert("Test");',
       'conditions' => [
         'request_path' => [
@@ -67,27 +68,25 @@ final class AssetInjectorFunctionalJsTest extends WebDriverTestBase {
         ],
       ],
     ])->save();
+
+    // This call would throw the error from above if the alert was there.
+    $this->drupalGet('<front>');
+    $this->drupalGet('/admin');
+
+    AssetInjectorJs::load('test_js')->enable()->save();
+
     // Go to a page that should not display the alert.
     // This call would throw the error from below if the alert was still there.
     $this->drupalGet('/admin');
+
     // Go to the front page and see if the alert is popping up.
-    try {
-      $this->drupalGet('<front>');
-    }
-    catch (UnexpectedAlertOpen $e) {
-      $this->assertTrue(TRUE);
-    }
-    $message = $driver->getWebDriverSession()->getAlert_text();
-    $driver->getWebDriverSession()->accept_alert();
-    $this->assertEquals('Test', $message);
-    // Disable the injector and check that the alert is gone.
-    AssetInjectorJs::load('test_js')->disable()->save();
-    // This call would throw the error from above if the alert was still there.
+    $this->expectException(UnexpectedAlertOpen::class);
+    $this->expectExceptionMessage('Test');
     $this->drupalGet('<front>');
   }
 
   /**
-   * Tests wether injected CSS works correctly.
+   * Tests whether injected CSS works correctly.
    */
   public function testInjectedCss() {
     // Create a new CSS injector and set an alert for the front page.
@@ -106,8 +105,8 @@ final class AssetInjectorFunctionalJsTest extends WebDriverTestBase {
       ],
     ])->save();
     $script = "(function(){
-      return window.getComputedStyle(document.body, null).getPropertyValue('background-color') === 'rgb(0, 0, 0)';
-  })();";
+        return window.getComputedStyle(document.body, null).getPropertyValue('background-color') === 'rgb(0, 0, 0)';
+    })();";
     // Go to a page that should not have been modified and check the CSS.
     $this->drupalGet('/admin');
     $this->assertFalse($this->getSession()->evaluateScript($script));

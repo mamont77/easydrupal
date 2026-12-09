@@ -220,7 +220,10 @@ class AssetInjectorFormBase extends EntityForm {
     // @todo Allow list of conditions to be configured in
     //   https://www.drupal.org/node/2284687.
     $conditions = $this->entity->getConditions();
-    foreach ($this->manager->getDefinitionsForContexts($form_state->getTemporaryValue('gathered_contexts')) as $condition_id => $definition) {
+    $contexts = $form_state->getTemporaryValue('gathered_contexts');
+    $condition_definitions = $this->manager
+      ->getFilteredDefinitions('asset_injector', $contexts);
+    foreach ($condition_definitions as $condition_id => $definition) {
       // Don't display the language condition until we have multiple languages.
       if ($condition_id == 'language' && !$this->language->isMultilingual()) {
         continue;

@@ -2,44 +2,43 @@
 
 /**
  * @file
- * Provides visitor's geographical location using client device location source
- * that implements W3C Geolocation API and Google Geocoding service.
+ * Provides visitor's geographical location using the client device.
+ *
+ * Uses a location source that implements the W3C Geolocation API and the
+ * Google Geocoding service.
  *
  * @author Roland Michael dela Peña.
  */
 
-use Drupal\device_geolocation\DeviceGeolocation;
-use Drupal\device_geolocation\EventSubscriber\SmartIpEventSubscriber;
-use Drupal\smart_ip\SmartIpLocationInterface;
-use Drupal\smart_ip\SmartIp;
+use Drupal\Core\Hook\Attribute\ExtensionFileIsConverted;
+use Drupal\Core\Hook\Attribute\LegacyHook;
+use Drupal\device_geolocation\Hook\DeviceGeolocationHooks;
 use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Session\AccountInterface;
 
 /**
  * Implements hook_entity_insert().
  */
+#[ExtensionFileIsConverted]
+#[LegacyHook]
 function device_geolocation_entity_insert(EntityInterface $entity): void {
-  // Reset the timer for frequency of user's geolocation checking
-  SmartIp::setSession('device_geolocation_last_attempt', NULL);
+  \Drupal::service(DeviceGeolocationHooks::class)->entityInsert($entity);
 }
 
 /**
  * Implements hook_user_login().
  */
+#[LegacyHook]
 function device_geolocation_user_login(AccountInterface $account): void {
-  // Reset the timer for frequency of user's geolocation checking
-  SmartIp::setSession('device_geolocation_last_attempt', NULL);
+  \Drupal::service(DeviceGeolocationHooks::class)->userLogin($account);
 }
 
 /**
  * Implements hook_theme().
  */
+#[LegacyHook]
 function device_geolocation_theme(): array {
-  return [
-    'device_geolocation_visitor_info' => [
-      'variables' => ['location' => []],
-    ],
-  ];
+  return \Drupal::service(DeviceGeolocationHooks::class)->theme();
 }
 
 /**
@@ -48,42 +47,10 @@ function device_geolocation_theme(): array {
  * Default template: device-geolocation-visitor-info.html.twig.
  *
  * @param array $variables
+ *   An associative array containing the visitor's location.
  */
 function template_preprocess_device_geolocation_visitor_info(array &$variables): void {
-  $blockData = [];
-  foreach ($variables['location'] as $label => $value) {
-    if (($label == 'isEuCountry' && !$value) || ($label == 'isGdprCountry' && !$value) || (!empty($value) && $label != 'regionCode' && $label != 'originalData' && $label != 'ipVersion')) {
-      if ($label == 'source') {
-        switch ($value) {
-          case SmartIpLocationInterface::GEOCODED_SMART_IP:
-            $value = t('Google Map Geocoded Smart IP coordinates');
-            break;
-          case SmartIpLocationInterface::W3C:
-            $value = t('Geocoded W3C coordinates');
-            break;
-          default:
-            $value = t('Smart IP geolocation');
-            break;
-        }
-      }
-      elseif ($label == 'isEuCountry' || $label == 'isGdprCountry') {
-        if ($value) {
-          $value = t('Yes');
-        }
-        else {
-          $value = t('No');
-        }
-      }
-      elseif ($label == 'timestamp') {
-        $value = \Drupal::service('date.formatter')->format($value, 'long');
-      }
-      $label = preg_replace('/(?<=\\w)(?=[A-Z])/', " $1", $label);
-      $label = str_replace('_', ' ', $label);
-      $label = ucwords(mb_strtolower($label));
-      $blockData[$label] = $value;
-    }
-  }
-  $variables['location'] = $blockData;
+  \Drupal::service(DeviceGeolocationHooks::class)->preprocessVisitorInfo($variables);
 }
 
 /**
@@ -91,55 +58,7 @@ function template_preprocess_device_geolocation_visitor_info(array &$variables):
  *
  * @throws \Exception
  */
+#[LegacyHook]
 function device_geolocation_page_attachments(array &$page): void {
-  if (!\Drupal\smart_ip\SmartIp::checkAllowedPage()) {
-    // This page is not on the list to access user's geolocation
-    return;
-  }
-  $config = \Drupal::config(SmartIpEventSubscriber::configName());
-  $useAjaxCheck = $config->get('use_ajax_check');
-  if ($useAjaxCheck || DeviceGeolocation::isNeedUpdate()) {
-    /** @var \Drupal\smart_ip\SmartIpLocation $location */
-    $location = \Drupal::service('smart_ip.smart_ip_location');
-    // Send current user's geolocation to javascript.
-    $page['#attached']['drupalSettings']['device_geolocation'] = $location->getData(FALSE);
-    $debugMode = SmartIp::isUserDebugMode();
-    //$debugMode = FALSE;
-    $page['#attached']['drupalSettings']['device_geolocation']['debugMode'] = $debugMode;
-    if ($useAjaxCheck) {
-      // Add javascript app that checks if device geolocation needs refresh via
-      // ajax call.
-      $page['#attached']['library'][] = 'device_geolocation/drupal.device_geolocation.check';
-      $page['#attached']['drupalSettings']['device_geolocation']['askGeolocate'] = FALSE;
-    }
-    else {
-      $page['#attached']['drupalSettings']['device_geolocation']['askGeolocate'] = TRUE;
-    }
-    $param  = '';
-    $apiKey = $config->get('google_map_api_key');
-    $languageRegion = $config->get('google_map_region');
-    $languageVal = $config->get('google_map_language');
-    if ($apiKey) {
-      $param .= "key=$apiKey";
-    }
-    if ($languageVal) {
-      $param .= "&language=$languageVal";
-    }
-    if ($languageRegion) {
-      $param .= "&region=$languageRegion";
-    }
-    $page['#attached']['html_head'][] = [
-      [
-        '#type' => 'html_tag',
-        '#tag'  => 'script',
-        '#attributes' => [
-          'src'   => "//maps.googleapis.com/maps/api/js?$param",
-          'async' => TRUE,
-          'defer' => TRUE,
-        ],
-      ],
-      'device_geolocation_google_map_lib',
-    ];
-    $page['#attached']['library'][] = 'device_geolocation/drupal.device_geolocation.core';
-  }
+  \Drupal::service(DeviceGeolocationHooks::class)->pageAttachments($page);
 }
