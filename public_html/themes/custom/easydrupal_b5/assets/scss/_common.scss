@@ -43,6 +43,13 @@
           margin-right: .8rem;
         }
       }
+
+      /* A nested list always starts on its own line under its parent item,
+         even when its items are short enough to fit beside it. */
+      ul {
+        display: block;
+        margin: 0.5rem 0;
+      }
     }
   }
 }

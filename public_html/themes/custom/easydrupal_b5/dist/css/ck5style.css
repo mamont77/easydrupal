@@ -11891,6 +11891,8 @@ a > .ck-content code {
   padding: 0 0 0 1.5rem;
   margin: 1.5rem 0 1.5rem;
   display: inline-block;
+  /* A nested list always starts on its own line under its parent item,
+     even when its items are short enough to fit beside it. */
 }
 .ck-content .node .field--type-text-with-summary ul li,
 .ck-content .node .field-name-body ul li {
@@ -11905,6 +11907,11 @@ a > .ck-content code {
   content: "\f00c";
   font: var(--fa-font-solid);
   margin-right: 0.8rem;
+}
+.ck-content .node .field--type-text-with-summary ul ul,
+.ck-content .node .field-name-body ul ul {
+  display: block;
+  margin: 0.5rem 0;
 }
 .ck-content .media.align-left, .ck-content .media.align-right, .ck-content .media.align-center {
   margin-bottom: 1.5rem;

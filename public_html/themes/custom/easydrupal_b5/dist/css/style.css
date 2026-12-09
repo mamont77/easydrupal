@@ -12761,6 +12761,8 @@ a {
   padding: 0 0 0 1.5rem;
   margin: 1.5rem 0 1.5rem;
   display: inline-block;
+  /* A nested list always starts on its own line under its parent item,
+     even when its items are short enough to fit beside it. */
 }
 .node .field--type-text-with-summary ul li,
 .node .field-name-body ul li {
@@ -12775,6 +12777,11 @@ a {
   content: "\f00c";
   font: var(--fa-font-solid);
   margin-right: 0.8rem;
+}
+.node .field--type-text-with-summary ul ul,
+.node .field-name-body ul ul {
+  display: block;
+  margin: 0.5rem 0;
 }
 
 .media.align-left, .media.align-right, .media.align-center {
