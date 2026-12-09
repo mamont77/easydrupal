@@ -1,9 +1,0 @@
-name: Libraries
-type: module
-description: Allows version-dependent and shared usage of external libraries.
-core_version_requirement: ^10.2 || ^11 || ^12
-
-# Information added by Drupal.org packaging script on 2026-10-08
-version: '4.2.1'
-project: 'libraries'
-datestamp: 1791474566

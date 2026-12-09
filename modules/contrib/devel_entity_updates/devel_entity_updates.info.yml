@@ -1,9 +1,0 @@
-type: module
-name: Devel Entity Updates
-description: 'Provides developers an API and drush command to perform automatic entity updates.'
-core_version_requirement: ^10.1 || ^11
-package: Development
-tags:
- - developer
-dependencies:
- - devel

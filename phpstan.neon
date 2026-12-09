@@ -5,8 +5,8 @@
 parameters:
   level: 5
   paths:
-    - modules/custom
-    - themes/custom
+    - public_html/modules/custom
+    - public_html/themes/custom
   fileExtensions:
     - php
     - module

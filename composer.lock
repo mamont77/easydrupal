@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "fd6a06687951942bc9c8c208165d3612",
+    "content-hash": "9d06a6ce9d72acd45dded6206453ec08",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -98,6 +98,21 @@
             "license": [
                 "MIT"
             ]
+        },
+        {
+            "name": "bower-asset/sharrre",
+            "version": "1.3.5",
+            "source": {
+                "type": "git",
+                "url": "git@github.com:Julienh/Sharrre.git",
+                "reference": "4ce818e96bfffc493f10d7e86cbb1e068aad30da"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/Julienh/Sharrre/zipball/4ce818e96bfffc493f10d7e86cbb1e068aad30da",
+                "reference": "4ce818e96bfffc493f10d7e86cbb1e068aad30da"
+            },
+            "type": "bower-asset"
         },
         {
             "name": "bower-asset/slick-carousel",
@@ -2732,51 +2747,6 @@
             },
             "time": "2026-07-09T23:23:24+00:00",
             "published-time": "2026-11-25T17:05:31+00:00"
-        },
-        {
-            "name": "drupal/core-project-message",
-            "version": "11.4.14",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/drupal/core-project-message.git",
-                "reference": "f921f1c88502d559f77a9c86c87ce9bfd8082d07"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/drupal/core-project-message/zipball/f921f1c88502d559f77a9c86c87ce9bfd8082d07",
-                "reference": "f921f1c88502d559f77a9c86c87ce9bfd8082d07",
-                "shasum": ""
-            },
-            "require": {
-                "composer-plugin-api": "^2",
-                "php": ">=7.3.0"
-            },
-            "type": "composer-plugin",
-            "extra": {
-                "class": "Drupal\\Composer\\Plugin\\ProjectMessage\\MessagePlugin",
-                "branch-alias": {
-                    "dev-main": "11.x-dev"
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Drupal\\Composer\\Plugin\\ProjectMessage\\": "."
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "GPL-2.0-or-later"
-            ],
-            "description": "Adds a message after Composer installation.",
-            "homepage": "https://www.drupal.org/project/drupal",
-            "keywords": [
-                "drupal"
-            ],
-            "support": {
-                "source": "https://github.com/drupal/core-project-message/tree/11.5.0-beta1"
-            },
-            "time": "2026-01-07T19:00:53+00:00",
-            "published-time": "2026-11-25T17:04:59+00:00"
         },
         {
             "name": "drupal/core-recommended",
@@ -8202,6 +8172,19 @@
             ]
         },
         {
+            "name": "npm-asset/waypoints",
+            "version": "4.0.0",
+            "dist": {
+                "type": "tar",
+                "url": "https://registry.npmjs.org/waypoints/-/waypoints-4.0.0.tgz",
+                "shasum": "4033dcccfbebfb732645a6ebb5db97b73367e7a0"
+            },
+            "type": "npm-asset",
+            "license": [
+                "MIT"
+            ]
+        },
+        {
             "name": "oomphinc/composer-installers-extender",
             "version": "2.0.1",
             "source": {
@@ -12732,49 +12715,6 @@
             ],
             "time": "2026-11-27T13:07:44+00:00",
             "published-time": "2026-11-27T14:41:42+00:00"
-        },
-        {
-            "name": "topfloor/composer-cleanup-vcs-dirs",
-            "version": "1.1.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/VolantisDev/composer-cleanup-vcs-dirs.git",
-                "reference": "dfa7c8c0fe22e048310d00f133f7df14f0b2f57a"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/VolantisDev/composer-cleanup-vcs-dirs/zipball/dfa7c8c0fe22e048310d00f133f7df14f0b2f57a",
-                "reference": "dfa7c8c0fe22e048310d00f133f7df14f0b2f57a",
-                "shasum": ""
-            },
-            "require": {
-                "composer-plugin-api": "^1 | ^2",
-                "php": ">=5.5",
-                "symfony/finder": "*"
-            },
-            "require-dev": {
-                "composer/composer": "dev-master"
-            },
-            "type": "composer-plugin",
-            "extra": {
-                "class": "TopFloor\\ComposerCleanupVcsDirs\\Plugin"
-            },
-            "autoload": {
-                "psr-4": {
-                    "TopFloor\\ComposerCleanupVcsDirs\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "GPL-2.0+"
-            ],
-            "description": "Automatically deletes .git directories in newly installed or updated dependencies.",
-            "support": {
-                "issues": "https://github.com/VolantisDev/composer-cleanup-vcs-dirs/issues",
-                "source": "https://github.com/VolantisDev/composer-cleanup-vcs-dirs/tree/1.1.0"
-            },
-            "time": "2021-07-09T16:11:23+00:00",
-            "published-time": "2021-07-09T16:17:12+00:00"
         },
         {
             "name": "twig/html-extra",
