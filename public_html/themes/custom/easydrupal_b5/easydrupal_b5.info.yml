@@ -23,3 +23,7 @@ regions:
   footer: Footer
 libraries-override:
   bootstrap5/global-styling: false
+  # Load Disqus only when the comments come into view; see the file header.
+  disqus/disqus:
+    js:
+      js/disqus.js: dist/js/disqus-lazy.js
