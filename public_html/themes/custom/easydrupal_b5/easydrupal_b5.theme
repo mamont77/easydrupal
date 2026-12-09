@@ -51,6 +51,28 @@ function easydrupal_b5_preprocess_html(&$variables): void {
   $path_alias = \Drupal::service('path_alias.manager')
     ->getAliasByPath($path);
   $variables['attributes']['class'][] = 'alias-' . Html::cleanCssIdentifier($path_alias);
+
+  // Front page: the projects section background (landing-page.scss) is the
+  // Largest Contentful Paint element on wider screens. It is referenced only
+  // from CSS, so preload it to start the download with the HTML.
+  $variables['#cache']['contexts'][] = 'url.path.is_front';
+  if (\Drupal::service('path.matcher')->isFrontPage()) {
+    $theme_path = \Drupal::service('extension.list.theme')->getPath('easydrupal_b5');
+    $variables['#attached']['html_head'][] = [
+      [
+        '#tag' => 'link',
+        '#attributes' => [
+          'rel' => 'preload',
+          'as' => 'image',
+          'href' => base_path() . $theme_path . '/dist/images/bg-page-section--light-dbffac9426e51e0fdcaaad8452d7561b.png',
+          'type' => 'image/png',
+          'media' => '(min-width: 768px)',
+          'fetchpriority' => 'high',
+        ],
+      ],
+      'easydrupal_b5_preload_projects_background',
+    ];
+  }
 }
 
 /**
