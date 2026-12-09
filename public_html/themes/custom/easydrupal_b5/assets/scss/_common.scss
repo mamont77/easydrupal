@@ -137,3 +137,12 @@ blockquote {
 .is-b-loading::before {
   background: $color-neutral-2;
 }
+
+/* Reserve the space of the responsive AdSense block above article content.
+   The ad loads after the page and used to push the whole article down
+   (CLS 0.27 on desktop). 280px is the height Google serves for this slot,
+   and Google keeps the same 280px box even when it has no ad to show.
+   cspell:ignore googleadsenseeasydrupalresponsive */
+#block-easydrupal-b5-googleadsenseeasydrupalresponsive {
+  min-height: 280px;
+}

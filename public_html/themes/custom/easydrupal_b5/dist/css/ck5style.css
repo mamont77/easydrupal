@@ -18,6 +18,11 @@
   /* rtl:end:ignore */
   /* rtl:begin:remove */
   /* rtl:end:remove */
+  /* Reserve the space of the responsive AdSense block above article content.
+     The ad loads after the page and used to push the whole article down
+     (CLS 0.27 on desktop). 280px is the height Google serves for this slot,
+     and Google keeps the same 280px box even when it has no ad to show.
+     cspell:ignore googleadsenseeasydrupalresponsive */
 }
 .ck-content :root,
 .ck-content [data-bs-theme=light] {
@@ -11970,6 +11975,9 @@ a > .ck-content code {
 }
 .ck-content .is-b-loading::before {
   background: #4d7897;
+}
+.ck-content #block-easydrupal-b5-googleadsenseeasydrupalresponsive {
+  min-height: 280px;
 }
 .ck-content header .navbar {
   --bs-navbar-padding-x: 0;
