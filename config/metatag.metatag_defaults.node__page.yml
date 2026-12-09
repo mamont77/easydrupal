@@ -1,0 +1,14 @@
+uuid: 875266ba-901b-42be-8c36-5158da8ff88d
+langcode: en
+status: true
+dependencies: {  }
+id: node__page
+label: 'Content: Basic page'
+tags:
+  og_image: '[site:url]themes/custom/easydrupal_b5/android-chrome-512x512.png'
+  og_image_alt: '[site:name] logo'
+  og_image_height: '512'
+  og_image_type: image/png
+  og_image_width: '512'
+  twitter_cards_image: '[site:url]themes/custom/easydrupal_b5/android-chrome-512x512.png'
+  twitter_cards_image_alt: '[site:name] logo'
