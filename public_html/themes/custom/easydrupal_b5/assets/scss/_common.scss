@@ -9,8 +9,8 @@
 
 .block-page-title-block {
   h1 {
-    padding-bottom: .5rem;
-    border-bottom: .1rem solid $color-neutral-3;
+    padding-bottom: var(--ed-space-s);
+    border-bottom: 1px solid var(--ed-border);
   }
 }
 
@@ -35,7 +35,7 @@
         text-indent: -0.7em;
 
         &:before {
-          color: $color-neutral-2;
+          color: var(--ed-accent);
           text-rendering: auto;
           -webkit-font-smoothing: antialiased;
           content: '\f00c';
@@ -85,21 +85,27 @@ label {
 // todo: move to another place.
 
 pre {
-  background-color: $color-neutral-6;
+  background-color: var(--ed-surface-2);
   color: $color-neutral-7;
-  font-size: .8rem;
+  font-family: var(--ed-font-mono);
+  font-size: .875rem;
   display: block;
-  padding: 9.5px;
-  margin: 0 0 10px;
-  line-height: 1.7;
-  word-break: break-all;
-  word-wrap: break-word;
-  border: .1rem solid $color-neutral-5;
-  border-radius: 4px;
+  padding: 1rem 1.25rem;
+  margin: 0 0 1.5rem;
+  line-height: 1.6;
+  // Keep code lines intact and scroll sideways; global-scripts.js makes
+  // overflowing blocks keyboard-focusable.
+  overflow-x: auto;
+  white-space: pre;
+  word-break: normal;
+  overflow-wrap: normal;
+  tab-size: 2;
+  border: 1px solid var(--ed-border);
+  border-radius: var(--ed-radius);
 }
 
 // highlight.js "github" theme (loaded from the CDN by the highlight_js
-// module) colours built-ins and symbols #e36209, 3.5:1 on white. Darken them
+// module) colors built-ins and symbols #e36209, 3.5:1 on white. Darken them
 // to pass WCAG 2.2 SC 1.4.3 on both white and the $color-neutral-6 code
 // background.
 .hljs-built_in,
@@ -108,8 +114,16 @@ pre {
 }
 
 blockquote {
-  border-left-color: $color-neutral-5;
-  color: $color-neutral-7;
+  border-left: .25rem solid var(--ed-accent);
+  background: var(--ed-surface-2);
+  border-radius: 0 var(--ed-radius) var(--ed-radius) 0;
+  color: var(--ed-ink);
+  padding: 1rem 1.25rem;
+  margin: 0 0 1.5rem;
+
+  > :last-child {
+    margin-bottom: 0;
+  }
 }
 
 .region-content > .field {
@@ -145,4 +159,109 @@ blockquote {
    cspell:ignore googleadsenseeasydrupalresponsive */
 #block-easydrupal-b5-googleadsenseeasydrupalresponsive {
   min-height: 280px;
+}
+
+/* Visible keyboard focus everywhere (WCAG 2.2 SC 2.4.7, 2.4.13): a 3px ring
+   with an offset, so it shows on light and accent backgrounds alike. */
+:focus-visible {
+  outline: 3px solid var(--ed-focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+// Bootstrap replaces the outline with a faint glow (or nothing) on these;
+// use the same ring everywhere.
+.form-control:focus-visible,
+.form-select:focus-visible,
+.form-check-input:focus-visible,
+.btn:focus-visible,
+.nav-link:focus-visible,
+.navbar-toggler:focus-visible,
+.page-link:focus-visible {
+  outline: 3px solid var(--ed-focus);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+// Native form controls (checkboxes, radios, range) in the brand color.
+body {
+  accent-color: var(--ed-accent-strong);
+}
+
+::selection {
+  background: var(--ed-accent-soft);
+  color: var(--ed-ink);
+}
+
+img {
+  // Images keep their aspect ratio while width/height attributes stop layout
+  // shift.
+  max-width: 100%;
+  height: auto;
+}
+
+// Focused or targeted elements stay clear of the sticky header
+// (WCAG 2.2 SC 2.4.11 Focus Not Obscured).
+:target,
+a,
+button,
+input,
+select,
+textarea,
+[tabindex] {
+  scroll-margin-top: calc(var(--ed-header-h) + var(--drupal-displace-offset-top, 0px) + 1rem);
+}
+
+// Skip link: a clear button-like box when it receives focus.
+.skip-link a:focus {
+  display: inline-block;
+  background: var(--ed-ink);
+  color: #fff;
+  border-radius: var(--ed-radius-s);
+  padding: .75rem 1.25rem;
+  position: relative;
+  z-index: 1100;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--ed-accent-strong);
+  --bs-btn-border-color: var(--ed-accent-strong);
+  --bs-btn-hover-bg: var(--ed-ink);
+  --bs-btn-hover-border-color: var(--ed-ink);
+  --bs-btn-active-bg: var(--ed-ink);
+  --bs-btn-active-border-color: var(--ed-ink);
+  --bs-btn-border-radius: var(--ed-radius-pill);
+  --bs-btn-padding-x: 1.5rem;
+  --bs-btn-padding-y: .75rem;
+  --bs-btn-font-weight: 600;
+}
+
+.form-control,
+.form-select {
+  --bs-border-color: var(--ed-border-strong);
+  border-radius: var(--ed-radius-s);
+  min-height: 2.75rem;
+}
+
+// Content tables and inline code must not push the page sideways on small
+// screens (WCAG 2.2 SC 1.4.10 Reflow): long words and paths wrap.
+.text-formatted {
+  table {
+    width: 100%;
+  }
+
+  th,
+  td {
+    overflow-wrap: anywhere;
+  }
+
+  :not(pre) > code,
+  .code-container--inline {
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  .code-container--inline {
+    max-width: 100%;
+  }
 }

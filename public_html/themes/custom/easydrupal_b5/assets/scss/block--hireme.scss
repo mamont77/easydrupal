@@ -2,11 +2,14 @@
 
 #block-easydrupal-b5-hireme {
   text-align: center;
-  padding: 4rem 6rem;
+  padding: var(--ed-space-l) var(--ed-space-m);
+  margin-block: var(--ed-space-l);
+  border-radius: var(--ed-radius-l);
+  background: var(--ed-accent-soft);
 
   h2 {
-    font-size: 4rem;
-    margin: 0;
+    font-size: var(--ed-step-4);
+    margin: 0 0 1rem;
   }
 
   @media (min-width: $bs-breakpoint-md) {
@@ -30,10 +33,10 @@
   a {
     display: inline-block;
     letter-spacing: .03em;
-    text-transform: uppercase;
-    font-weight: 400;
-    background-color: $color-neutral-13;
-    padding: 1.5rem 2rem;
+    font-weight: 600;
+    background-color: var(--ed-accent-strong);
+    border-radius: var(--ed-radius-pill);
+    padding: 1rem 2rem;
     color: $color-white;
     text-decoration: none;
 
@@ -48,7 +51,8 @@
     &:hover,
     &:active,
     &:focus {
-      background-color: darken($color-neutral-13, 10%);
+      background-color: var(--ed-ink);
+      color: $color-white;
     }
   }
 }

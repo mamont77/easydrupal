@@ -1,7 +1,7 @@
-<div class="section feedback" id="feedback">
+<section class="section feedback" id="feedback" aria-labelledby="feedback-title">
   <div class="container-lg">
     <div class="title-wrapper">
-      <h2 class="section-title style-fancy fancy-centered">{{ label }}</h2>
+      <h2 id="feedback-title" class="section-title style-fancy fancy-centered">{{ label }}</h2>
     </div>
     <div class="row">
       {% for item in items %}
@@ -10,6 +10,6 @@
         </div>
       {% endfor %}
     </div>
-    <div class="read-more"><a href="/feedback">{{ "Look other feedback"|t }} ></a></div>
+    <div class="read-more"><a href="/feedback">{{ "Read all feedback"|t }}<span class="read-more__arrow" aria-hidden="true">→</span></a></div>
   </div>
-</div>
+</section>

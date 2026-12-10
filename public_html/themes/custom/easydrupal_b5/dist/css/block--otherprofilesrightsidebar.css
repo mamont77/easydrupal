@@ -1,6 +1,7 @@
 #block-easydrupal-b5-otherprofilesrightsidebar {
-  border: 0.1rem solid #ddd;
-  padding: 2rem 1.5rem;
+  border: 1px solid var(--ed-border);
+  border-radius: var(--ed-radius-l);
+  padding: var(--ed-space-m) var(--ed-space-s);
   text-align: center;
 }
 #block-easydrupal-b5-otherprofilesrightsidebar .field--name-body > .field__item {

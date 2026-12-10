@@ -1,8 +1,11 @@
 .date {
-  position: relative;
-  background-color: #4f7b9b;
-  font-family: Arial, Helvetica, sans-serif;
-  color: #FFFFFF;
+  -webkit-box-flex: 0;
+      -ms-flex: 0 0 auto;
+          flex: 0 0 auto;
+  min-width: 3.5rem;
+  background-color: var(--ed-accent-soft);
+  color: var(--ed-accent-strong);
+  border-radius: var(--ed-radius);
   padding: 0.5rem;
   text-transform: uppercase;
   display: -webkit-box;
@@ -18,30 +21,20 @@
   -webkit-box-pack: center;
       -ms-flex-pack: center;
           justify-content: center;
+  font-variant-numeric: tabular-nums;
 }
 .date span.day {
   display: block;
-  font-size: 1.2rem;
-  line-height: 1.4rem;
+  font-size: 1.375rem;
+  line-height: 1.1;
   font-weight: 700;
 }
 .date span.year {
   display: block;
-  font-size: 0.7rem;
-  line-height: 0.8rem;
-}
-.date:after {
-  left: 100%;
-  top: 50%;
-  border: solid transparent;
-  content: " ";
-  height: 0;
-  width: 0;
-  position: absolute;
-  pointer-events: none;
-  border-left-color: #4f7b9b;
-  border-width: 8px;
-  margin-top: -8px;
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0.04em;
 }
 
 /* uncss:ignore start */
@@ -98,12 +91,13 @@
   margin: 0;
   padding: 0;
   border: none;
+  font-size: var(--ed-step-3);
 }
 
 .header {
-  padding-bottom: 0.5rem;
-  border-bottom: 0.1rem solid #ddd;
-  margin-bottom: 1.5rem;
+  padding-bottom: var(--ed-space-s);
+  border-bottom: 1px solid var(--ed-border);
+  margin-bottom: var(--ed-space-m);
 }
 
 @media (min-width: 768px) {
@@ -115,7 +109,8 @@
 .field--name-field-image-media img {
   width: 100%;
   margin: 0 auto;
-  border: 0.1rem solid #eee;
+  border: 1px solid var(--ed-border);
+  border-radius: var(--ed-radius);
 }
 
 .field--name-body p:last-of-type {
@@ -127,23 +122,13 @@
   clear: both;
 }
 .field--name-field-comments .field__label {
-  font-family: "Roboto Condensed", Verdana, Arial, Helvetica, sans-serif;
-  font-style: normal;
-  font-weight: 400;
-  font-size: 2rem;
-  line-height: 2rem;
-  text-transform: uppercase;
-  color: #293749;
-  text-align: center;
-  border-top: 0.4rem solid #ddd;
-  border-bottom: 0.4rem solid #ddd;
-  padding: 1.5rem 0;
-}
-@media (min-width: 992px) {
-  .field--name-field-comments .field__label {
-    font-size: 2rem;
-    line-height: 2.5rem;
-  }
+  font-family: var(--ed-font-heading);
+  font-weight: 700;
+  font-size: var(--ed-step-2);
+  line-height: 1.2;
+  color: var(--ed-ink);
+  padding: var(--ed-space-m) 0 var(--ed-space-s);
+  border-top: 1px solid var(--ed-border);
 }
 
 .file > span {
@@ -160,8 +145,10 @@
 }
 
 .field--name-field-conclusions {
-  border: 0.1rem solid #ddd;
-  background-color: #eee;
-  padding: 15px;
+  border: 1px solid var(--ed-border);
+  border-left: 0.25rem solid var(--ed-accent);
+  border-radius: var(--ed-radius);
+  background-color: var(--ed-surface-2);
+  padding: var(--ed-space-s) var(--ed-space-m);
 }
 /*# sourceMappingURL=../sourcemaps/node-type-article.css.map */

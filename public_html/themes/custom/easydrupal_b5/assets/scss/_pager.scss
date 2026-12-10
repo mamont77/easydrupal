@@ -8,18 +8,22 @@
 
   li {
     > a {
-      color: $color-neutral-13;
-      display: inline-block;
-      padding: .5rem 1.4rem;
-      background-color: $color-white;
-      border: .1rem solid $color-neutral-13;
-      border-radius: 0.75rem;
+      color: var(--ed-ink);
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      padding: .5rem 1.5rem;
+      background-color: var(--ed-surface);
+      border: 1px solid var(--ed-border-strong);
+      border-radius: var(--ed-radius-pill);
+      font-weight: 600;
 
       &:hover,
-      &:focus,
+      &:focus-visible,
       &:active {
         color: $color-white;
-        background-color: $color-neutral-13;
+        background-color: var(--ed-ink);
+        border-color: var(--ed-ink);
       }
     }
   }

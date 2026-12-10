@@ -1,7 +1,14 @@
 .breadcrumb {
-  --bs-secondary-color: rgb(204, 204, 204);
+  --bs-breadcrumb-divider-color: var(--ed-muted);
+  --bs-breadcrumb-item-active-color: var(--ed-muted);
+  --bs-secondary-color: var(--ed-muted);
+  font-size: var(--ed-step--1);
+  margin-bottom: var(--ed-space-s);
 }
 .breadcrumb a {
-  color: #4d7897;
+  color: var(--ed-accent-strong);
+}
+.breadcrumb a:hover, .breadcrumb a:focus-visible {
+  text-decoration: underline;
 }
 /*# sourceMappingURL=../sourcemaps/block--breadcrumbs.css.map */

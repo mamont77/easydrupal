@@ -9,9 +9,11 @@
 }
 
 .view-about-author {
-  border: 1px solid $color-neutral-3;
-  padding: 20px 15px;
-  line-height: 22px;
+  border: 1px solid var(--ed-border);
+  border-radius: var(--ed-radius-l);
+  background: var(--ed-surface-2);
+  padding: var(--ed-space-m) var(--ed-space-s);
+  line-height: 1.5;
 
   .views-row {
     margin-bottom: 0;
@@ -24,7 +26,8 @@
   .views-field-field-last-name {
     text-align: center;
     h2 {
-      color: $color-neutral-16;
+      color: var(--ed-ink);
+      font-size: var(--ed-step-1);
     }
   }
 
@@ -34,12 +37,8 @@
       height: 150px;
       margin: 0 auto;
       border-radius: 50%;
-      border: 8px solid $color-neutral-15;
-      opacity: .8;
-
-      &:hover {
-        opacity: 1;
-      }
+      border: 4px solid var(--ed-surface);
+      box-shadow: var(--ed-shadow-s);
     }
   }
 
@@ -58,7 +57,8 @@
   //}
 
   .views-field-field-about {
-    font-size: 16px;
-    line-height: 18px;
+    font-size: var(--ed-step--1);
+    line-height: 1.55;
+    color: var(--ed-muted);
   }
 }

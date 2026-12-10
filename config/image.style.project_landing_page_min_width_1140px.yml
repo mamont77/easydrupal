@@ -13,4 +13,9 @@ effects:
       width: 493
       height: 299
       anchor: left-top
-pipeline: ''
+  ec257093-7eb8-4d74-8be8-efd7e6625e95:
+    uuid: ec257093-7eb8-4d74-8be8-efd7e6625e95
+    id: image_convert_avif
+    weight: 2
+    data:
+      extension: webp

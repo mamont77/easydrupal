@@ -1,73 +1,95 @@
-:root {
-  --bs-body-font-family: #{$font-main};
-  --bs-body-font-size: 1rem;
+@at-root :root {
+  --bs-body-font-family: var(--ed-font-sans);
+  --bs-body-font-size: var(--ed-step-0);
   --bs-body-font-weight: 400;
-  --bs-body-color: #{$color-body};
-  --bs-body-line-height: 1.5rem;
-  --bs-body-bg: #{$color-white};
-  --bs-heading-color: #{$color-heading};
+  --bs-body-color: var(--ed-text);
+  // Unitless, so it scales with the text (WCAG 2.2 SC 1.4.12).
+  --bs-body-line-height: 1.65;
+  --bs-body-bg: var(--ed-surface);
+  --bs-heading-color: var(--ed-ink);
+  --bs-link-color-rgb: 47, 88, 115;
+  --bs-link-hover-color-rgb: 27, 39, 51;
+  --bs-font-monospace: var(--ed-font-mono);
+  --bs-border-color: var(--ed-border);
 }
 
 html {
+  // Anchor targets (#about, #main-content, ...) stop below the sticky header.
+  scroll-padding-top: calc(var(--ed-header-h) + var(--drupal-displace-offset-top, 0px) + 1rem);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
-
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
-  font-family: $font-heading;
+  font-family: var(--ed-font-heading);
   font-style: normal;
-  font-weight: 400;
+  font-weight: 700;
+  letter-spacing: -.015em;
+  line-height: 1.2;
+  // Even line lengths in headings instead of a lone last word.
+  text-wrap: balance;
 
   &.style-fancy {
     &:after {
-      margin: 2rem 0;
+      margin: 1rem 0 0;
     }
   }
 }
 
 h1, .h1 {
-  font-size: 2.375rem;
-  line-height: 2.375rem;
-  margin-bottom: 2rem;
-  @media (min-width: $bs-breakpoint-lg) {
-    font-size: 3.5rem;
-    line-height: 3.625rem;
-  }
+  font-size: var(--ed-step-4);
+  line-height: 1.1;
+  letter-spacing: -.025em;
+  margin-bottom: var(--ed-space-m);
 }
 
 h2, .h2 {
-  font-size: 2rem;
-  line-height: 2rem;
-  margin-bottom: 2rem;
-  @media (min-width: $bs-breakpoint-lg) {
-    font-size: 3.125rem;
-    line-height: 3.4375rem;
-  }
+  font-size: var(--ed-step-3);
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  margin-bottom: var(--ed-space-m);
 }
 
 h3, .h3 {
-  font-size: 2rem;
-  line-height: 2.25rem;
-  @media (min-width: $bs-breakpoint-lg) {
-    font-size: 2rem;
-    line-height: 2.5rem;
-  }
+  font-size: var(--ed-step-2);
 }
 
+h4, .h4 {
+  font-size: var(--ed-step-1);
+}
+
+p,
+li,
+blockquote {
+  // Avoid a single word on the last line of a paragraph.
+  text-wrap: pretty;
+}
+
+// Section heading with a short accent bar under it.
 .style-fancy {
-  color: $color-neutral-2;
-  margin-bottom: 1rem;
+  color: var(--ed-ink);
+  margin-bottom: var(--ed-space-m);
 
   &:after {
-    background-color: $color-neutral-2;
+    background-color: var(--ed-accent);
+    border-radius: var(--ed-radius-pill);
     content: "";
     display: block;
-    width: 22rem;
-    height: 0.3125rem;
-    margin: .5rem auto 0 auto;
+    width: 3.5rem;
+    height: .3125rem;
+    margin: 1rem 0 0;
   }
 
   &.fancy-secondary {
@@ -82,30 +104,47 @@ h3, .h3 {
     text-align: center;
 
     &:after {
-      margin: .5rem auto 1.5rem auto;
+      margin: 1rem auto 0;
     }
   }
 }
 
 a {
-  color: $color-heading;
+  color: var(--ed-accent-strong);
   text-decoration: none;
+  text-decoration-thickness: .08em;
+  text-underline-offset: .2em;
+  transition: color var(--ed-duration) var(--ed-ease), text-decoration-color var(--ed-duration) var(--ed-ease);
+
+  &:hover {
+    color: var(--ed-ink);
+  }
+}
+
+// Headings that are links read as headings, not as accent text.
+h1 a, h2 a, h3 a, h4 a, .h1 a, .h2 a, .h3 a, .h4 a {
+  color: inherit;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--ed-accent-strong);
+    text-decoration: underline;
+  }
 }
 
 .text-formatted {
-  // Links in running text must not rely on colour alone (WCAG 2.2 SC 1.4.1).
+  // Links in running text must not rely on color alone (WCAG 2.2 SC 1.4.1).
   a:not(.btn) {
     text-decoration: underline;
-    text-underline-position: under;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
   }
 
   a {
     &:hover,
-    &:focus,
     &:focus-visible {
-      color: darken($color-heading, 10%);
+      color: var(--ed-ink);
       text-decoration: underline;
-      text-underline-position: under;
+      text-decoration-color: currentColor;
     }
   }
 }

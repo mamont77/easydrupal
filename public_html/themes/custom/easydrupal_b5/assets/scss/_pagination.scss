@@ -1,21 +1,34 @@
 @import 'variables_theme';
 
 .pagination {
-  --bs-pagination-padding-x: 0.75rem;
-  --bs-pagination-padding-y: 0.375rem;
+  --bs-pagination-padding-x: .875rem;
+  --bs-pagination-padding-y: .5rem;
   --bs-pagination-font-size: 1rem;
-  --bs-pagination-color: #{$color-neutral-13};
-  --bs-pagination-bg: #{$color-white};
-  --bs-pagination-border-color: #{$color-neutral-2};
-  --bs-pagination-hover-color: #{$color-white};
-  --bs-pagination-hover-bg: #{$color-neutral-2};
-  --bs-pagination-hover-border-color: #{$color-neutral-2};
-  --bs-pagination-focus-color: #{$color-white};
-  --bs-pagination-focus-bg: #{$color-neutral-2};
+  --bs-pagination-color: var(--ed-accent-strong);
+  --bs-pagination-bg: var(--ed-surface);
+  --bs-pagination-border-color: var(--ed-border);
+  --bs-pagination-border-radius: var(--ed-radius-s);
+  --bs-pagination-hover-color: var(--ed-ink);
+  --bs-pagination-hover-bg: var(--ed-surface-2);
+  --bs-pagination-hover-border-color: var(--ed-border-strong);
+  --bs-pagination-focus-color: var(--ed-ink);
+  --bs-pagination-focus-bg: var(--ed-surface-2);
+  --bs-pagination-focus-box-shadow: none;
   --bs-pagination-active-color: #{$color-white};
-  --bs-pagination-active-bg: #{$color-neutral-2};
-  --bs-pagination-active-border-color: #{$color-neutral-2};
-  --bs-pagination-disabled-color: #{$color-neutral-2};
-  --bs-pagination-disabled-bg: #{$color-white};
-  --bs-pagination-disabled-border-color: #{$color-neutral-2};
+  --bs-pagination-active-bg: var(--ed-accent-strong);
+  --bs-pagination-active-border-color: var(--ed-accent-strong);
+  --bs-pagination-disabled-color: var(--ed-muted);
+  --bs-pagination-disabled-bg: var(--ed-surface-2);
+  --bs-pagination-disabled-border-color: var(--ed-border);
+  gap: .25rem;
+  flex-wrap: wrap;
+
+  .page-link {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--ed-radius-s);
+  }
 }

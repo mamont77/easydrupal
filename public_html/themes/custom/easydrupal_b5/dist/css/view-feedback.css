@@ -3,7 +3,7 @@
   text-align: center;
 }
 .view-feedback .row > div {
-  border-bottom: 0.1rem dashed #ddd;
+  border-bottom: 1px solid var(--ed-border);
   padding-bottom: 1.5rem;
   margin-bottom: 1.5rem;
 }
@@ -19,25 +19,24 @@
 }
 .view-feedback .field--name-field-image-media img {
   border-radius: 50%;
-  border: 0.5rem solid #eee;
+  border: 3px solid var(--ed-surface);
+  -webkit-box-shadow: 0 0 0 1px var(--ed-border), var(--ed-shadow-s);
+          box-shadow: 0 0 0 1px var(--ed-border), var(--ed-shadow-s);
   margin: 0 auto;
-  opacity: 0.8;
-}
-.view-feedback .field--name-field-image-media img:hover {
-  opacity: 1;
 }
 .view-feedback .about {
-  color: #4d7897;
+  color: var(--ed-muted);
 }
 .view-feedback .about span {
-  color: #4d7897;
+  color: var(--ed-muted);
 }
 .view-feedback .about span:not(:last-child):after {
-  content: "|";
+  content: "·";
+  margin-inline: 0.35em;
 }
 .view-feedback .field--name-field-date {
   font-size: 0.9rem;
-  color: #4d7897;
+  color: var(--ed-muted);
 }
 .view-feedback .field--name-field-project-title {
   color: #293749;
@@ -46,34 +45,28 @@
   content: ",";
 }
 .view-feedback blockquote {
-  color: #575756;
-  background-color: transparent;
-  border-left: 1px solid #adadad;
-  font-style: italic;
-  padding: 1rem;
-  text-align: justify;
+  position: relative;
+  color: var(--ed-text);
+  background-color: var(--ed-surface-2);
+  border: 0;
+  border-radius: var(--ed-radius);
+  padding: 1.5rem 1.25rem 1.25rem;
+  text-align: left;
   margin: 0;
   font-size: inherit;
-  font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
-}
-.view-feedback blockquote:before, .view-feedback blockquote:after {
-  font-family: helvetica, arial, sans-serif;
-  color: #4d7897;
-  font-size: 3em;
-  line-height: 0.1em;
+  font-family: var(--ed-font-sans);
 }
 .view-feedback blockquote:before {
   content: "“";
-  vertical-align: -0.4em;
-  margin-left: 0;
-  margin-right: 0.2em;
+  position: absolute;
+  top: -0.35em;
+  left: 0.75rem;
+  font-family: Georgia, serif;
+  font-size: 3.5rem;
+  line-height: 1;
+  color: var(--ed-accent);
 }
-.view-feedback blockquote:after {
-  content: "”";
-  vertical-align: -0.45em;
-  margin-left: 0.2em;
-}
-.view-feedback blockquote > p:first-child {
-  display: inline;
+.view-feedback blockquote > p:last-child {
+  margin-bottom: 0;
 }
 /*# sourceMappingURL=../sourcemaps/view-feedback.css.map */

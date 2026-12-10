@@ -3,9 +3,11 @@
 }
 
 .view-about-author {
-  border: 1px solid #ddd;
-  padding: 20px 15px;
-  line-height: 22px;
+  border: 1px solid var(--ed-border);
+  border-radius: var(--ed-radius-l);
+  background: var(--ed-surface-2);
+  padding: var(--ed-space-m) var(--ed-space-s);
+  line-height: 1.5;
 }
 .view-about-author .views-row {
   margin-bottom: 0;
@@ -17,18 +19,17 @@
   text-align: center;
 }
 .view-about-author .views-field-field-last-name h2 {
-  color: #414a51;
+  color: var(--ed-ink);
+  font-size: var(--ed-step-1);
 }
 .view-about-author .views-field-user-picture img {
   width: 150px;
   height: 150px;
   margin: 0 auto;
   border-radius: 50%;
-  border: 8px solid #eee;
-  opacity: 0.8;
-}
-.view-about-author .views-field-user-picture img:hover {
-  opacity: 1;
+  border: 4px solid var(--ed-surface);
+  -webkit-box-shadow: var(--ed-shadow-s);
+          box-shadow: var(--ed-shadow-s);
 }
 .view-about-author .views-field-field-country .field-content::before {
   font-family: "FontAwesome";
@@ -36,7 +37,8 @@
   padding-right: 5px;
 }
 .view-about-author .views-field-field-about {
-  font-size: 16px;
-  line-height: 18px;
+  font-size: var(--ed-step--1);
+  line-height: 1.55;
+  color: var(--ed-muted);
 }
 /*# sourceMappingURL=../sourcemaps/view-about-author.css.map */

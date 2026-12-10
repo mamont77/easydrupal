@@ -15,6 +15,7 @@ effects:
     weight: -10
     data:
       crop_type: feedback_portrait
+      automatic_crop_provider: null
   f57afba8-284d-41cb-8108-41b66e1fb3e4:
     uuid: f57afba8-284d-41cb-8108-41b66e1fb3e4
     id: image_scale_and_crop
@@ -23,4 +24,9 @@ effects:
       width: 150
       height: 150
       anchor: center-center
-pipeline: ''
+  76a3da29-04f0-4d40-abdf-04a3fda0dd81:
+    uuid: 76a3da29-04f0-4d40-abdf-04a3fda0dd81
+    id: image_convert_avif
+    weight: 4
+    data:
+      extension: webp

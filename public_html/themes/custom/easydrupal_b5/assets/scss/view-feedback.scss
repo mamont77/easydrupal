@@ -6,7 +6,7 @@
   .row {
     text-align: center;
     > div {
-      border-bottom: .1rem dashed $color-neutral-3;
+      border-bottom: 1px solid var(--ed-border);
       padding-bottom: 1.5rem;
       margin-bottom: 1.5rem;
     }
@@ -21,24 +21,21 @@
   .field--name-field-image-media {
     img {
       border-radius: 50%;
-      border: .5rem solid $color-neutral-15;
+      border: 3px solid var(--ed-surface);
+      box-shadow: 0 0 0 1px var(--ed-border), var(--ed-shadow-s);
       margin: 0 auto;
-      opacity: .8;
-
-      &:hover {
-        opacity: 1;
-      }
     }
   }
 
   .about {
-    color: $color-neutral-2;
+    color: var(--ed-muted);
 
     span {
-      color: $color-neutral-2;
+      color: var(--ed-muted);
       &:not(:last-child) {
         &:after {
-          content: "|";
+          content: "·";
+          margin-inline: .35em;
         }
       }
     }
@@ -47,7 +44,7 @@
   .field--name {
     &-field-date {
       font-size: .9rem;
-      color: $color-neutral-2;
+      color: var(--ed-muted);
     }
 
     &-field-project-title {
@@ -68,38 +65,31 @@
   }
 
   blockquote {
-    color: $color-body;
-    background-color: transparent;
-    border-left: 1px solid $color-neutral-11;
-    font-style: italic;
-    padding: 1rem;
-    text-align: justify;
+    position: relative;
+    color: var(--ed-text);
+    background-color: var(--ed-surface-2);
+    border: 0;
+    border-radius: var(--ed-radius);
+    padding: 1.5rem 1.25rem 1.25rem;
+    // Justified text leaves uneven gaps that are hard to read (SC 1.4.8).
+    text-align: left;
     margin: 0;
     font-size: inherit;
-    font-family: $font-main;
-
-    &:before, &:after {
-      font-family: helvetica, arial, sans-serif;
-      color: $color-neutral-2;
-      font-size: 3em;
-      line-height: 0.1em;
-    }
+    font-family: var(--ed-font-sans);
 
     &:before {
       content: "\201c";
-      vertical-align: -.4em;
-      margin-left: 0;
-      margin-right: 0.2em;
+      position: absolute;
+      top: -.35em;
+      left: .75rem;
+      font-family: Georgia, serif;
+      font-size: 3.5rem;
+      line-height: 1;
+      color: var(--ed-accent);
     }
 
-    &:after {
-      content: "\201d";
-      vertical-align: -.45em;
-      margin-left: 0.2em;
-    }
-
-    > p:first-child {
-      display: inline;
+    > p:last-child {
+      margin-bottom: 0;
     }
   }
 }

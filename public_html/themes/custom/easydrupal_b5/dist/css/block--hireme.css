@@ -1,10 +1,13 @@
 #block-easydrupal-b5-hireme {
   text-align: center;
-  padding: 4rem 6rem;
+  padding: var(--ed-space-l) var(--ed-space-m);
+  margin-block: var(--ed-space-l);
+  border-radius: var(--ed-radius-l);
+  background: var(--ed-accent-soft);
 }
 #block-easydrupal-b5-hireme h2 {
-  font-size: 4rem;
-  margin: 0;
+  font-size: var(--ed-step-4);
+  margin: 0 0 1rem;
 }
 @media (min-width: 768px) {
   #block-easydrupal-b5-hireme {
@@ -38,10 +41,10 @@
 #block-easydrupal-b5-hireme a {
   display: inline-block;
   letter-spacing: 0.03em;
-  text-transform: uppercase;
-  font-weight: 400;
-  background-color: #4f7b9b;
-  padding: 1.5rem 2rem;
+  font-weight: 600;
+  background-color: var(--ed-accent-strong);
+  border-radius: var(--ed-radius-pill);
+  padding: 1rem 2rem;
   color: #FFFFFF;
   text-decoration: none;
 }
@@ -53,6 +56,7 @@
   font: var(--fa-font-solid);
 }
 #block-easydrupal-b5-hireme a:hover, #block-easydrupal-b5-hireme a:active, #block-easydrupal-b5-hireme a:focus {
-  background-color: #3e6079;
+  background-color: var(--ed-ink);
+  color: #FFFFFF;
 }
 /*# sourceMappingURL=../sourcemaps/block--hireme.css.map */

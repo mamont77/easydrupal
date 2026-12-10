@@ -1,0 +1,78 @@
+// Design tokens: one source of truth for color, type, space, radius and
+// motion. Exposed as CSS custom properties so the per-page stylesheets
+// (landing-page.css, view-*.css, ...) share them at runtime.
+//
+// Contrast ratios are against the background each color is used on
+// (WCAG 2.2 SC 1.4.3 text 4.5:1, SC 1.4.11 UI parts 3:1).
+//
+// @at-root: ck5style.scss nests this whole stylesheet in .ck-content, where a
+// plain :root would compile to ".ck-content :root" and match nothing.
+@at-root :root {
+  color-scheme: light;
+
+  // Color.
+  --ed-ink: #1b2733; // Headings. 15:1 on white.
+  --ed-text: #3b4652; // Body text. 9.6:1 on white, 8.9:1 on --ed-surface-2.
+  --ed-muted: #5a6571; // Meta text. 5.9:1 on white.
+  --ed-accent: #{$color-neutral-2}; // Brand blue. 4.7:1 on white.
+  --ed-accent-strong: #2f5873; // Links, hover. 7.4:1 on white.
+  --ed-accent-soft: #e8f0f6; // Tinted backgrounds.
+  --ed-surface: #fff;
+  --ed-surface-2: #f4f6f9;
+  --ed-border: #dde3ea;
+  --ed-border-strong: #8a96a3; // Form/UI borders. 3.1:1 on white.
+  --ed-footer-bg: #16212c;
+  --ed-footer-text: #e6ecf2;
+  --ed-footer-link: #b9d3e6; // 11:1 on --ed-footer-bg.
+  --ed-focus: #1a5fb4;
+
+  // Type. System fonts: no web-font download, no layout shift, no
+  // third-party request.
+  --ed-font-sans: #{$font-main};
+  --ed-font-heading: #{$font-heading};
+  --ed-font-mono: ui-monospace, "SF Mono", "Cascadia Code", "Roboto Mono", Menlo, Consolas, monospace;
+  --ed-step--1: clamp(.875rem, .85rem + .1vw, .9375rem);
+  --ed-step-0: clamp(1rem, .96rem + .2vw, 1.125rem);
+  --ed-step-1: clamp(1.25rem, 1.15rem + .45vw, 1.5rem);
+  --ed-step-2: clamp(1.5rem, 1.3rem + .9vw, 2rem);
+  --ed-step-3: clamp(1.875rem, 1.5rem + 1.6vw, 2.75rem);
+  --ed-step-4: clamp(2.25rem, 1.7rem + 2.4vw, 3.5rem);
+
+  // Space.
+  --ed-space-xs: .5rem;
+  --ed-space-s: 1rem;
+  --ed-space-m: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  --ed-space-l: clamp(2.5rem, 1.8rem + 3vw, 4.5rem);
+  --ed-section-y: clamp(3rem, 2rem + 4vw, 6rem);
+
+  // Shape and depth.
+  --ed-radius-s: .375rem;
+  --ed-radius: .75rem;
+  --ed-radius-l: 1.25rem;
+  --ed-radius-pill: 999px;
+  --ed-shadow-s: 0 1px 2px rgb(16 24 40 / .06), 0 1px 3px rgb(16 24 40 / .08);
+  --ed-shadow: 0 4px 8px -2px rgb(16 24 40 / .08), 0 12px 24px -6px rgb(16 24 40 / .10);
+
+  // Motion: zeroed below for prefers-reduced-motion.
+  --ed-ease: cubic-bezier(.2, .7, .2, 1);
+  --ed-duration: .2s;
+
+  // Sticky header height, used to keep anchor targets and focused elements
+  // out from under it (WCAG 2.2 SC 2.4.11).
+  --ed-header-h: 4.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @at-root :root {
+    --ed-duration: 0s;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}

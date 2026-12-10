@@ -13,4 +13,9 @@ effects:
       width: 160
       height: 160
       upscale: false
-pipeline: ''
+  0ff7775c-2197-4313-adeb-82f33034a9ee:
+    uuid: 0ff7775c-2197-4313-adeb-82f33034a9ee
+    id: image_convert_avif
+    weight: 2
+    data:
+      extension: webp

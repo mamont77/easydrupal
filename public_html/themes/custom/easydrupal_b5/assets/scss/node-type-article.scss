@@ -58,13 +58,15 @@
     margin: 0;
     padding: 0;
     border: none;
+    // Sits beside the date badge in a narrower column: one step smaller.
+    font-size: var(--ed-step-3);
   }
 }
 
 .header {
-  padding-bottom: 0.5rem;
-  border-bottom: 0.1rem solid $color-neutral-3;
-  margin-bottom: 1.5rem;
+  padding-bottom: var(--ed-space-s);
+  border-bottom: 1px solid var(--ed-border);
+  margin-bottom: var(--ed-space-m);
 }
 
 .field--name-field-image-media {
@@ -76,7 +78,8 @@
   img {
     width: 100%;
     margin: 0 auto;
-    border: .1rem solid $color-neutral-15;
+    border: 1px solid var(--ed-border);
+    border-radius: var(--ed-radius);
   }
 }
 
@@ -91,22 +94,13 @@
   clear: both;
 
   .field__label {
-    font-family: $font-heading;
-    font-style: normal;
-    font-weight: 400;
-
-    font-size: 2rem;
-    line-height: 2rem;
-    @media (min-width: $bs-breakpoint-lg) {
-      font-size: 2rem;
-      line-height: 2.5rem;
-    }
-    text-transform: uppercase;
-    color: $color-heading;
-    text-align: center;
-    border-top: .4rem solid $color-neutral-3;
-    border-bottom: .4rem solid $color-neutral-3;
-    padding: 1.5rem 0;
+    font-family: var(--ed-font-heading);
+    font-weight: 700;
+    font-size: var(--ed-step-2);
+    line-height: 1.2;
+    color: var(--ed-ink);
+    padding: var(--ed-space-m) 0 var(--ed-space-s);
+    border-top: 1px solid var(--ed-border);
   }
 }
 
@@ -126,7 +120,9 @@
 }
 
 .field--name-field-conclusions {
-  border: .1rem solid $color-neutral-3;
-  background-color: $color-neutral-15;
-  padding: 15px;
+  border: 1px solid var(--ed-border);
+  border-left: .25rem solid var(--ed-accent);
+  border-radius: var(--ed-radius);
+  background-color: var(--ed-surface-2);
+  padding: var(--ed-space-s) var(--ed-space-m);
 }

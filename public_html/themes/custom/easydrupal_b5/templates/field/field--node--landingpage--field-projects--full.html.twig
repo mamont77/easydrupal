@@ -1,11 +1,11 @@
-<div class="section projects" id="projects">
+<section class="section projects" id="projects" aria-labelledby="projects-title">
   <div class="container-lg">
     <div class="title-wrapper">
-      <h2 class="section-title style-fancy fancy-centered">{{ label }}</h2>
+      <h2 id="projects-title" class="section-title style-fancy fancy-centered">{{ label }}</h2>
     </div>
     {% for item in items %}
       {{ item.content }}
     {% endfor %}
-    <div class="read-more"><a href="/projects">{{ "Look other projects"|t }} ></a></div>
+    <div class="read-more"><a href="/projects">{{ "See all projects"|t }}<span class="read-more__arrow" aria-hidden="true">→</span></a></div>
   </div>
-</div>
+</section>

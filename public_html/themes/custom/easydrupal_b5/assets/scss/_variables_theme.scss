@@ -38,9 +38,11 @@ $bs-breakpoint-xl: 1200px;
 $bs-breakpoint-xxl: 1400px;
 
 // Fonts.
-$font-main: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
-$font-heading: "Roboto Condensed", Verdana, Arial, Helvetica, sans-serif;
+// System font stacks: native UI fonts on every platform (Roboto on Android
+// and ChromeOS), no web-font download.
+$font-main: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+$font-heading: $font-main;
 //$font-accent: var( --kwall-font-accent);
 //$font-main: Roboto, sans-serif;
 //$font-heading: Manuale, serif;
-$font-accent: Roboto, sans-serif;
+$font-accent: $font-main;

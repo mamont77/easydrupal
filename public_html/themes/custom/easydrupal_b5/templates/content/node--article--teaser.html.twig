@@ -10,10 +10,11 @@
 
 <article{{ attributes.addClass(classes) }}>
   <div class="header d-flex align-items-center gap-3 mb-3">
-    <div class="date">
-      <span class="day">{{ node.created.value|date('j') }}</span>
-      <span class="year">{{ node.created.value|date('M.Y') }}</span>
-    </div>
+    <time class="date" datetime="{{ node.created.value|date('Y-m-d') }}">
+      <span class="day" aria-hidden="true">{{ node.created.value|date('j') }}</span>
+      <span class="year" aria-hidden="true">{{ node.created.value|date('M.Y') }}</span>
+      <span class="visually-hidden">{{ node.created.value|date('F j, Y') }}</span>
+    </time>
     {{ title_prefix }}
     {% if label and not page %}
       <h2{{ title_attributes.addClass('h3') }}>

@@ -11,88 +11,152 @@
 }
 
 header {
-  .navbar {
-    margin-bottom: 0;
-  }
+  margin-bottom: 0;
 }
 
 .page-node-type-landingpage {
   .section {
     text-align: center;
-    padding-top: 4rem;
-    padding-bottom: 4rem;
+    padding-block: var(--ed-section-y);
+
+    // Sections below the fold are rendered only when they come near the
+    // viewport. The intrinsic size keeps the scrollbar stable meanwhile.
+    &:not(.about) {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 800px;
+    }
 
     .title-wrapper {
-      margin: 0 auto;
+      margin: 0 auto var(--ed-space-l);
+
+      h2 {
+        margin-bottom: 0;
+      }
     }
 
-    h2 {
-      text-transform: uppercase;
-    }
-
+    // "See all ..." call to action under each section.
     .read-more {
-      text-align: right;
+      margin-top: var(--ed-space-m);
+      text-align: center;
       font-size: 1rem;
 
       a {
-        color: #293749;
+        display: inline-flex;
+        align-items: center;
+        gap: .5rem;
+        min-height: 2.75rem;
+        padding: .625rem 1.5rem;
+        border: 1px solid var(--ed-border-strong);
+        border-radius: var(--ed-radius-pill);
+        color: var(--ed-ink);
+        font-weight: 600;
+        background: var(--ed-surface);
+        transition: background-color var(--ed-duration) var(--ed-ease), color var(--ed-duration) var(--ed-ease), border-color var(--ed-duration) var(--ed-ease);
+
+        &:hover,
+        &:focus-visible {
+          background: var(--ed-ink);
+          border-color: var(--ed-ink);
+          color: $color-white;
+        }
+      }
+
+      .read-more__arrow {
+        transition: transform var(--ed-duration) var(--ed-ease);
+      }
+
+      a:hover .read-more__arrow {
+        transform: translateX(3px);
       }
     }
   }
 
-  /** About **/
+  /** About: the hero. **/
   .about {
+    // Dark enough for white text everywhere on the gradient (6.3:1 at the
+    // lightest stop; the old #7ea2bb background gave 2.7:1).
+    background:
+      radial-gradient(60rem 30rem at 85% -10%, rgb(255 255 255 / .07), transparent 60%),
+      linear-gradient(135deg, #1f3a4f 0%, #2f5873 55%, #3a6584 100%);
+    color: $color-white;
+    text-align: center;
+
     .container-lg {
-      margin: 0 auto 0 auto;
-      @media (min-width: $bs-breakpoint-xl) {
-        width: 50%;
-      }
+      max-width: 60rem;
     }
 
-    text-align: center;
     @media (min-width: $bs-breakpoint-md) {
       text-align: left;
     }
 
-    background-image: url('../../dist/images/pattern-1.png');
-    background-color: #7ea2bb;
-
-    h2 {
-      &:after {
-        width: 15rem;
-      }
-    }
-
     img {
       border-radius: 50%;
-      border: .5rem solid $color-neutral-15;
+      border: 4px solid rgb(255 255 255 / .9);
+      box-shadow: 0 12px 32px rgb(0 0 0 / .25);
       max-width: none;
       margin-bottom: 1.5rem;
+
       @media (min-width: $bs-breakpoint-md) {
         margin-bottom: 0;
       }
     }
 
     .field--name-body {
-      color: #eee;
+      color: $color-white;
+      font-size: var(--ed-step-1);
+      line-height: 1.6;
       margin: 0 auto;
+
+      p:first-child {
+        font-weight: 600;
+      }
+    }
+
+    a {
+      color: $color-white;
+      text-decoration: underline;
+    }
+
+    :focus-visible {
+      outline-color: $color-white;
     }
 
     .read-more a {
-      color: #eee;
+      background: transparent;
+      border-color: rgb(255 255 255 / .7);
+      color: $color-white;
+      text-decoration: none;
+
+      &:hover,
+      &:focus-visible {
+        background: $color-white;
+        border-color: $color-white;
+        color: var(--ed-ink);
+      }
     }
   }
 
   /** Projects **/
   .projects {
-    background-image: url('../../dist/images/bg-page-section--light-dbffac9426e51e0fdcaaad8452d7561b.png');
-    background-color: #fff;
-    color: #575756;
+    background: var(--ed-surface);
+    color: var(--ed-text);
+
+    .node--type-project {
+      text-align: left;
+      align-items: center;
+
+      h3 {
+        margin-bottom: 1rem;
+      }
+    }
 
     .field--name-field-landing-page-backgro-media {
-      border: .1rem solid #81a5bf;
+      border-radius: var(--ed-radius);
+      overflow: hidden;
+      box-shadow: var(--ed-shadow);
+      border: 1px solid var(--ed-border);
+
       @media (min-width: $bs-breakpoint-xl) {
-        // background-image: url(../images/devices/cs-imac-frame-small.png);
         background-image: url('../../dist/images/devices/desktop.svg');
         background-repeat: no-repeat;
         background-position: center top;
@@ -100,61 +164,117 @@ header {
         width: 555px;
         padding: 19px 31px 0 31px;
         border: none;
+        border-radius: 0;
+        box-shadow: none;
+        overflow: visible;
+        margin-inline: auto;
       }
     }
 
     img {
+      display: block;
       width: 100%;
       height: auto;
       max-height: 299px;
+      object-fit: cover;
     }
-
-    .field--name-body {
-      text-align: justify;
-    }
-
   }
 
-  /** Projects **/
+  /** Clients **/
   .clients {
     padding-top: 0;
-    background-image: url('../../dist/images/bg-page-section--light-dbffac9426e51e0fdcaaad8452d7561b.png');
-    background-color: #fff;
-    color: #575756;
+    background: var(--ed-surface);
+    color: var(--ed-text);
+
+    .logos {
+      img {
+        width: auto;
+        max-height: 3.5rem;
+        // Logos read as one calm row; full color on hover.
+        filter: grayscale(1);
+        opacity: .85;
+        transition: filter var(--ed-duration) var(--ed-ease), opacity var(--ed-duration) var(--ed-ease);
+      }
+
+      a:hover img,
+      a:focus-visible img,
+      img:hover {
+        filter: none;
+        opacity: 1;
+      }
+    }
   }
 
   /** Articles **/
   .articles {
-    background: #eaeaea;
-    color: #575756;
+    background: var(--ed-surface-2);
+    color: var(--ed-text);
 
-    h2 {
-      color: darken($color-neutral-2, 11%);
+    .row {
+      --bs-gutter-y: 1.5rem;
+    }
 
-      &:after {
-        background-color: darken($color-neutral-2, 11%);
+    // Each article is a card.
+    .node--type-article {
+      height: 100%;
+      text-align: left;
+      background: var(--ed-surface);
+      border: 1px solid var(--ed-border);
+      border-radius: var(--ed-radius-l);
+      padding: var(--ed-space-m);
+      box-shadow: var(--ed-shadow-s);
+      transition: box-shadow var(--ed-duration) var(--ed-ease), transform var(--ed-duration) var(--ed-ease);
+
+      &:hover,
+      &:focus-within {
+        box-shadow: var(--ed-shadow);
+        transform: translateY(-2px);
+      }
+
+      h3 {
+        font-size: var(--ed-step-1);
+        margin-bottom: 1rem;
       }
     }
 
     .field--name-field-image-media {
       img {
-        border: .1rem solid #81a5bf;
         width: 100%;
+        border: 1px solid var(--ed-border);
+        border-radius: var(--ed-radius);
+        margin-bottom: 1rem;
       }
     }
 
     .field--name-body {
       text-align: left;
+      color: var(--ed-muted);
+      font-size: var(--ed-step--1);
     }
   }
 
   /** Feedback **/
   .section.feedback {
-    background-image: url('../../dist/images/client-testimonials-background.jpg');
-    background-position: bottom center;
-    background-size: cover;
-    background-color: #fff;
-    color: #575756;
+    background: var(--ed-surface);
+    color: var(--ed-text);
+
+    .row {
+      --bs-gutter-y: 1.5rem;
+    }
+
+    .node--type-feedback {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: var(--ed-space-m);
+      border: 1px solid var(--ed-border);
+      border-radius: var(--ed-radius-l);
+      background: var(--ed-surface);
+
+      h3 {
+        font-size: var(--ed-step-1);
+      }
+    }
 
     .field {
       margin-bottom: .75em;
@@ -162,38 +282,27 @@ header {
 
     .about-person {
       margin-bottom: .75em;
-      color: #6686A2;
+      color: var(--ed-muted);
+      font-size: var(--ed-step--1);
 
       span {
-        color: #6686A2;
+        color: var(--ed-muted);
 
         &:not(:last-child) {
           &:after {
-            content: "|";
+            content: "·";
+            margin-inline: .35em;
           }
         }
       }
     }
 
-    .name {
-    }
-
-    .position {
-    }
-
-    .country {
-    }
-
     .field--name-field-image-media {
       img {
         border-radius: 50%;
-        border: .5rem solid $color-neutral-15;
+        border: 3px solid var(--ed-surface);
+        box-shadow: 0 0 0 1px var(--ed-border), var(--ed-shadow-s);
         margin: 0 auto;
-        opacity: .8;
-
-        &:hover {
-          opacity: 1;
-        }
       }
     }
 
@@ -202,10 +311,8 @@ header {
     }
 
     .field--name-field-project-title {
-      color: #293749;
-
-      a {
-      }
+      color: var(--ed-ink);
+      font-weight: 600;
 
       .field__item {
         &:not(:last-child) {
@@ -217,40 +324,34 @@ header {
     }
 
     blockquote {
-      color: $color-body;
-      background-color: transparent;
-      border-left: 1px solid $color-neutral-11;
-      font-style: italic;
-      padding: 1rem;
-      text-align: justify;
-      margin: 0;
-      font-size: inherit;
-      font-family: $font-main;
-
-      &:before, &:after {
-        font-family: helvetica, arial, sans-serif;
-        color: $color-neutral-2;
-        font-size: 3em;
-        line-height: 0.1em;
-      }
+      position: relative;
+      color: var(--ed-text);
+      background-color: var(--ed-surface-2);
+      border: 0;
+      border-radius: var(--ed-radius);
+      font-style: normal;
+      padding: 1.5rem 1.25rem 1.25rem;
+      // Justified text leaves uneven gaps that are hard to read
+      // (WCAG 2.2 SC 1.4.8).
+      text-align: left;
+      margin: auto 0 0;
+      font-size: var(--ed-step--1);
+      font-family: var(--ed-font-sans);
 
       &:before {
         content: "\201c";
-        vertical-align: -.4em;
-        margin-left: 0;
-        margin-right: 0.2em;
+        position: absolute;
+        top: -.35em;
+        left: .75rem;
+        font-family: Georgia, serif;
+        font-size: 3.5rem;
+        line-height: 1;
+        color: var(--ed-accent);
       }
 
-      &:after {
-        content: "\201d";
-        vertical-align: -.45em;
-        margin-left: 0.2em;
-      }
-
-      > p:first-child {
-        display: inline;
+      > p:last-child {
+        margin-bottom: 0;
       }
     }
-
   }
 }

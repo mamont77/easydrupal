@@ -56,7 +56,7 @@
 .button {
   --bs-btn-padding-x: 1rem;
   --bs-btn-padding-y: .75rem;
-  --bs-btn-font-family: Roboto, Helvetica Neue, Helvetica, Arial, sans-serif;
+  --bs-btn-font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif;
   --bs-btn-font-size: 1.6rem;
   --bs-btn-font-weight: inherit;
   --bs-btn-line-height: inherit;

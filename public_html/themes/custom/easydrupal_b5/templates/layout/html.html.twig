@@ -39,22 +39,16 @@
 <html{{ html_attributes.addClass('h-100') }}>
   <head>
     {#
-      Google Fonts without blocking rendering ("Network dependency tree" in
-      Lighthouse): preconnect early, fetch the font CSS with media="print"
-      (low priority, not render-blocking) and switch it to all screens once it
-      has loaded. display=swap shows text in the fallback font meanwhile.
+      No web fonts: the theme uses the system font stack (see _tokens.scss), so
+      there is no font download, no third-party request and no layout shift.
     #}
-    {% set google_fonts_url = 'https://fonts.googleapis.com/css2?family=Roboto+Condensed&family=Roboto:ital,wght@0,400;0,700;1,400&display=swap' %}
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="crossorigin" />
-    <link rel="stylesheet" href="{{ google_fonts_url }}" media="print" onload="this.media='all'; this.onload=null;" />
-    <noscript><link rel="stylesheet" href="{{ google_fonts_url }}" /></noscript>
     <head-placeholder token="{{ placeholder_token }}">
     <link rel="apple-touch-icon" sizes="180x180" href="/{{ directory }}/apple-touch-icon.png">
     <link rel="icon" type="image/png" href="/{{ directory }}/favicon-32x32.png" sizes="32x32">
     <link rel="icon" type="image/png" href="/{{ directory }}/favicon-16x16.png" sizes="16x16">
     <link rel="manifest" href="/{{ directory }}/manifest.json">
     <meta name="theme-color" content="#ffffff">
+    <meta name="color-scheme" content="light">
     <title>{{ head_title|safe_join(' | ') }}</title>
     <css-placeholder token="{{ placeholder_token }}">
     <js-placeholder token="{{ placeholder_token }}">

@@ -1,7 +1,7 @@
-<div class="section clients" id="clients">
+<section class="section clients" id="clients" aria-labelledby="clients-title">
   <div class="container-lg">
     <div class="title-wrapper">
-      <h2 class="section-title style-fancy fancy-centered">{{ label }}</h2>
+      <h2 id="clients-title" class="section-title style-fancy fancy-centered">{{ label }}</h2>
     </div>
     <div class="logos d-flex flex-md-row flex-wrap flex-md-nowrap justify-content-center justify-content-md-between align-items-center gap-5">
       {% for item in items %}
@@ -9,4 +9,4 @@
       {% endfor %}
     </div>
   </div>
-</div>
+</section>

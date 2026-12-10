@@ -13,3 +13,9 @@ effects:
       width: 293
       height: 293
       upscale: false
+  86119510-245f-4e0f-94db-05fc11b32fb8:
+    uuid: 86119510-245f-4e0f-94db-05fc11b32fb8
+    id: image_convert_avif
+    weight: 2
+    data:
+      extension: webp
