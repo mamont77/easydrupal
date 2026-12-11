@@ -1,7 +1,7 @@
 _core:
   default_config_hash: Yr-SjX_XaH0-kSgnm5x6y34GAsl9zJb5pA4Xp1rv53A
-remember_sort: false
-remember_directory: false
+remember_sort: true
+remember_directory: true
 remember_sidebar: true
 remember_view_mode: true
 expand_directories_default: true
@@ -11,10 +11,10 @@ bulk_action_fields:
   image:
     - 'field_media_image:alt'
 enable_preview_drawer: true
-enable_preview_drawer_in_modal: false
+enable_preview_drawer_in_modal: true
 enable_selection_drawer: true
 show_existing_media_in_drawer: false
-show_directory_counts: false
+show_directory_counts: true
 enable_combined_upload: false
 combined_upload_media_types: {  }
 page_size: 100
