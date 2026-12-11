@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "55c08072bb3b5aabcba4cf608658b4cb",
+    "content-hash": "eee2c1848d2b789412d4c93cfb13eadf",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -1793,29 +1793,26 @@
         },
         {
             "name": "drupal/advupdate",
-            "version": "2.3.0",
+            "version": "dev-2.x",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/advupdate.git",
-                "reference": "8.x-2.3"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/advupdate-8.x-2.3.zip",
-                "reference": "8.x-2.3",
-                "shasum": "e597cd3305aec61aa3e21cde7b1890d680a8bf10"
+                "reference": "41a89f4ad6776ef0950d1dfbe985dbcb73079fff"
             },
             "require": {
                 "drupal/core": "^11.3 || ^12"
             },
             "type": "drupal-module",
             "extra": {
+                "branch-alias": {
+                    "dev-2.x": "2.x-dev"
+                },
                 "drupal": {
-                    "version": "8.x-2.3",
-                    "datestamp": "1790759313",
+                    "version": "8.x-2.3+1-dev",
+                    "datestamp": "1796995823",
                     "security-coverage": {
-                        "status": "covered",
-                        "message": "Covered by Drupal's security advisory policy"
+                        "status": "not-covered",
+                        "message": "Dev releases are not covered by Drupal security advisories."
                     }
                 }
             },
@@ -1842,8 +1839,7 @@
             "support": {
                 "source": "https://git.drupalcode.org/project/advupdate",
                 "issues": "https://www.drupal.org/project/issues/advupdate"
-            },
-            "published-time": "2026-09-30T09:07:11+00:00"
+            }
         },
         {
             "name": "drupal/asset_injector",
@@ -18339,6 +18335,7 @@
     "aliases": [],
     "minimum-stability": "dev",
     "stability-flags": {
+        "drupal/advupdate": 20,
         "drupal/ai_best_practices": 20,
         "drupal/config_partial_export": 10,
         "drupal/field_group": 15,
