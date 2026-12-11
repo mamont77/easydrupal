@@ -15,7 +15,7 @@ dependencies:
   module:
     - country
     - datetime
-    - media_library
+    - media_directories_browser
     - metatag
     - path
     - text
@@ -56,11 +56,13 @@ content:
     settings: {  }
     third_party_settings: {  }
   field_image_media:
-    type: media_library_widget
+    type: media_directories_browser_widget
     weight: 5
     region: content
     settings:
-      media_types: {  }
+      collapsible: false
+      collapsed: false
+      open_when_empty: false
     third_party_settings: {  }
   field_meta_tags:
     type: metatag_firehose
@@ -68,6 +70,7 @@ content:
     region: content
     settings:
       sidebar: true
+      use_details: true
     third_party_settings: {  }
   field_name:
     type: string_textfield

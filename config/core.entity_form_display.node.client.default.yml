@@ -7,7 +7,7 @@ dependencies:
     - field.field.node.client.field_meta_tags
     - node.type.client
   module:
-    - media_library
+    - media_directories_browser
     - metatag
     - path
 id: node.client.default
@@ -22,11 +22,13 @@ content:
     settings: {  }
     third_party_settings: {  }
   field_image_media:
-    type: media_library_widget
+    type: media_directories_browser_widget
     weight: 2
     region: content
     settings:
-      media_types: {  }
+      collapsible: false
+      collapsed: false
+      open_when_empty: false
     third_party_settings: {  }
   field_meta_tags:
     type: metatag_firehose
@@ -34,6 +36,7 @@ content:
     region: content
     settings:
       sidebar: true
+      use_details: true
     third_party_settings: {  }
   path:
     type: path

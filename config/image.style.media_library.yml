@@ -10,12 +10,11 @@ _core:
 name: media_library
 label: 'Media Library thumbnail (220×220)'
 effects:
-  75b076a8-1234-4b42-85db-bf377c4d8d5f:
-    uuid: 75b076a8-1234-4b42-85db-bf377c4d8d5f
-    id: image_scale
-    weight: 0
+  b3552a33-0b29-4d16-86af-1655a98b8a0f:
+    uuid: b3552a33-0b29-4d16-86af-1655a98b8a0f
+    id: image_scale_and_crop
+    weight: 2
     data:
-      width: 220
-      height: 220
-      upscale: false
-pipeline: __default__
+      width: 300
+      height: 300
+      anchor: center-top

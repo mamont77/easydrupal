@@ -17,7 +17,7 @@ dependencies:
   module:
     - disqus
     - field_group
-    - media_library
+    - media_directories_browser
     - metatag
     - paragraphs
     - path
@@ -66,11 +66,13 @@ content:
     settings: {  }
     third_party_settings: {  }
   field_attachment_media:
-    type: media_library_widget
+    type: media_directories_browser_widget
     weight: 5
     region: content
     settings:
-      media_types: {  }
+      collapsible: false
+      collapsed: false
+      open_when_empty: false
     third_party_settings: {  }
   field_comments:
     type: disqus_comment
@@ -87,11 +89,13 @@ content:
       placeholder: ''
     third_party_settings: {  }
   field_image_media:
-    type: media_library_widget
+    type: media_directories_browser_widget
     weight: 1
     region: content
     settings:
-      media_types: {  }
+      collapsible: false
+      collapsed: false
+      open_when_empty: false
     third_party_settings: {  }
   field_meta_tags:
     type: metatag_firehose
@@ -99,6 +103,7 @@ content:
     region: content
     settings:
       sidebar: true
+      use_details: true
     third_party_settings: {  }
   field_sourse_code_paragraph:
     type: entity_reference_paragraphs
@@ -137,7 +142,10 @@ content:
     weight: 131
     region: content
     settings:
-      body: body
+      edit_title: false
+      edit_description: false
+      render_theme: null
+      render_view_mode: default
     third_party_settings: {  }
   path:
     type: path
