@@ -6,7 +6,9 @@
   padding: 0;
 }
 
-.dialog-off-canvas-main-canvas > main {
+// Scoped to the front page so it overrides the margin-bottom from
+// _common.scss, which loads after this file in the aggregated CSS.
+.path-frontpage .dialog-off-canvas-main-canvas > main {
   margin: 0;
 }
 
