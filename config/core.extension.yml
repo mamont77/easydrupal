@@ -121,7 +121,6 @@ module:
   pathauto: 1
   views: 10
   paragraphs: 11
-  twigsuggest: 100
   standard: 1000
 theme:
   stable9: 0
