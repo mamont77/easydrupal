@@ -2,9 +2,6 @@ _core:
   default_config_hash: m2GVq11UAOVuNgj8x0t5fMOPujpvQQ_zxLoaly1BMEU
 module:
   addtoany: 0
-  admin_toolbar: 0
-  admin_toolbar_search: 0
-  admin_toolbar_tools: 0
   advupdate: 0
   asset_injector: 0
   automated_cron: 0
@@ -56,6 +53,8 @@ module:
   image_widget_crop: 0
   imagemagick: 0
   inline_form_errors: 0
+  layout_builder: 0
+  layout_discovery: 0
   link: 0
   linkit: 0
   media: 0
@@ -72,6 +71,7 @@ module:
   metatag_verification: 0
   metatag_views: 0
   mysql: 0
+  navigation: 0
   node: 0
   options: 0
   page_cache: 0
@@ -95,7 +95,6 @@ module:
   schema_metatag: 0
   schema_web_site: 0
   seckit: 0
-  shortcut: 0
   simple_sitemap: 0
   simple_sitemap_engines: 0
   smart_ip: 0
@@ -105,8 +104,8 @@ module:
   system: 0
   taxonomy: 0
   text: 0
+  text_with_summary: 0
   token: 0
-  toolbar: 0
   twig_field_value: 0
   twig_tweak: 0
   update: 0
@@ -125,8 +124,8 @@ module:
   twigsuggest: 100
   standard: 1000
 theme:
-  claro: 0
   stable9: 0
   bootstrap5: 0
   easydrupal_b5: 0
+  default_admin: 0
 profile: standard

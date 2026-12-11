@@ -14,7 +14,7 @@ dependencies:
     - datetime
     - image
     - path
-    - text
+    - text_with_summary
     - user
 _core:
   default_config_hash: LLAieeozVsoZDb-2PbFxRJpQqnKmpR7-4OoRJnduz-U

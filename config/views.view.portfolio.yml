@@ -10,7 +10,7 @@ dependencies:
   module:
     - datetime
     - node
-    - text
+    - text_with_summary
     - user
     - views_bootstrap
     - views_infinite_scroll

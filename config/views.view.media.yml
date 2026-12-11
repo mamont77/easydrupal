@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - image.style.thumbnail
+    - taxonomy.vocabulary.media_categories
   module:
     - image
     - media

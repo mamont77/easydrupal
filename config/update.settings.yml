@@ -10,4 +10,4 @@ fetch:
 notification:
   emails:
     - ruslan.piskarev@gmail.com
-  threshold: all
+  threshold: security

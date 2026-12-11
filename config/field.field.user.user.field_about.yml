@@ -5,7 +5,7 @@ dependencies:
   config:
     - field.storage.user.field_about
   module:
-    - text
+    - text_with_summary
     - user
 id: user.user.field_about
 field_name: field_about
@@ -20,4 +20,5 @@ default_value_callback: ''
 settings:
   display_summary: true
   required_summary: false
+  allowed_formats: {  }
 field_type: text_with_summary

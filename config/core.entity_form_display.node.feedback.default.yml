@@ -18,7 +18,7 @@ dependencies:
     - media_directories_browser
     - metatag
     - path
-    - text
+    - text_with_summary
 id: node.feedback.default
 targetEntityType: node
 bundle: feedback

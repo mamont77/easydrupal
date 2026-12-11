@@ -19,7 +19,7 @@ dependencies:
     - link
     - media_directories_browser
     - metatag
-    - text
+    - text_with_summary
 id: node.project.default
 targetEntityType: node
 bundle: project

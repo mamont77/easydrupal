@@ -8,7 +8,7 @@ dependencies:
     - field.field.block_content.hire_me.field_link
   module:
     - link
-    - text
+    - text_with_summary
 id: block_content.hire_me.default
 targetEntityType: block_content
 bundle: hire_me

@@ -17,7 +17,7 @@ dependencies:
     - node.type.project
   module:
     - fences
-    - text
+    - text_with_summary
     - user
 id: node.project.landing_page
 targetEntityType: node
