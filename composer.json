@@ -79,7 +79,6 @@
         "drupal/token": "^1.13",
         "drupal/twig_field_value": "^3.0",
         "drupal/twig_tweak": "^3.2",
-        "drupal/twigsuggest": "^2.0@RC",
         "drupal/upgrade_status": "^5.0",
         "drupal/views_bootstrap": "^5.5",
         "drupal/views_infinite_scroll": "^2.0",
