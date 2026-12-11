@@ -15,46 +15,64 @@ geshifilter:
   css:
     theme:
       dist/css/geshifilter.generate_css.css: { }
+  dependencies:
+    - easydrupal_b5/global-styling
 
 landing-page:
   css:
     theme:
       dist/css/landing-page.css: { }
+  dependencies:
+    - easydrupal_b5/global-styling
 
 view-about-author:
   css:
     theme:
       dist/css/view-about-author.css: { }
+  dependencies:
+    - easydrupal_b5/global-styling
 
 view-portfolio:
   css:
     theme:
       dist/css/view-portfolio.css: { }
+  dependencies:
+    - easydrupal_b5/global-styling
 
 view-articles:
   css:
     theme:
       dist/css/view-articles.css: { }
+  dependencies:
+    - easydrupal_b5/global-styling
 
 view-feedback:
   css:
     theme:
       dist/css/view-feedback.css: { }
+  dependencies:
+    - easydrupal_b5/global-styling
 
 view-tags:
   css:
     theme:
       dist/css/view-tags.css: { }
+  dependencies:
+    - easydrupal_b5/global-styling
 
 node-type-article:
   css:
     theme:
       dist/css/node-type-article.css: { }
+  dependencies:
+    - easydrupal_b5/global-styling
 
 node-type-page:
   css:
     theme:
       dist/css/node-type-page.css: { }
+  dependencies:
+    - easydrupal_b5/global-styling
 
 node-type-project:
   css:
@@ -63,6 +81,7 @@ node-type-project:
   js:
     dist/js/project-slick.js: { }
   dependencies:
+    - easydrupal_b5/global-styling
     - core/drupal
     - core/jquery
     - core/once
@@ -72,36 +91,50 @@ paragraph-common:
   css:
     theme:
       dist/css/paragraph-common.css: { }
+  dependencies:
+    - easydrupal_b5/global-styling
 
 paragraph-source-code:
   css:
     theme:
       dist/css/paragraph-source-code.css: { }
+  dependencies:
+    - easydrupal_b5/global-styling
 
 block-breadcrumbs:
   css:
     theme:
       dist/css/block--breadcrumbs.css: { }
+  dependencies:
+    - easydrupal_b5/global-styling
 
 block-otherprofilesrightsidebar:
   css:
     theme:
       dist/css/block--otherprofilesrightsidebar.css: { }
+  dependencies:
+    - easydrupal_b5/global-styling
 
 block-hireme:
   css:
     theme:
       dist/css/block--hireme.css: { }
+  dependencies:
+    - easydrupal_b5/global-styling
 
 form-contact:
   css:
     theme:
       dist/css/form--contact.css: { }
+  dependencies:
+    - easydrupal_b5/global-styling
 
 page--user-login:
   css:
     theme:
       dist/css/page--user-login.css: { }
+  dependencies:
+    - easydrupal_b5/global-styling
 
 fontawesome:
   version: VERSION
