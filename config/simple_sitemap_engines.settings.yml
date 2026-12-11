@@ -3,3 +3,4 @@ _core:
 enabled: true
 submission_interval: 24
 index_now_enabled: true
+index_now_preferred_engine: yep
