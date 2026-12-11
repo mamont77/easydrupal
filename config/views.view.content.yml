@@ -266,6 +266,11 @@ display:
               past_format: '@interval ago'
               granularity: 2
               refresh: 60
+        field_yoast_seo:
+          id: field_yoast_seo
+          table: node__field_yoast_seo
+          field: field_yoast_seo
+          type: yoastseo_formatter
         operations:
           id: operations
           table: node
@@ -316,21 +321,16 @@ display:
           empty_zero: false
           hide_alter_empty: true
           destination: true
-        field_yoast_seo:
-          id: field_yoast_seo
-          table: node__field_yoast_seo
-          field: field_yoast_seo
-          type: yoastseo_formatter
       pager:
         type: full
         options:
+          pagination_heading_level: h4
           items_per_page: 50
           tags:
             next: 'Next ›'
             previous: '‹ Previous'
             first: '« First'
             last: 'Last »'
-          pagination_heading_level: h4
       exposed_form:
         type: basic
         options:
@@ -651,8 +651,12 @@ display:
           admin_label: author
           plugin_id: standard
           required: true
+      use_ajax: true
       show_admin_links: false
-      display_extenders: {  }
+      display_extenders:
+        metatag_display_extender:
+          metatags: {  }
+          tokenize: false
     cache_metadata:
       max-age: 0
       contexts:
@@ -665,6 +669,7 @@ display:
         - user.permissions
       tags:
         - 'config:field.storage.node.field_image_media'
+        - 'config:field.storage.node.field_yoast_seo'
   page_1:
     id: page_1
     display_title: Page
@@ -698,3 +703,4 @@ display:
         - user.permissions
       tags:
         - 'config:field.storage.node.field_image_media'
+        - 'config:field.storage.node.field_yoast_seo'
