@@ -16,5 +16,5 @@ settings:
   label: 'Search form'
   provider: search
   label_display: '0'
-  page_id: ''
+  page_id: null
 visibility: {  }

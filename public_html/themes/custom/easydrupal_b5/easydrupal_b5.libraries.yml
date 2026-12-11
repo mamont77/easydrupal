@@ -136,3 +136,5 @@ slick:
     component:
       # //cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.min.css: { type: external, minified: true }
       //cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.css: { type: external, minified: false }
+  dependencies:
+    - core/jquery
