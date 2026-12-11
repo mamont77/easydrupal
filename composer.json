@@ -56,6 +56,7 @@
         "drupal/imagemagick": "^5.0",
         "drupal/libraries": "^4.0",
         "drupal/linkit": "^7.0",
+        "drupal/media_directories": "^3.0",
         "drupal/menu_trail_by_path": "^2.1",
         "drupal/metatag": "^2.1",
         "drupal/mysql57": "^1.0",

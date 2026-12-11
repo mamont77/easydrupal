@@ -17,6 +17,7 @@ dependencies:
   module:
     - datetime
     - link
+    - media_directories_browser
     - media_library
     - metatag
     - text
@@ -56,11 +57,13 @@ content:
       media_types: {  }
     third_party_settings: {  }
   field_logo_media:
-    type: media_library_widget
+    type: media_directories_browser_widget
     weight: 3
     region: content
     settings:
-      media_types: {  }
+      collapsible: false
+      collapsed: true
+      open_when_empty: false
     third_party_settings: {  }
   field_meta_tags:
     type: metatag_firehose

@@ -16,15 +16,11 @@ targetEntityType: media
 bundle: image
 mode: default
 content:
-  field_media_categories:
-    type: entity_reference_autocomplete_tags
+  directory:
+    type: options_select
     weight: 1
     region: content
-    settings:
-      match_operator: CONTAINS
-      match_limit: 10
-      size: 60
-      placeholder: ''
+    settings: {  }
     third_party_settings: {  }
   field_media_image:
     type: image_image
@@ -36,6 +32,7 @@ content:
     third_party_settings: {  }
 hidden:
   created: true
+  field_media_categories: true
   name: true
   path: true
   status: true
