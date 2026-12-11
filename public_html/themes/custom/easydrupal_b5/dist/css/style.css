@@ -268,8 +268,7 @@ p {
 }
 
 abbr[title] {
-  -webkit-text-decoration: underline dotted;
-          text-decoration: underline dotted;
+  text-decoration: underline dotted;
   cursor: help;
   -webkit-text-decoration-skip-ink: none;
           text-decoration-skip-ink: none;
@@ -13070,5 +13069,4 @@ footer.footer .region-footer #block-easydrupal-b5-otherprofiles {
 .upper:hover, .upper:focus, .upper:active {
   text-decoration: none;
   background-color: #4d7897;
-}
-/*# sourceMappingURL=../sourcemaps/style.css.map */
+}/*# sourceMappingURL=../sourcemaps/style.css.map */

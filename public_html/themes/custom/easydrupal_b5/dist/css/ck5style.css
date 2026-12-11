@@ -279,8 +279,7 @@
   margin-bottom: 1rem;
 }
 .ck-content abbr[title] {
-  -webkit-text-decoration: underline dotted;
-          text-decoration: underline dotted;
+  text-decoration: underline dotted;
   cursor: help;
   -webkit-text-decoration-skip-ink: none;
           text-decoration-skip-ink: none;
@@ -12185,5 +12184,4 @@ a > .ck-content code {
 .ck-content .upper:hover, .ck-content .upper:focus, .ck-content .upper:active {
   text-decoration: none;
   background-color: #4d7897;
-}
-/*# sourceMappingURL=../sourcemaps/ck5style.css.map */
+}/*# sourceMappingURL=../sourcemaps/ck5style.css.map */
