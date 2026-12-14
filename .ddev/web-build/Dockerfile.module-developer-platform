@@ -1,7 +1,13 @@
-# Pin the global Composer tools (parallel-lint, phpcs, phpstan, rector, ...) to
-# the project's PHP version. Without this they resolve to Symfony 8 packages that
-# require PHP >= 8.4.1 and fail the platform check on PHP 8.3.
-# Kept in a separate file so the add-on's generated web-build/Dockerfile stays untouched.
+# Resolve the global Composer tools (parallel-lint, phpcs, phpmd, rector, ...)
+# for the project's PHP version. The image is built with a newer PHP CLI, so
+# without this they get packages (e.g. Symfony 8) that need PHP >= 8.4.1 and
+# fail the Composer platform check on PHP 8.3.
+#
+# DDEV_PHP_VERSION is php_version from .ddev/config.yaml. composer.json is not
+# available during the image build, so keep php_version equal to
+# config.platform.php in composer.json.
+#
+# Separate file, so updating the add-on does not overwrite it.
 ENV COMPOSER_HOME=/usr/local/composer
-RUN composer global config platform.php 8.3.0 \
+RUN composer global config platform.php "${DDEV_PHP_VERSION:?}" \
     && composer global update --no-interaction --no-progress
