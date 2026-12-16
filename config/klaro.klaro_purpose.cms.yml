@@ -1,0 +1,10 @@
+uuid: 6ff9144f-d05d-4796-800c-0e54c755c1e5
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: 3j5wXqDkwDxjQzmBncu4QboNV0z9hzVwJug3j5IpigQ
+id: cms
+label: Essential
+description: 'Cookies the site needs to work, for example to keep you logged in and to remember your privacy choice.'
+weight: -10

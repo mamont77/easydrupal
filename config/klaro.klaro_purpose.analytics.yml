@@ -1,0 +1,10 @@
+uuid: 76d41d9c-4071-4dbc-8309-dd1d50249dfc
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: DaAAmHlWMVahC2MmhRKQN8Lun9hBPT6LR6PCjkCEikI
+id: analytics
+label: Analytics
+description: 'Anonymous statistics that help me understand which articles are useful.'
+weight: 1

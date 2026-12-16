@@ -5,6 +5,14 @@
 (function ($, Drupal, once) {
   'use strict';
 
+  // The Klaro! consent manager blocks the Google Analytics snippet until the
+  // visitor allows it, but google_analytics.js still calls gtag() when links
+  // are clicked. Without this stub every such click throws "gtag is not
+  // defined". The GA snippet replaces the stub once the visitor consents.
+  if (typeof window.gtag !== 'function') {
+    window.gtag = function gtagNoConsent() {};
+  }
+
   /**
    * Whether the visitor asked the OS for reduced motion.
    *

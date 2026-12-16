@@ -1,0 +1,635 @@
+// Klaro! consent manager: cookie notice, consent modal, contextual notices
+// and the floating "privacy settings" button, in the easyDrupal B5 look.
+//
+// Loaded after the Klaro! module CSS (klaro.min.css, klaro-extend.css and
+// klaro-override.css) through libraries-extend, see easydrupal_b5.info.yml.
+// Most colors go through the --klaro-* variables of klaro-override.css.
+
+@import 'variables_bootstrap';
+@import 'variables_theme';
+
+$klaro-radius: 4px;
+$klaro-shadow: 0 .75rem 2.5rem rgba($color-heading, .22), 0 .125rem .5rem rgba($color-heading, .12);
+$klaro-focus: 0 0 0 .2rem rgba($color-neutral-2, .45);
+
+// The theme class is added by the Klaro! module from the active theme name.
+.klaro.klaro-theme-easydrupal_b5 {
+  --klaro-primary-color: #{$color-neutral-2};
+  --klaro-link-color: #{$color-neutral-2};
+  --klaro-link-color-hover: #{$color-accent-dark};
+  --klaro-link-decoration-line: underline;
+  --klaro-link-decoration-line-hover: none;
+  --klaro-button-bg: #{$color-neutral-2};
+  --klaro-button-text-color: #{$color-white};
+  --klaro-button-border: 1px solid #{$color-neutral-2};
+  --klaro-button-border-radius: #{$klaro-radius};
+  --klaro-button-padding: .625rem 1.125rem;
+  --klaro-button-font-size: .9375rem;
+  --klaro-button-font-weight: 500;
+  --klaro-button-line-height: 1.25rem;
+  --klaro-button-bg-hover: #{$color-accent-dark};
+  --klaro-button-text-color-hover: #{$color-white};
+  --klaro-button-border-hover: 1px solid #{$color-accent-dark};
+  --klaro-button-focus-outline: 2px solid #{$color-heading};
+  --klaro-button-focus-outline-offset: 2px;
+  --klaro-dialog-focus-outline: none;
+  --klaro-dialog-focus-box-shadow: #{$klaro-shadow};
+  --klaro-slider-bg: #{$color-neutral-11};
+  --klaro-slider-bg-active: #{$color-neutral-2};
+  --klaro-slider-bg-required: #{$color-neutral-12};
+  --font-family: #{$font-main};
+  --title-font-family: #{$font-heading};
+  --font-size: 15px;
+  --border-radius: #{$klaro-radius};
+  // klaro.min.css color variables. Its "dark" theme names are used here for
+  // a light card: dark1 = background, light1 = text.
+  --dark1: #{$color-white};
+  --dark2: #{$color-neutral-8};
+  --dark3: #{$color-neutral-8};
+  --light1: #{$color-body};
+  --light2: #{$color-neutral-3};
+  --light3: #{$color-heading};
+  --white1: #{$color-heading};
+  --white2: #{$color-neutral-11};
+  --white3: #{$color-white};
+  --green1: #{$color-neutral-2};
+  --green2: #{$color-accent-dark};
+  --blue1: #{$color-neutral-2};
+  --blue2: #{$color-accent-dark};
+  --box-shadow-color: #{rgba($color-heading, .2)};
+
+  color: $color-body;
+  font-family: $font-main;
+
+  // Headings: the theme's global h1/h2 sizes are far too big here.
+  h1,
+  h2 {
+    margin: 0 0 .5rem;
+    color: $color-heading;
+    font-family: $font-heading;
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.75rem;
+    letter-spacing: .01em;
+    text-transform: none;
+  }
+
+  p,
+  li,
+  label {
+    font-size: .9375rem;
+    line-height: 1.5;
+  }
+
+  strong {
+    color: $color-heading;
+    font-weight: 500;
+  }
+
+  // Secondary buttons (Decline, Let me choose, Save my choices): outlined.
+  .cookie-notice .cm-btn.cm-btn-danger,
+  .cookie-modal .cm-btn.cm-btn-decline,
+  .cookie-modal .cm-btn.cm-btn-info,
+  &.learn-more-as-button .cookie-notice:not(.cookie-modal-notice) a.cm-link.cn-learn-more {
+    border-color: $color-neutral-5;
+    background-color: $color-white;
+    color: $color-heading;
+
+    &:hover {
+      border-color: $color-neutral-2;
+      background-color: $color-neutral-6;
+      color: $color-accent-dark;
+    }
+  }
+
+  .cm-btn,
+  a.cm-link.cn-learn-more {
+    margin: 0;
+    text-decoration: none;
+    transition: background-color .15s ease-in-out, border-color .15s ease-in-out, color .15s ease-in-out;
+
+    &:focus-visible {
+      box-shadow: $klaro-focus;
+    }
+  }
+
+  // ---------------------------------------------------------------------
+  // Cookie notice (the card shown on the first visit).
+  // ---------------------------------------------------------------------
+  .cookie-notice:not(.cookie-modal-notice) {
+    right: 1rem;
+    bottom: 1rem;
+    left: 1rem;
+    width: auto;
+    max-width: none;
+    overflow: hidden;
+    border: 0;
+    border-top: 4px solid $color-neutral-2;
+    border-radius: $klaro-radius;
+    background: $color-white;
+    box-shadow: $klaro-shadow;
+    animation: easydrupal-klaro-slide-in .35s ease-out both;
+
+    @media (min-width: $bs-breakpoint-sm) {
+      left: auto;
+      width: 26.5rem;
+      max-width: calc(100vw - 2rem);
+    }
+
+    @media (min-width: $bs-breakpoint-lg) {
+      right: 1.5rem;
+      bottom: 1.5rem;
+    }
+
+    .cn-body {
+      position: relative;
+      padding: 1.5rem 1.5rem 1.25rem;
+
+      // Small cookie mark before the title (Font Awesome is on every page).
+      h2::before {
+        display: inline-block;
+        margin-right: .5rem;
+        color: $color-neutral-2;
+        font: var(--fa-font-solid);
+        content: '\f564';
+        vertical-align: -.05em;
+      }
+
+      p {
+        margin: 0 0 1.25rem;
+        color: $color-body;
+      }
+    }
+
+    .cn-body .cn-ok {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .625rem;
+      margin: 0;
+
+      // klaro.min.css adds a top margin to these that breaks the alignment.
+      a,
+      div {
+        margin-top: 0;
+      }
+    }
+
+    .cn-body .cn-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .625rem;
+      margin: 0;
+
+      .cm-btn {
+        width: auto;
+        margin: 0;
+      }
+    }
+
+    // "Let me choose" sits on the left, Decline/Accept on the right.
+    a.cm-link.cn-learn-more {
+      min-height: 0;
+      margin: 0;
+      padding: var(--klaro-button-padding);
+      line-height: var(--klaro-button-line-height);
+    }
+
+    @media (max-width: ($bs-breakpoint-sm - 1px)) {
+      .cn-body .cn-ok,
+      .cn-body .cn-buttons {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+      }
+
+      .cn-body .cm-btn,
+      .cn-body a.cm-link.cn-learn-more {
+        width: 100%;
+        text-align: center;
+      }
+
+      .cn-body .cn-buttons {
+        order: -1;
+      }
+    }
+  }
+
+  // ---------------------------------------------------------------------
+  // Consent modal ("Let me choose" and the privacy settings button).
+  // ---------------------------------------------------------------------
+  .cookie-modal {
+    .cm-bg {
+      background: rgba($color-heading, .55);
+      backdrop-filter: blur(2px);
+    }
+
+    // Keep klaro.min.css positioning (transform) and scrolling (overflow).
+    .cm-modal.cm-klaro {
+      border-top: 4px solid $color-neutral-2;
+      border-radius: $klaro-radius;
+      background: $color-white;
+      box-shadow: $klaro-shadow;
+      color: $color-body;
+      animation: easydrupal-klaro-fade-in .25s ease-out both;
+
+      @media (min-width: $bs-breakpoint-md) {
+        max-width: 40rem;
+      }
+    }
+
+    .cm-header {
+      padding: 1.5rem 3.5rem 1.25rem 1.5rem;
+      border-bottom: 1px solid $color-neutral-10;
+
+      h1.title {
+        margin: 0 0 .625rem;
+        font-size: 1.625rem;
+        line-height: 2rem;
+      }
+
+      p {
+        margin: 0;
+        color: $color-body;
+      }
+
+      // Close "x".
+      button.hide {
+        top: 1.125rem;
+        right: 1.125rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.25rem;
+        height: 2.25rem;
+        padding: .5rem;
+        border-radius: 50%;
+        transition: background-color .15s ease-in-out;
+
+        svg {
+          stroke: $color-heading;
+        }
+
+        &:hover {
+          background: $color-neutral-6;
+        }
+
+        &:focus-visible {
+          outline: none;
+          box-shadow: $klaro-focus;
+        }
+      }
+    }
+
+    .cm-body {
+      padding: .5rem 1.5rem;
+
+      ul.cm-purposes,
+      ul.cm-services {
+        li.cm-purpose,
+        li.cm-service {
+          padding: 1rem 0 1rem 3.75rem;
+
+          &:not(:last-child) {
+            border-bottom: 1px solid $color-neutral-10;
+          }
+        }
+
+        // Services inside an expanded purpose.
+        ul.cm-content li.cm-service {
+          padding-top: .75rem;
+          padding-bottom: .75rem;
+          border-bottom: 0;
+        }
+
+        .cm-list-title {
+          color: $color-heading;
+          font-size: 1rem;
+          font-weight: 700;
+        }
+
+        span.cm-required,
+        span.cm-opt-out {
+          padding-left: .25rem;
+          color: $color-neutral-8;
+          font-size: .8125rem;
+          font-weight: 400;
+        }
+
+        p.cm-list-description {
+          margin: .25rem 0 0;
+          color: $color-neutral-8;
+          font-size: .875rem;
+        }
+
+        .cm-services .cm-caret a {
+          color: $color-neutral-2;
+          font-size: .875rem;
+          font-weight: 500;
+          text-decoration: none;
+
+          &:hover {
+            color: $color-accent-dark;
+            text-decoration: underline;
+          }
+        }
+
+        // Info and privacy links added to service descriptions.
+        .cm-list-description a {
+          color: $color-neutral-2;
+        }
+      }
+
+      // Switches.
+      .cm-list-label .cm-switch {
+        top: 1rem;
+        left: 0;
+      }
+
+      .cm-list-label .slider {
+        box-shadow: inset 0 1px 2px rgba(0, 0, 0, .15);
+
+        &::before {
+          box-shadow: 0 1px 3px rgba(0, 0, 0, .25);
+        }
+      }
+
+      .cm-list-input.required + .cm-list-label .slider {
+        opacity: .65;
+        cursor: not-allowed;
+      }
+
+      .cm-toggle-all {
+        margin-top: .25rem;
+        padding-top: 1rem;
+        border-top: 1px solid $color-neutral-3;
+      }
+    }
+
+    .cm-footer {
+      padding: 1rem 1.5rem 1.25rem;
+      border-top: 1px solid $color-neutral-10;
+      background: $color-neutral-6;
+
+      .cm-footer-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .625rem;
+        justify-content: flex-end;
+
+        .cm-btn {
+          flex: 0 1 auto;
+        }
+
+        .cm-btn.cm-btn-decline {
+          margin-right: auto;
+        }
+      }
+
+      @media (max-width: ($bs-breakpoint-sm - 1px)) {
+        .cm-footer-buttons {
+          flex-direction: column;
+
+          .cm-btn {
+            width: 100%;
+            margin: 0;
+          }
+        }
+      }
+
+      .cm-powered-by {
+        display: none;
+      }
+    }
+  }
+
+  // ---------------------------------------------------------------------
+  // Contextual notice over blocked content (videos, reCAPTCHA, comments).
+  // ---------------------------------------------------------------------
+  &.cm-as-context-notice {
+    height: auto;
+    min-height: 12rem;
+    padding: 0;
+  }
+
+  .context-notice {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 12rem;
+    padding: 1.75rem 1.5rem;
+    border: 1px dashed $color-neutral-12;
+    border-radius: $klaro-radius;
+    background:
+      linear-gradient(rgba($color-white, .92), rgba($color-white, .92)),
+      repeating-linear-gradient(45deg, $color-neutral-6 0 10px, $color-white 10px 20px);
+    color: $color-body;
+    text-align: center;
+
+    &::before {
+      display: block;
+      margin-bottom: .75rem;
+      color: $color-neutral-2;
+      font: var(--fa-font-solid);
+      font-size: 1.75rem;
+      content: '\f3ed';
+    }
+
+    p {
+      max-width: 32rem;
+      margin: 0 auto .75rem;
+    }
+
+    p.cm-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      justify-content: center;
+      margin: .25rem 0 .5rem;
+    }
+
+    // "Always allow" is the secondary action.
+    .cm-btn.cm-btn-success-var {
+      border-color: $color-neutral-5;
+      background-color: $color-white;
+      color: $color-heading;
+
+      &:hover {
+        border-color: $color-neutral-2;
+        background-color: $color-neutral-6;
+        color: $color-accent-dark;
+      }
+    }
+
+    p.cm-dialog-link {
+      margin: .25rem 0 0;
+      font-size: .8125rem;
+    }
+  }
+}
+
+// Video embeds keep their 16:9 shape while blocked.
+.media--type-remote-video .klaro.cm-as-context-notice {
+  aspect-ratio: 16 / 9;
+
+  .context-notice {
+    height: 100%;
+  }
+}
+
+// -----------------------------------------------------------------------
+// Floating "privacy settings" button (bottom left; the scroll-to-top
+// button .upper uses the bottom right corner).
+// -----------------------------------------------------------------------
+.klaro_toggle_dialog.klaro_toggle_dialog_override {
+  right: auto;
+  bottom: 17px;
+  // Clears the admin sidebar (Navigation module) for logged-in editors.
+  left: calc(17px + var(--drupal-displace-offset-left, 0px));
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 37px;
+  border: .1rem solid $color-white;
+  border-radius: 0;
+  background: $color-neutral-1;
+  color: $color-white;
+  opacity: .7;
+  transition: opacity .15s ease-in-out, background-color .15s ease-in-out;
+
+  // Font Awesome cookie icon instead of the module's SVG.
+  &::after {
+    font: var(--fa-font-solid);
+    font-size: 1.125rem;
+    content: '\f564';
+    -webkit-font-smoothing: antialiased;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background-color: $color-neutral-2;
+    opacity: 1;
+    transform: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-heading;
+    outline-offset: 2px;
+  }
+
+  @media print {
+    display: none;
+  }
+}
+
+// -----------------------------------------------------------------------
+// Disqus placeholder until the visitor allows comments (disqus-lazy.js).
+// -----------------------------------------------------------------------
+.disqus-consent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .75rem;
+  padding: 2rem 1.5rem;
+  border: 1px dashed $color-neutral-12;
+  border-radius: $klaro-radius;
+  background: $color-neutral-6;
+  color: $color-body;
+  text-align: center;
+
+  &::before {
+    color: $color-neutral-2;
+    font: var(--fa-font-solid);
+    font-size: 1.75rem;
+    content: '\f086';
+  }
+
+  &__text {
+    max-width: 34rem;
+    margin: 0;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem 1.25rem;
+  }
+
+  &__button {
+    padding: .625rem 1.125rem;
+    border: 1px solid $color-neutral-2;
+    border-radius: $klaro-radius;
+    background: $color-neutral-2;
+    color: $color-white;
+    font-size: .9375rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    transition: background-color .15s ease-in-out, border-color .15s ease-in-out;
+
+    &:hover,
+    &:focus-visible {
+      border-color: $color-accent-dark;
+      background: $color-accent-dark;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-heading;
+      outline-offset: 2px;
+    }
+  }
+
+  &__settings {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: $color-neutral-2;
+    font-size: .875rem;
+    text-decoration: underline;
+
+    &:hover,
+    &:focus-visible {
+      color: $color-accent-dark;
+      text-decoration: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-heading;
+      outline-offset: 2px;
+    }
+  }
+}
+
+@keyframes easydrupal-klaro-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes easydrupal-klaro-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .klaro.klaro-theme-easydrupal_b5 .cookie-notice:not(.cookie-modal-notice),
+  .klaro.klaro-theme-easydrupal_b5 .cookie-modal .cm-modal.cm-klaro {
+    animation: none;
+  }
+}

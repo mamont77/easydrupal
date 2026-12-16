@@ -1,0 +1,10 @@
+uuid: ee2eb296-a1a1-4a0b-8cf1-ff558e3e2170
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: viRP54gfVbiAJggsHB02B_iBsSqhc8KLC7lngFFBP5Q
+id: security
+label: 'Spam protection'
+description: 'Protects the contact and login forms against spam bots.'
+weight: 4

@@ -1,0 +1,10 @@
+uuid: 82f5682b-9979-431b-9d43-288218c721fa
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: DdVZR131nyy6OVL9mBguPmzKgAzSs-6NjqEdbkF55NI
+id: external_content
+label: 'Embedded content'
+description: 'Videos and comments that are loaded from other websites.'
+weight: 2

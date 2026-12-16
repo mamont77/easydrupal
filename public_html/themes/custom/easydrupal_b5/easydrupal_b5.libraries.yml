@@ -171,3 +171,14 @@ slick:
       //cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.css: { type: external, minified: false }
   dependencies:
     - core/jquery
+
+# Theme styles for the Klaro! consent manager. Merged into klaro/klaro through
+# libraries-extend (so no dependency on klaro/klaro here: it would depend on
+# itself). As theme CSS it loads after the module CSS; the dependency keeps it
+# after the global theme stylesheet.
+klaro:
+  css:
+    theme:
+      dist/css/klaro.css: { }
+  dependencies:
+    - easydrupal_b5/global-styling

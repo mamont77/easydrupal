@@ -54,6 +54,7 @@
         "drupal/honeypot": "^2.2",
         "drupal/image_widget_crop": "^3.0",
         "drupal/imagemagick": "^5.0",
+        "drupal/klaro": "^3.1",
         "drupal/libraries": "^4.0",
         "drupal/linkit": "^7.0",
         "drupal/media_directories": "^3.0",

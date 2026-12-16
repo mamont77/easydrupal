@@ -21,6 +21,9 @@ regions:
   sidebar_first: 'Sidebar first'
   sidebar_second: 'Sidebar second'
   footer: Footer
+libraries-extend:
+  klaro/klaro:
+    - easydrupal_b5/klaro
 libraries-override:
   bootstrap5/global-styling: false
   # Load Disqus only when the comments come into view; see the file header.

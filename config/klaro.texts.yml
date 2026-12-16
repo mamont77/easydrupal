@@ -1,0 +1,38 @@
+_core:
+  default_config_hash: FHr6psQnRtYvXa9wwVyQsT3ytUtv2w9OvbvbdMDq4a0
+langcode: en
+consentModal:
+  title: 'Your privacy choices'
+  description: 'Choose which optional services this site may use. Essential cookies keep the site working and are always on. Everything else stays off until you allow it.'
+  privacyPolicy:
+    name: 'contact me'
+    text: 'Questions about your data? Feel free to {privacyPolicy}.'
+    url: 'internal:/contact'
+consentNotice:
+  title: 'Cookies & privacy'
+  changeDescription: 'Some services changed since your last visit. Please review your choice.'
+  description: 'This site uses cookies and a few third-party services for: {purposes}. The optional ones only load if you allow them, and you can change your choice at any time.'
+  learnMore: 'Let me choose'
+ok: 'Accept all'
+save: 'Save my choices'
+decline: Decline
+close: Close
+acceptAll: 'Accept all'
+acceptSelected: 'Save my choices'
+service:
+  disableAll:
+    title: 'Allow all services'
+    description: 'Turn all optional services on or off at once.'
+  optOut:
+    title: (opt-out)
+    description: 'This service is loaded by default (opt-out possible).'
+  required:
+    title: '(always on)'
+    description: 'This service is needed for the site to work.'
+  purposes: Purposes
+  purpose: Purpose
+contextualConsent:
+  acceptAlways: 'Always allow'
+  acceptOnce: 'Load once'
+  description: 'This content is provided by {title}. Load it?'
+poweredBy: 'Powered by Klaro!'

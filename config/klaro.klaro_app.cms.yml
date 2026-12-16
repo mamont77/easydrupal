@@ -1,0 +1,32 @@
+uuid: 782a3e25-928c-4187-96f2-fca580b844d3
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: rrSeECmRTHSq5ndTWg2FAj_DNC_IxbpKaLbqGORp7xY
+id: cms
+label: 'Essential cookies'
+description: 'Session cookie for logged-in users.'
+default: true
+purposes:
+  - cms
+cookies:
+  -
+    regex: '^[SESS|SSESS]'
+    path: ''
+    domain: ''
+required: true
+opt_out: false
+only_once: false
+contextual_consent_only: null
+contextual_consent_text: null
+info_url: 'https://www.drupal.org'
+privacy_policy_url: ''
+javascripts: {  }
+callback_code: ''
+on_init: ''
+on_accept: ''
+on_decline: ''
+wrapper_identifier: {  }
+attachments: {  }
+weight: -10

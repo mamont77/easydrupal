@@ -52,6 +52,7 @@ module:
   image_widget_crop: 0
   imagemagick: 0
   inline_form_errors: 0
+  klaro: 0
   layout_builder: 0
   layout_discovery: 0
   link: 0

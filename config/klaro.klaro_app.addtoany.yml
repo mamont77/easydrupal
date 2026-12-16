@@ -1,0 +1,27 @@
+uuid: 64e12fa8-6547-4abc-b852-1bd110d093d2
+langcode: en
+status: true
+dependencies: {  }
+id: addtoany
+label: 'AddToAny share buttons'
+description: 'Share buttons for Facebook, X, LinkedIn and more.'
+default: false
+purposes:
+  - social
+cookies: {  }
+required: false
+opt_out: false
+only_once: false
+contextual_consent_only: null
+contextual_consent_text: null
+info_url: 'https://www.addtoany.com/'
+privacy_policy_url: 'https://www.addtoany.com/privacy'
+javascripts:
+  - static.addtoany.com
+callback_code: ''
+on_init: ''
+on_accept: ''
+on_decline: ''
+wrapper_identifier: {  }
+attachments: {  }
+weight: 5
