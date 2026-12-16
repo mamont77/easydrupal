@@ -527,6 +527,43 @@ $klaro-focus: 0 0 0 .2rem rgba($color-neutral-2, .45);
 }
 
 // -----------------------------------------------------------------------
+// "Change my privacy settings" button on the Privacy Policy page.
+// -----------------------------------------------------------------------
+.text-formatted a.privacy-settings-button {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin: .25rem 0 1rem;
+  padding: .625rem 1.125rem;
+  border: 1px solid $color-neutral-2;
+  border-radius: $klaro-radius;
+  background: $color-neutral-2;
+  color: $color-white;
+  font-size: .9375rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  text-decoration: none;
+  transition: background-color .15s ease-in-out, border-color .15s ease-in-out;
+
+  &::before {
+    font: var(--fa-font-solid);
+    content: '\f564';
+  }
+
+  &:hover,
+  &:focus-visible {
+    border-color: $color-accent-dark;
+    background: $color-accent-dark;
+    color: $color-white;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-heading;
+    outline-offset: 2px;
+  }
+}
+
+// -----------------------------------------------------------------------
 // Disqus placeholder until the visitor allows comments (disqus-lazy.js).
 // -----------------------------------------------------------------------
 .disqus-consent {

@@ -1,7 +1,9 @@
 uuid: 02850201-744b-44a2-a060-969cc1b0fcfd
 langcode: en
 status: true
-dependencies: {  }
+dependencies:
+  module:
+    - klaro
 _core:
   default_config_hash: KUjJ8Ti_ZJSlhGM88E_mhJP-8mmQRNUB6RFof615Kt0
 name: 'Restricted HTML'
@@ -14,6 +16,12 @@ filters:
     status: false
     weight: -10
     settings:
-      allowed_html: '<a href hreflang> <em> <strong> <cite> <blockquote cite> <code> <ul type> <ol start type> <li> <dl> <dt> <dd> <h2 id> <h3 id> <h4 id> <h5 id> <h6 id>'
+      allowed_html: '<a href hreflang> <blockquote cite> <cite> <code> <dd> <dl> <dt> <em> <h2 id> <h3 id> <h4 id> <h5 id> <h6 id> <li> <ol start type> <strong> <ul type>'
       filter_html_help: true
       filter_html_nofollow: true
+  klaro_filter:
+    id: klaro_filter
+    provider: klaro
+    status: true
+    weight: 10
+    settings: {  }

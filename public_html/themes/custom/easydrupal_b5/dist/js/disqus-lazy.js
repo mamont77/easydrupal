@@ -146,7 +146,7 @@
       .querySelector('.disqus-consent__settings')
       .addEventListener('click', () => {
         if (window.klaro && Drupal.behaviors.klaro.config) {
-          window.klaro.show(Drupal.behaviors.klaro.config);
+          window.klaro.show(Drupal.behaviors.klaro.config, true);
         }
       });
     thread.appendChild(placeholder);

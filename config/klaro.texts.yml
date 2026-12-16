@@ -5,13 +5,13 @@ consentModal:
   title: 'Your privacy choices'
   description: 'Choose which optional services this site may use. Essential cookies keep the site working and are always on. Everything else stays off until you allow it.'
   privacyPolicy:
-    name: 'contact me'
-    text: 'Questions about your data? Feel free to {privacyPolicy}.'
-    url: 'internal:/contact'
+    name: 'privacy policy'
+    text: 'Read more in my {privacyPolicy}.'
+    url: 'internal:/privacy-policy'
 consentNotice:
   title: 'Cookies & privacy'
   changeDescription: 'Some services changed since your last visit. Please review your choice.'
-  description: 'This site uses cookies and a few third-party services for: {purposes}. The optional ones only load if you allow them, and you can change your choice at any time.'
+  description: 'This site uses cookies and a few third-party services for: {purposes}. The optional ones only load if you allow them, and you can change your choice at any time. Details: {privacyPolicy}.'
   learnMore: 'Let me choose'
 ok: 'Accept all'
 save: 'Save my choices'

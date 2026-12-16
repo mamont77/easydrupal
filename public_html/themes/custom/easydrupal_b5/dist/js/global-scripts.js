@@ -13,6 +13,27 @@
     window.gtag = function gtagNoConsent() {};
   }
 
+  // Klaro! links ("privacy settings", the floating cookie button) call
+  // klaro.show(config), which only shows the notice again until the visitor
+  // has made a first choice. Open the full settings dialog instead. Runs in
+  // the capture phase, before the Klaro! module's own click handler.
+  document.addEventListener(
+    'click',
+    function (event) {
+      const link = event.target.closest(
+        '[rel*="open-consent-manager"], [href*="#klaro"], .open-consent-manager',
+      );
+      const klaroBehavior = Drupal.behaviors.klaro;
+      if (!link || !window.klaro || !klaroBehavior || !klaroBehavior.config) {
+        return;
+      }
+      event.preventDefault();
+      event.stopPropagation();
+      window.klaro.show(klaroBehavior.config, true);
+    },
+    true,
+  );
+
   /**
    * Whether the visitor asked the OS for reduced motion.
    *

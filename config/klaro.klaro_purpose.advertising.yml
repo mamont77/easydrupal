@@ -1,0 +1,8 @@
+uuid: 8bb0a003-51a5-4789-8c78-cbf962a95615
+langcode: en
+status: true
+dependencies: {  }
+id: advertising
+label: Advertising
+description: 'Ads by Google on article pages. They help pay for running this site.'
+weight: 5
