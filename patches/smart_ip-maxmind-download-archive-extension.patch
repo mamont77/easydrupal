@@ -1,0 +1,29 @@
+diff -ruN a/src/DatabaseFileUtilityBase.php b/src/DatabaseFileUtilityBase.php
+--- a/src/DatabaseFileUtilityBase.php	2026-12-16 15:30:48
++++ b/src/DatabaseFileUtilityBase.php	2026-12-16 15:30:55
+@@ -133,6 +133,13 @@
+       $data             = $uriData->getBody();
+       $parsedUrl        = parse_url($url);
+       $archivePath      = "$source/" . basename($parsedUrl['path']);
++      // PharData only opens files with an archive extension, but download
++      // URLs such as MaxMind's ".../geoip_download?suffix=tar.gz" have none.
++      if (!preg_match('/\.(tar\.gz|tgz|tar|zip|gz)$/i', $archivePath)) {
++        parse_str($parsedUrl['query'] ?? '', $query);
++        $suffix = is_string($query['suffix'] ?? NULL) ? $query['suffix'] : 'tar.gz';
++        $archivePath .= '.' . preg_replace('/[^a-z0-9.]/i', '', $suffix);
++      }
+       $savedArchivePath = $filesystem->saveData($data, $archivePath, FileExists::Replace);
+       if (!$savedArchivePath) {
+         $message = t('Failed to download %source.', ['%source' => $url]);
+@@ -175,7 +182,10 @@
+       $sourceScanFiles = $filesystem->scanDirectory($sourceRealPath, "/^$file$/");
+       foreach ($sourceScanFiles as $sourceScanFile) {
+         if ($sourceScanFile->filename == $file) {
+-          $filesystem->move($sourceScanFile->uri, $sourceFilePath, FileExists::Replace);
++          // A single gzipped file is already extracted to the target path.
++          if ($filesystem->realpath($sourceScanFile->uri) !== $sourceFileRealPath) {
++            $filesystem->move($sourceScanFile->uri, $sourceFilePath, FileExists::Replace);
++          }
+           break;
+         }
+       }

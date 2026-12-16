@@ -189,7 +189,8 @@
                 "2671162: Also use text editor (CKEditor) for \"summary\" of a text field": "https://www.drupal.org/files/issues/2025-08-23/2671162-158.patch"
             },
             "drupal/smart_ip": {
-                "3350345: TypeError: Cannot assign string to property Drupal\\smart_ip\\SmartIpLocation::$latitude": "https://www.drupal.org/files/issues/2026-12-08/smart_ip-3350345-21.patch"
+                "3350345: TypeError: Cannot assign string to property Drupal\\smart_ip\\SmartIpLocation::$latitude": "https://www.drupal.org/files/issues/2026-12-08/smart_ip-3350345-21.patch",
+                "MaxMind database download: save the archive with a file extension so PharData can extract it": "patches/smart_ip-maxmind-download-archive-extension.patch"
             },
             "drupal/rabbit_hole": {
                 "Fix Multiple Implicit Nullable Parameters for PHP 8.4 Compatibility": "https://git.drupalcode.org/project/rabbit_hole/-/merge_requests/82.diff"
