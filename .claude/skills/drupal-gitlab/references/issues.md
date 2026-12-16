@@ -58,6 +58,10 @@ Drupal.org's GitLab integration processes `/do:` commands posted as comments on 
 | `/do:assign @username` | Adds an assignee |
 | `/do:unassign @username` | Removes an assignee |
 | `/do:reassign @username` | Replaces all assignees |
+| `/do:relate <issue URL> …` | Marks the work item as related to each issue given |
+| `/do:blocks <issue URL> …` | Marks the work item as blocking each issue given |
+| `/do:blocked_by <issue URL> …` | Marks the work item as blocked by each issue given |
+| `/do:unlink <issue URL> …` | Removes the link to each issue given |
 
 Full reference: `https://new.drupal.org/drupalorg/gitlab-custom-commands`
 
@@ -90,4 +94,6 @@ System-defined status GIDs follow the pattern `gid://gitlab/WorkItems::Statuses:
 ## Gotchas
 
 - **`glab issue comment` requires `-m`, not `--body`** — `--body` is not supported; always use `-m "Message"` for inline text or `--description "$(cat file)"` for multiline content.
+- **Link issues with `/do:relate`, not the issue-links API** — `POST projects/<id>/issues/<iid>/links` answers 403 ("You must be a member of the project or group of both issues") unless you are a project member, even on issues you created. `/do:relate <issue URL>` works for any contributor; drupalbot confirms with "marked as related to #NNN", and the link then shows in `GET …/issues/<iid>/links`.
+- **Comments posted back to back can get HTTP 400** — several `POST …/notes` within seconds, or one right after creating an issue, sometimes fail with an empty 400. Wait a little and post once more; don't retry in a loop.
 - **Not all projects have GitLab work items** — some still use the legacy Drupal.org issue queue. If `glab issue list` returns nothing, inform the user and continue without a work item.
