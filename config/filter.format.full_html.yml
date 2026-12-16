@@ -10,7 +10,6 @@ dependencies:
     - core.entity_view_mode.media.ckeditor_third_width
   module:
     - editor
-    - geshifilter
     - highlight_js
     - linkit
     - media
@@ -44,21 +43,13 @@ filters:
     status: true
     weight: -49
     settings: {  }
-  filter_geshifilter:
-    id: filter_geshifilter
-    provider: geshifilter
-    status: false
-    weight: -44
-    settings:
-      general_tags: {  }
-      per_language_settings: {  }
   filter_html:
     id: filter_html
     provider: filter
     status: false
     weight: -43
     settings:
-      allowed_html: '<p class="text-left text-center text-right text-justify text-nowrap"> <div class="table-responsive"> <table class="table table-bordered table-hover table-sm table-striped table-dark"> <thead class="thead-dark">'
+      allowed_html: '<div class="table-responsive"> <p class="text-left text-center text-right text-justify text-nowrap"> <table class="table table-bordered table-hover table-sm table-striped table-dark"> <thead class="thead-dark">'
       filter_html_help: true
       filter_html_nofollow: false
   filter_html_escape:

@@ -11,13 +11,6 @@ global-styling:
     - core/jquery
     - core/once
 
-geshifilter:
-  css:
-    theme:
-      dist/css/geshifilter.generate_css.css: { }
-  dependencies:
-    - easydrupal_b5/global-styling
-
 landing-page:
   css:
     theme:
@@ -86,20 +79,6 @@ node-type-project:
     - core/jquery
     - core/once
     - easydrupal_b5/slick
-
-paragraph-common:
-  css:
-    theme:
-      dist/css/paragraph-common.css: { }
-  dependencies:
-    - easydrupal_b5/global-styling
-
-paragraph-source-code:
-  css:
-    theme:
-      dist/css/paragraph-source-code.css: { }
-  dependencies:
-    - easydrupal_b5/global-styling
 
 block-breadcrumbs:
   css:

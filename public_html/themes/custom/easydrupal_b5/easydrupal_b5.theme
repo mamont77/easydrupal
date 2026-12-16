@@ -94,7 +94,6 @@ function easydrupal_b5_preprocess_page(&$variables): void {
     switch ($node->getType()) {
       case 'article':
         $variables['#attached']['library'][] = 'easydrupal_b5/node-type-article';
-        $variables['#attached']['library'][] = 'easydrupal_b5/geshifilter';
         $variables['#attached']['library'][] = 'easydrupal_b5/view-about-author';
 
         break;

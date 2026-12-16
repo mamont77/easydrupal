@@ -10,7 +10,6 @@ dependencies:
     - field.field.node.article.field_conclusions
     - field.field.node.article.field_image_media
     - field.field.node.article.field_meta_tags
-    - field.field.node.article.field_sourse_code_paragraph
     - field.field.node.article.field_tags
     - field.field.node.article.field_version
     - field.field.node.article.field_yoast_seo
@@ -51,7 +50,6 @@ hidden:
   field_comments: true
   field_conclusions: true
   field_meta_tags: true
-  field_sourse_code_paragraph: true
   field_tags: true
   field_version: true
   field_yoast_seo: true
