@@ -3,6 +3,6 @@ _core:
 version: lite
 edition: city
 user_account: '236076'
-license_key: y7OSix33SLk8tjQc
+license_key: ''
 db_auto_update: true
 bin_file_custom_path: ''
