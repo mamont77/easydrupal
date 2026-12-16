@@ -7,7 +7,6 @@ dependencies:
     - field.field.node.article.body
     - field.field.node.article.field_attachment_media
     - field.field.node.article.field_comments
-    - field.field.node.article.field_conclusions
     - field.field.node.article.field_image_media
     - field.field.node.article.field_meta_tags
     - field.field.node.article.field_tags
@@ -66,7 +65,6 @@ hidden:
   addtoany: true
   field_attachment_media: true
   field_comments: true
-  field_conclusions: true
   field_meta_tags: true
   field_tags: true
   field_version: true

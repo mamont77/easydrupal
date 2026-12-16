@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "5b021d4757966ed82e5bb4a632d98535",
+    "content-hash": "16fffdf45697f38149c41899ee467098",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -1778,63 +1778,6 @@
             }
         },
         {
-            "name": "drupal/asset_injector",
-            "version": "2.25.0",
-            "source": {
-                "type": "git",
-                "url": "https://git.drupalcode.org/project/asset_injector.git",
-                "reference": "8.x-2.25"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/asset_injector-8.x-2.25.zip",
-                "reference": "8.x-2.25",
-                "shasum": "7931d328d705cb4f2eee2b6dedb0dd4949d856d4"
-            },
-            "require": {
-                "drupal/core": "^11.4 || ^12"
-            },
-            "suggest": {
-                "vardot/ace": "Loads the Ace editor from the libraries directory instead of the CDN. See README.md."
-            },
-            "type": "drupal-module",
-            "extra": {
-                "drupal": {
-                    "version": "8.x-2.25",
-                    "datestamp": "1796928162",
-                    "security-coverage": {
-                        "status": "covered",
-                        "message": "Covered by Drupal's security advisory policy"
-                    }
-                }
-            },
-            "notification-url": "https://packages.drupal.org/8/downloads",
-            "license": [
-                "GPL-2.0-or-later"
-            ],
-            "authors": [
-                {
-                    "name": "Mike Decker",
-                    "homepage": "https://www.drupal.org/u/pookmish"
-                },
-                {
-                    "name": "Axel Rutz",
-                    "homepage": "https://www.drupal.org/u/axelrutz"
-                }
-            ],
-            "description": "Adds CSS or JS to the page output based on configurable rules.",
-            "homepage": "http://drupal.org/project/asset_injector",
-            "keywords": [
-                "Actively maintained",
-                "Developer tools"
-            ],
-            "support": {
-                "source": "https://git.drupalcode.org/project/asset_injector",
-                "issues": "https://www.drupal.org/project/issues/asset_injector"
-            },
-            "published-time": "2026-12-10T18:42:22+00:00"
-        },
-        {
             "name": "drupal/backup_migrate",
             "version": "5.1.6",
             "source": {
@@ -3349,69 +3292,6 @@
             "published-time": "2026-01-19T13:56:08+00:00"
         },
         {
-            "name": "drupal/entity_reference_revisions",
-            "version": "1.15.0",
-            "source": {
-                "type": "git",
-                "url": "https://git.drupalcode.org/project/entity_reference_revisions.git",
-                "reference": "8.x-1.15"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/entity_reference_revisions-8.x-1.15.zip",
-                "reference": "8.x-1.15",
-                "shasum": "3f776c4c67f913c5c2c2a92d2f562077f37eaaf6"
-            },
-            "require": {
-                "drupal/core": "^10.2 || ^11 || ^12"
-            },
-            "conflict": {
-                "drush/drush": "<12.5.1"
-            },
-            "require-dev": {
-                "drupal/diff": "^1 || ^2"
-            },
-            "type": "drupal-module",
-            "extra": {
-                "drupal": {
-                    "version": "8.x-1.15",
-                    "datestamp": "1794181555",
-                    "security-coverage": {
-                        "status": "covered",
-                        "message": "Covered by Drupal's security advisory policy"
-                    }
-                }
-            },
-            "notification-url": "https://packages.drupal.org/8/downloads",
-            "license": [
-                "GPL-2.0-or-later"
-            ],
-            "authors": [
-                {
-                    "name": "berdir",
-                    "homepage": "https://www.drupal.org/user/214652"
-                },
-                {
-                    "name": "frans",
-                    "homepage": "https://www.drupal.org/user/514222"
-                },
-                {
-                    "name": "jeroen.b",
-                    "homepage": "https://www.drupal.org/user/1853532"
-                },
-                {
-                    "name": "miro_dietiker",
-                    "homepage": "https://www.drupal.org/user/227761"
-                }
-            ],
-            "description": "Entity Reference Revisions",
-            "homepage": "https://www.drupal.org/project/entity_reference_revisions",
-            "support": {
-                "source": "https://git.drupalcode.org/project/entity_reference_revisions"
-            },
-            "published-time": "2026-11-08T23:45:35+00:00"
-        },
-        {
             "name": "drupal/extlink",
             "version": "3.0.1",
             "source": {
@@ -4031,86 +3911,6 @@
             "published-time": "2025-02-18T04:52:47+00:00"
         },
         {
-            "name": "drupal/image_widget_crop",
-            "version": "3.0.0",
-            "source": {
-                "type": "git",
-                "url": "https://git.drupalcode.org/project/image_widget_crop.git",
-                "reference": "3.0.0"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/image_widget_crop-3.0.0.zip",
-                "reference": "3.0.0",
-                "shasum": "84d83985413f4ecce182d5b52df02ba594ab529b"
-            },
-            "require": {
-                "drupal/core": "^9.5 || ^10 || ^11",
-                "drupal/crop": "^2"
-            },
-            "require-dev": {
-                "drupal/crop": "*",
-                "drupal/ctools": "^4.1",
-                "drupal/entity_browser": "^2",
-                "drupal/inline_entity_form": "^1 || ^3"
-            },
-            "type": "drupal-module",
-            "extra": {
-                "drupal": {
-                    "version": "3.0.0",
-                    "datestamp": "1738929105",
-                    "security-coverage": {
-                        "status": "covered",
-                        "message": "Covered by Drupal's security advisory policy"
-                    }
-                }
-            },
-            "notification-url": "https://packages.drupal.org/8/downloads",
-            "license": [
-                "GPL-2.0-or-later"
-            ],
-            "authors": [
-                {
-                    "name": "Alexandre Mallet",
-                    "homepage": "https://github.com/woprrr",
-                    "role": "Maintainer"
-                },
-                {
-                    "name": "Drupal media CI",
-                    "homepage": "https://www.drupal.org/user/3057985"
-                },
-                {
-                    "name": "Drupal Media Team",
-                    "homepage": "https://www.drupal.org/user/3260690"
-                },
-                {
-                    "name": "phenaproxima",
-                    "homepage": "https://www.drupal.org/user/205645"
-                },
-                {
-                    "name": "slashrsm",
-                    "homepage": "https://www.drupal.org/user/744628"
-                },
-                {
-                    "name": "woprrr",
-                    "homepage": "https://www.drupal.org/user/858604"
-                }
-            ],
-            "description": "Provides an interface for using the features of the Crop API.",
-            "homepage": "https://www.drupal.org/project/image_widget_crop",
-            "keywords": [
-                "Crop",
-                "Drupal",
-                "Drupal Media"
-            ],
-            "support": {
-                "source": "https://www.drupal.org/project/image_widget_crop",
-                "issues": "https://www.drupal.org/project/issues/image_widget_crop",
-                "irc": "irc://irc.freenode.org/drupal-contribute"
-            },
-            "published-time": "2025-02-07T11:50:58+00:00"
-        },
-        {
             "name": "drupal/imagemagick",
             "version": "5.0.2",
             "source": {
@@ -4703,92 +4503,6 @@
                 "source": "https://git.drupalcode.org/project/mysql57"
             },
             "published-time": "2024-08-02T20:44:51+00:00"
-        },
-        {
-            "name": "drupal/paragraphs",
-            "version": "1.23.0",
-            "source": {
-                "type": "git",
-                "url": "https://git.drupalcode.org/project/paragraphs.git",
-                "reference": "8.x-1.23"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/paragraphs-8.x-1.23.zip",
-                "reference": "8.x-1.23",
-                "shasum": "999a66b51360006f9ead6e01b0ad8c087ca828f9"
-            },
-            "require": {
-                "drupal/core": "^10.3 || ^11",
-                "drupal/entity_reference_revisions": "~1.3"
-            },
-            "require-dev": {
-                "drupal/block_field": "^1",
-                "drupal/diff": "^1 || ^2",
-                "drupal/entity_browser": "^2",
-                "drupal/entity_usage": "^2 || ^5",
-                "drupal/feeds": "^3",
-                "drupal/field_group": "^4",
-                "drupal/inline_entity_form": "^3",
-                "drupal/paragraphs-paragraphs_library": "*",
-                "drupal/replicate": "^1",
-                "drupal/search_api": "^1",
-                "drupal/search_api_db": "*"
-            },
-            "suggest": {
-                "drupal/entity_browser": "Recommended for an improved user experience when using the Paragraphs library module"
-            },
-            "type": "drupal-module",
-            "extra": {
-                "drupal": {
-                    "version": "8.x-1.23",
-                    "datestamp": "1786629882",
-                    "security-coverage": {
-                        "status": "covered",
-                        "message": "Covered by Drupal's security advisory policy"
-                    }
-                }
-            },
-            "notification-url": "https://packages.drupal.org/8/downloads",
-            "license": [
-                "GPL-2.0-or-later"
-            ],
-            "authors": [
-                {
-                    "name": "berdir",
-                    "homepage": "https://www.drupal.org/user/214652"
-                },
-                {
-                    "name": "frans",
-                    "homepage": "https://www.drupal.org/user/514222"
-                },
-                {
-                    "name": "jeroen.b",
-                    "homepage": "https://www.drupal.org/user/1853532"
-                },
-                {
-                    "name": "jstoller",
-                    "homepage": "https://www.drupal.org/user/99012"
-                },
-                {
-                    "name": "miro_dietiker",
-                    "homepage": "https://www.drupal.org/user/227761"
-                },
-                {
-                    "name": "primsi",
-                    "homepage": "https://www.drupal.org/user/282629"
-                }
-            ],
-            "description": "Enables the creation of Paragraphs entities.",
-            "homepage": "https://www.drupal.org/project/paragraphs",
-            "keywords": [
-                "Actively maintained",
-                "Content editing experience"
-            ],
-            "support": {
-                "source": "https://git.drupalcode.org/project/paragraphs"
-            },
-            "published-time": "2026-08-05T05:31:41+00:00"
         },
         {
             "name": "drupal/pathauto",
@@ -6579,54 +6293,6 @@
             },
             "time": "2022-08-05T20:32:58+00:00",
             "published-time": "2022-08-05T20:34:40+00:00"
-        },
-        {
-            "name": "geshi/geshi",
-            "version": "dev-master",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/GeSHi/geshi-1.0.git",
-                "reference": "17ff9b22ac6695efa6ab6fbcf0607263f080468c"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/GeSHi/geshi-1.0/zipball/17ff9b22ac6695efa6ab6fbcf0607263f080468c",
-                "reference": "17ff9b22ac6695efa6ab6fbcf0607263f080468c",
-                "shasum": ""
-            },
-            "require-dev": {
-                "phpunit/phpunit": "^5.7 || ^6.5 || ^7.5 || ^8.2"
-            },
-            "default-branch": true,
-            "type": "library",
-            "autoload": {
-                "classmap": [
-                    "src/geshi/",
-                    "src/geshi.php"
-                ]
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "GPL-2.0+"
-            ],
-            "authors": [
-                {
-                    "name": "Benny Baumann",
-                    "email": "BenBE@geshi.org",
-                    "homepage": "http://blog.benny-baumann.de/",
-                    "role": "Developer"
-                }
-            ],
-            "description": "Generic Syntax Highlighter",
-            "homepage": "http://qbnz.com/highlighter/",
-            "support": {
-                "forum": "https://lists.sourceforge.net/lists/listinfo/geshi-users",
-                "irc": "irc://irc.freenode.org/geshi",
-                "issues": "https://sourceforge.net/p/geshi/feature-requests/",
-                "source": "https://github.com/GeSHi/geshi-1.0/tree/master"
-            },
-            "time": "2024-03-17T14:59:35+00:00",
-            "published-time": "2025-08-29T01:10:21+00:00"
         },
         {
             "name": "goalgorilla/rtseo.js",
@@ -17981,8 +17647,7 @@
         "drupal/config_partial_export": 10,
         "drupal/field_group": 15,
         "drupal/rabbit_hole": 10,
-        "drupal/webp": 5,
-        "geshi/geshi": 20
+        "drupal/webp": 5
     },
     "prefer-stable": true,
     "prefer-lowest": false,

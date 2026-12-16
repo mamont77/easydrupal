@@ -22,7 +22,6 @@
         "drupal/addtoany": "^2.0",
         "drupal/admin_toolbar": "^3.5",
         "drupal/advupdate": "2.x-dev@dev",
-        "drupal/asset_injector": "^2.19",
         "drupal/backup_migrate": "^5.1",
         "drupal/blazy": "^3.0",
         "drupal/bootstrap5": "^4.0",
@@ -42,7 +41,6 @@
         "drupal/devel_php": "^2.0",
         "drupal/disqus": "^2.0",
         "drupal/editor_advanced_link": "^2.2",
-        "drupal/entity_reference_revisions": "^1.11",
         "drupal/extlink": "^3.0",
         "drupal/fast_404": "^3.7",
         "drupal/fences": "^3.0",
@@ -52,7 +50,6 @@
         "drupal/google_analytics": "^4.0",
         "drupal/highlight_js": "^1.2",
         "drupal/honeypot": "^2.2",
-        "drupal/image_widget_crop": "^3.0",
         "drupal/imagemagick": "^5.0",
         "drupal/klaro": "^3.1",
         "drupal/libraries": "^4.0",
@@ -61,7 +58,6 @@
         "drupal/menu_trail_by_path": "^2.1",
         "drupal/metatag": "^2.1",
         "drupal/mysql57": "^1.0",
-        "drupal/paragraphs": "^1.21",
         "drupal/pathauto": "^1.12",
         "drupal/rabbit_hole": "^1.0@beta",
         "drupal/recaptcha": "^3.4",
@@ -83,7 +79,6 @@
         "drupal/webp": "^1.0@RC",
         "drupal/yoast_seo": "^2.1",
         "drush/drush": "^13.8",
-        "geshi/geshi": "dev-master",
         "grasmash/drupal-security-warning": "^2.0",
         "mglaman/composer-drupal-lenient": "^2.0",
         "npm-asset/slick-carousel": "1.6.0",
@@ -193,14 +188,8 @@
                 "2981434: Default theme favicon for administration theme": "https://www.drupal.org/files/issues/2025-11-15/default-theme-favicon-for-administration-theme-2981434-20.patch",
                 "2671162: Also use text editor (CKEditor) for \"summary\" of a text field": "https://www.drupal.org/files/issues/2025-08-23/2671162-158.patch"
             },
-            "drupal/geshifilter": {
-                "3137937: Theme functions are deprecated in geshifield": "https://www.drupal.org/files/issues/2020-11-06/theme_function_deprecated--3137937-2.patch"
-            },
             "drupal/smart_ip": {
                 "3350345: TypeError: Cannot assign string to property Drupal\\smart_ip\\SmartIpLocation::$latitude": "https://www.drupal.org/files/issues/2026-12-08/smart_ip-3350345-21.patch"
-            },
-            "drupal/image_widget_crop": {
-                "3491004: Can't save image widget crop settings (ImmutableConfigException)": "https://git.drupalcode.org/project/image_widget_crop/-/merge_requests/37.diff"
             },
             "drupal/rabbit_hole": {
                 "Fix Multiple Implicit Nullable Parameters for PHP 8.4 Compatibility": "https://git.drupalcode.org/project/rabbit_hole/-/merge_requests/82.diff"

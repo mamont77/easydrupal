@@ -1,8 +1,0 @@
-name: 'GeSHi field'
-description: 'Provides a field for source code with GeSHI syntax highlighting.'
-type: module
-package: Filters
-core_version_requirement: '^9.3 || ^10 || ^11'
-dependencies:
-  - drupal:field
-  - drupal:geshifilter
