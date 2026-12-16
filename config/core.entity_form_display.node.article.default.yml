@@ -19,9 +19,7 @@ dependencies:
     - field_group
     - media_directories_browser
     - metatag
-    - paragraphs
     - path
-    - text
     - text_with_summary
     - yoast_seo
 third_party_settings:
@@ -81,14 +79,6 @@ content:
     region: content
     settings: {  }
     third_party_settings: {  }
-  field_conclusions:
-    type: text_textarea
-    weight: 4
-    region: content
-    settings:
-      rows: 10
-      placeholder: ''
-    third_party_settings: {  }
   field_image_media:
     type: media_directories_browser_widget
     weight: 1
@@ -105,18 +95,6 @@ content:
     settings:
       sidebar: true
       use_details: true
-    third_party_settings: {  }
-  field_sourse_code_paragraph:
-    type: entity_reference_paragraphs
-    weight: 3
-    region: content
-    settings:
-      title: Paragraph
-      title_plural: Paragraphs
-      edit_mode: open
-      add_mode: dropdown
-      form_display_mode: default
-      default_paragraph_type: _none
     third_party_settings: {  }
   field_tags:
     type: entity_reference_autocomplete_tags
@@ -213,4 +191,6 @@ content:
     region: content
     settings: {  }
     third_party_settings: {  }
-hidden: {  }
+hidden:
+  field_conclusions: true
+  field_sourse_code_paragraph: true

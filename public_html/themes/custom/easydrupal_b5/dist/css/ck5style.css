@@ -11978,6 +11978,29 @@ a > .ck-content code {
 .ck-content #block-easydrupal-b5-googleadsenseeasydrupalresponsive {
   min-height: 280px;
 }
+.ck-content .source-code-file {
+  margin-bottom: 0.5rem;
+}
+.ck-content .source-code-file code {
+  font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+  font-size: 1rem;
+}
+.ck-content .article-conclusion {
+  margin: 1.5rem 0;
+  padding: 15px;
+  border: 0.1rem solid #ddd;
+  background-color: #eee;
+}
+.ck-content .article-conclusion > h2:first-child, .ck-content .article-conclusion > .h2:first-child {
+  margin-bottom: 0.5rem;
+  font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5rem;
+}
+.ck-content .article-conclusion > :last-child {
+  margin-bottom: 0;
+}
 .ck-content header .navbar {
   --bs-navbar-padding-x: 0;
   --bs-navbar-padding-y: 0;

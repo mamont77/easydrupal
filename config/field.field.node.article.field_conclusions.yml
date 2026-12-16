@@ -11,11 +11,12 @@ id: node.article.field_conclusions
 field_name: field_conclusions
 entity_type: node
 bundle: article
-label: Conclusion
-description: ''
+label: 'Conclusion (deprecated)'
+description: 'Deprecated: add the conclusion at the end of the Body with the "Conclusion box" style.'
 required: false
 translatable: false
 default_value: {  }
 default_value_callback: ''
-settings: {  }
+settings:
+  allowed_formats: {  }
 field_type: text_long

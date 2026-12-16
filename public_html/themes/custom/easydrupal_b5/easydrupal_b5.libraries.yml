@@ -182,3 +182,11 @@ klaro:
       dist/css/klaro.css: { }
   dependencies:
     - easydrupal_b5/global-styling
+
+# Highlight.js languages that the "common" build of the Highlight JS module
+# lacks (Twig). Merged into highlight_js/highlight_js.js through
+# libraries-extend, so it loads right after highlight.min.js. Keep the
+# version in step with that library.
+highlight-js-languages:
+  js:
+    https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/twig.min.js: { type: external, minified: true }

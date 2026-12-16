@@ -1,0 +1,31 @@
+
+// "File: path/to/file" line above a code block in article bodies (was the
+// File field of the former source code paragraph).
+.source-code-file {
+  margin-bottom: .5rem;
+
+  code {
+    font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+    font-size: 1rem;
+  }
+}
+
+// "Conclusion box" editor style (was the former Conclusion field).
+.article-conclusion {
+  margin: 1.5rem 0;
+  padding: 15px;
+  border: .1rem solid $color-neutral-3;
+  background-color: $color-neutral-15;
+
+  > h2:first-child {
+    margin-bottom: .5rem;
+    font-family: $font-main;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.5rem;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}

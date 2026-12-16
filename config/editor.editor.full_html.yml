@@ -172,6 +172,12 @@ settings:
         -
           label: 'Dark Table Heading'
           element: '<thead class="thead-dark">'
+        -
+          label: 'Conclusion box'
+          element: '<div class="article-conclusion">'
+        -
+          label: 'Source code file'
+          element: '<p class="source-code-file">'
     editor_advanced_link_link:
       enabled_attributes:
         - aria-label

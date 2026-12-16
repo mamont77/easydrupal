@@ -12860,6 +12860,31 @@ blockquote {
   min-height: 280px;
 }
 
+.source-code-file {
+  margin-bottom: 0.5rem;
+}
+.source-code-file code {
+  font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+  font-size: 1rem;
+}
+
+.article-conclusion {
+  margin: 1.5rem 0;
+  padding: 15px;
+  border: 0.1rem solid #ddd;
+  background-color: #eee;
+}
+.article-conclusion > h2:first-child, .article-conclusion > .h2:first-child {
+  margin-bottom: 0.5rem;
+  font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5rem;
+}
+.article-conclusion > :last-child {
+  margin-bottom: 0;
+}
+
 header .navbar {
   --bs-navbar-padding-x: 0;
   --bs-navbar-padding-y: 0;

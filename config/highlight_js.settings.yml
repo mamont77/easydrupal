@@ -174,7 +174,7 @@ languages:
   parser3: 0
   perl: 0
   pine: 0
-  plaintext: 0
+  plaintext: plaintext
   pony: 0
   pgsql: 0
   powershell: 0
@@ -245,7 +245,7 @@ languages:
   x86asmatt: 0
   xl: 0
   xquery: 0
-  yml: 0
+  yml: yml
   zenscript: 0
   zephir: 0
   zig: 0

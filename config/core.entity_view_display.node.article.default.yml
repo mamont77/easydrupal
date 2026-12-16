@@ -16,7 +16,6 @@ dependencies:
     - node.type.article
   module:
     - disqus
-    - entity_reference_revisions
     - fences
     - text
     - user
@@ -69,13 +68,6 @@ content:
         fences_label_classes: ''
     weight: 5
     region: content
-  field_conclusions:
-    type: text_default
-    label: above
-    settings: {  }
-    third_party_settings: {  }
-    weight: 3
-    region: content
   field_image_media:
     type: entity_reference_entity_view
     label: hidden
@@ -94,15 +86,6 @@ content:
         fences_label_classes: ''
     weight: 0
     region: content
-  field_sourse_code_paragraph:
-    type: entity_reference_revisions_entity_view
-    label: hidden
-    settings:
-      view_mode: default
-      link: ''
-    third_party_settings: {  }
-    weight: 2
-    region: content
   field_yoast_seo:
     type: yoastseo_formatter
     label: above
@@ -112,7 +95,9 @@ content:
     region: content
 hidden:
   addtoany: true
+  field_conclusions: true
   field_meta_tags: true
+  field_sourse_code_paragraph: true
   field_tags: true
   field_version: true
   links: true

@@ -12,8 +12,8 @@ id: node.article.field_sourse_code_paragraph
 field_name: field_sourse_code_paragraph
 entity_type: node
 bundle: article
-label: 'Sourse Code'
-description: ''
+label: 'Sourse Code (deprecated)'
+description: 'Deprecated: code now goes into the Body with the Highlight JS button. Kept only until the GeSHi module is removed.'
 required: false
 translatable: false
 default_value: {  }
