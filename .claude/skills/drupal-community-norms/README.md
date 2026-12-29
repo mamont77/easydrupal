@@ -10,7 +10,7 @@ This skill is deliberately **mechanics-free**. Load it *alongside* the matching
 mechanics skill, never instead of it:
 
 - GitLab work items → `drupal-gitlab`
-- The Drupal.org issue queue → `drupal-drupalorg`, plus `drupal-gitlab` for the
+- The Drupal.org issue queue → `drupal-drupalorg-issues`, plus `drupal-gitlab` for the
   fork, merge request, and CI
 
 What it covers:
@@ -29,5 +29,5 @@ What it covers:
 Why it's separate: Drupal's contribution *mechanics* are mid-migration and will
 be for years (core moves last), but the *culture* is identical on both sides.
 Keeping norms in one place means the etiquette applies regardless of platform,
-and when the Drupal.org issue queue is eventually retired, only `drupal-drupalorg` is
+and when the Drupal.org issue queue is eventually retired, only `drupal-drupalorg-issues` is
 removed — this skill and `drupal-gitlab` are untouched.

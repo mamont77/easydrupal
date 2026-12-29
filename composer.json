@@ -80,6 +80,7 @@
         "drupal/yoast_seo": "^2.1",
         "drush/drush": "^13.8",
         "grasmash/drupal-security-warning": "^2.0",
+        "masterminds/html5": "2.15.1 as 2.12.1",
         "mglaman/composer-drupal-lenient": "^2.0",
         "npm-asset/slick-carousel": "1.6.0",
         "npm-asset/waypoints": "4.0.0",

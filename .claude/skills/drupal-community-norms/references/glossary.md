@@ -54,7 +54,7 @@ present, check the project's label list.
 | Reroll | Rebase the branch onto the current target | "Needs a reroll" = conflicts with the target; rebase the branch, or re-create an old patch against the latest target |
 
 The *mechanics* of doing a reroll or producing an interdiff live in the platform
-skills (`drupal-gitlab` for MR branches, `drupal-drupalorg` for old patches); the
+skills (`drupal-gitlab` for MR branches, `drupal-drupalorg-issues` for old patches); the
 rows above are only so you understand the term when you hear it.
 
 ---
@@ -78,4 +78,4 @@ rows above are only so you understand the term when you hear it.
 
 - Etiquette and routing: the parent `SKILL.md`
 - GitLab mechanics: the `drupal-gitlab` skill
-- Drupal.org platform mechanics: the `drupal-drupalorg` skill
+- Drupal.org platform mechanics: the `drupal-drupalorg-issues` skill

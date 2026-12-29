@@ -15,7 +15,7 @@ Drupal.org is mid-migration. Most projects use GitLab work items; some still use
 the legacy drupal.org issue queue, and `glab` cannot see the legacy queue.
 
 - **Migrated** — issues live at `git.drupalcode.org/project/<repo>/-/work_items/<id>`. Use `glab` for everything (this skill).
-- **Not migrated** — issues live at `www.drupal.org/project/<repo>/issues`. Create and manage issues on the drupal.org web UI (or the `drupalorg-cli` tool); `glab issue` commands will not find them.
+- **Not migrated** — issues live at `www.drupal.org/project/<repo>/issues`. Create and manage issues on the drupal.org web UI (or the `drupalorg-cli` tool); `glab issue` commands will not find them. The fork, branch, and MR are still on git.drupalcode.org, as below; for the issue side, see the `drupal-drupalorg-issues` skill.
 - **How to tell:** follow the project's "Issues" link, or run `glab issue list --repo "git.drupalcode.org/project/<repo>"`. An empty result on an obviously active project usually means it is still on the legacy queue. Old `/project/<repo>/issues/<id>` URLs auto-redirect to the GitLab work item once a project is migrated.
 
 ### 2. Do you need an issue fork — or can you skip it?
@@ -25,7 +25,7 @@ the legacy drupal.org issue queue, and `glab` cannot see the legacy queue.
 
 ## The happy path (contributor, migrated project)
 
-1. **Find or create the work item** — `glab issue view <id>` / `glab issue create`. → `references/issues.md`
+1. **Search, then find or create the work item.** Search first (`glab issue list --all --search`), then `glab issue view <id>` / `glab issue create`. → `references/issues.md`
 2. **Get a usable issue fork** (decision tree below) — *the step most people miss; you cannot push without it.*
 3. **Set up remotes & branch** — add the fork remote, then branch as `{issue-id}-{short-description}`. → `references/merge-requests.md`
 4. **Commit** in Conventional Commits format with `By:` lines. → `references/commit-messages.md`
@@ -38,16 +38,20 @@ A fork is never created by pushing or via the API — always provision it first.
 
 ```
 Does an issue fork exist yet?
-├─ No  → create it:   /do:fork    (issue comment)   ·or·  "Create fork"    (Drupal.org mgmt page)
+├─ No  → create it
 └─ Yes → do you already have push access to it?
          ├─ Yes → use it
-         └─ No  → request access: /do:access  (issue comment)   ·or·  "Request access" (Drupal.org mgmt page)
-                  then use it
+         └─ No  → get access, then use it
 ```
 
-- The management page link is auto-posted by DrupalBot in a comment on the work item: `https://new.drupal.org/drupalorg/issue-fork/management?source_link=...`.
-- `/do:fork` creates a fork + branch from the default branch; `/do:access` grants the current user access to an existing fork. Both are Drupal.org custom commands → `references/issues.md`.
-- **Check access before requesting it:** try `git fetch <fork-remote>` (or `git push`), or list members with `glab api --hostname git.drupalcode.org "/projects/issue%2F<project>-<issue-id>/members/all"`. A push that 403s means you need `/do:access`; a 404 on the fork URL means the fork does not exist yet (`/do:fork`).
+How you create a fork or get access depends on where the issue lives:
+
+- **Work item on git.drupalcode.org (migrated project):** comment `/do:fork` or `/do:access` on the work item, or use "Create fork" or "Request access" on the Drupal.org management page.
+- **Issue on www.drupal.org (not migrated, such as Drupal core):** the human clicks **Create issue fork** or **Get push access** on the issue page. `/do:` commands don't work on Drupal.org issues, and nothing an agent can call presses these buttons. See the `drupal-drupalorg-issues` skill.
+
+- For work items, the management page link is auto-posted by DrupalBot in a comment on the work item: `https://new.drupal.org/drupalorg/issue-fork/management?source_link=...`.
+- `/do:fork` creates a fork + branch from the default branch; `/do:access` grants the current user access to an existing fork. Both are Drupal.org custom commands that work only in comments on work items → `references/issues.md`.
+- **Check access before requesting it:** try `git fetch <fork-remote>` (or `git push`), or list members with `glab api --hostname git.drupalcode.org "/projects/issue%2F<project>-<issue-id>/members/all"`. A push refused with `You are not allowed to push code to this project` means you need access; a 404 on the fork URL means the fork does not exist yet. Either way, get it as above, for where the issue lives.
 
 ## After the MR is open
 

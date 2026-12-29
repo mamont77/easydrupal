@@ -1,13 +1,13 @@
 ---
 name: drupal-gitlab
-description: Use GitLab CLI (glab) and API on git.drupalcode.org for any Drupal contribution task — issues, work items, merge requests, branches, CI, and Drupal's issue-fork workflow. Covers authentication, token scopes, and Conventional Commits. Every project's forks, merge requests, and CI are here, Drupal core's included. Load drupal-community-norms alongside this for shared etiquette and the Drupal.org↔GitLab glossary; when a project's issues are in the Drupal.org issue queue, also load drupal-drupalorg for the issue. This SKILL.md holds setup, auth, and cross-cutting rules; load the matching file in references/ for each subtask.
+description: Use GitLab CLI (glab) and API on git.drupalcode.org for any Drupal contribution task — issues, work items, merge requests, branches, CI, and Drupal's issue-fork workflow. Covers authentication, token scopes, and Conventional Commits. Every project's forks, merge requests, and CI are here, Drupal core's included. Load drupal-community-norms alongside this for shared etiquette and the Drupal.org↔GitLab glossary; when a project's issues are in the Drupal.org issue queue, also load drupal-drupalorg-issues for the issue. This SKILL.md holds setup, auth, and cross-cutting rules; load the matching file in references/ for each subtask.
 ---
 
 # Drupal GitLab (git.drupalcode.org)
 
 Drupal hosts its source code on a self-managed GitLab instance at `git.drupalcode.org`. Its three key conventions are: an **issue-fork workflow** for branches and MRs, the **work items API** for issue tracking, and **Drupal Conventional Commits** for commit messages.
 
-> **Scope & companions.** This skill is the GitLab *mechanics*: issue forks, merge requests, and CI for every Drupal project, and issues for projects that have moved them to GitLab work items. Load `drupal-community-norms` alongside it for cross-platform etiquette (don't merge your own unreviewed work, don't `@`-mention people unprompted, be concise) and the Drupal.org↔GitLab glossary. If the project's issues still live at `www.drupal.org/project/<repo>/issues` (no work items; an empty `glab issue list` on an active project), its issues are in the **Drupal.org issue queue** — load `drupal-drupalorg` for the issue, and keep using this skill for the fork, MR, and CI. Confirm the platform before acting; detection lives in `drupal-community-norms` → Step 0.
+> **Scope & companions.** This skill is the GitLab *mechanics*: issue forks, merge requests, and CI for every Drupal project, and issues for projects that have moved them to GitLab work items. Load `drupal-community-norms` alongside it for cross-platform etiquette (don't merge your own unreviewed work, don't `@`-mention people unprompted, be concise) and the Drupal.org↔GitLab glossary. If the project's issues still live at `www.drupal.org/project/<repo>/issues` (no work items; an empty `glab issue list` on an active project), its issues are in the **Drupal.org issue queue** — load `drupal-drupalorg-issues` for the issue, and keep using this skill for the fork, MR, and CI. Confirm the platform before acting; detection lives in `drupal-community-norms` → Step 0.
 
 This file covers what's true for *every* task here — setup, authentication, the issue-fork model, and cross-cutting gotchas. For a specific subtask, read the matching reference file (loaded only when needed):
 
@@ -82,6 +82,7 @@ Drupal does not use personal forks. Each issue gets a **dedicated fork** at `git
 
 These apply across every task on git.drupalcode.org. Task-specific gotchas live in the matching reference file.
 
+- **Search for an existing issue with `glab`, not web search, before you investigate a bug.** Web search does not reliably index GitLab work items. Search the project the stack trace points at with `glab issue list --all --search` (see "Search before you dig in" in `references/issues.md`).
 - **Use `glab api` for all REST calls — there is no remaining use case for `curl`.** `glab api` handles authentication automatically, supports `--form` for multipart file uploads, and `--input` for JSON bodies. `curl` requires manual token extraction and is never needed.
 - **Never WebFetch a GitLab URL — extract the IID and use `glab` instead.** GitLab pages are JavaScript-rendered and return no useful content to a fetcher. URL patterns and their `glab` equivalents:
 

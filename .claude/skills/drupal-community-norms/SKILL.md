@@ -1,6 +1,6 @@
 ---
 name: drupal-community-norms
-description: Platform-agnostic norms for participating in the Drupal community — the etiquette and conduct that hold whether a project is on GitLab work items or the Drupal.org issue queue. Covers what's true regardless of platform — the code of conduct, concision, don't merge/commit your own work unreviewed, don't @-mention or assign people unprompted, what RTBC/Needs Review/reroll mean — and how to tell which workflow a project uses so you load the right mechanics skill. Load this alongside drupal-gitlab or drupal-drupalorg, never instead of them.
+description: Platform-agnostic norms for participating in the Drupal community — the etiquette and conduct that hold whether a project is on GitLab work items or the Drupal.org issue queue. Covers what's true regardless of platform — the code of conduct, concision, don't merge/commit your own work unreviewed, don't @-mention or assign people unprompted, what RTBC/Needs Review/reroll mean, special issue title prefixes ([meta], [PP-1], [Plan]) — and how to tell which workflow a project uses so you load the right mechanics skill. Load this alongside drupal-gitlab or drupal-drupalorg-issues, never instead of them.
 ---
 
 # Drupal community norms
@@ -19,7 +19,7 @@ own skill. Load one of those *alongside* this one:
 | The project's issues are… | Load this skill for the mechanics |
 |---|---|
 | GitLab work items on `git.drupalcode.org` | `drupal-gitlab` |
-| In the Drupal.org issue queue | `drupal-drupalorg` for the issue, plus `drupal-gitlab` for the fork, merge request, and CI |
+| In the Drupal.org issue queue | `drupal-drupalorg-issues` for the issue, plus `drupal-gitlab` for the fork, merge request, and CI |
 
 ## Step 0: find where the project's issues live, before anything else
 
@@ -30,8 +30,10 @@ using `/do:` commands where they don't exist. Resolve it *first*.
 - **GitLab work items**: issues live at
   `git.drupalcode.org/project/<repo>/-/work_items/<id>`. → `drupal-gitlab`.
 - **Drupal.org issue queue**: issues live at
-  `www.drupal.org/project/<repo>/issues/<nid>`. → `drupal-drupalorg` and
-  `drupal-gitlab`.
+  `www.drupal.org/project/<repo>/issues/<nid>`. → `drupal-drupalorg-issues` and
+  `drupal-gitlab`. Before drafting an issue there, get the project's issue
+  template from its issue form (or ask the user to paste it); never write it
+  from memory.
 - **How to tell:** follow the project's "Issues" link. A `/-/work_items/` URL (or
   an old `/project/<repo>/issues/<id>` URL that redirects to one) means GitLab.
   Open merge requests don't tell you: Drupal core has many and is still on the
@@ -42,6 +44,15 @@ Status field, or a scoped label), so resolve the platform before acting on it.
 
 ## The norms (both workflows)
 
+- **Search for an existing issue before you dig in.** Before you reproduce a
+  bug, find its cause, or draft an issue or MR, look for an existing report.
+  Someone may already have the diagnosis, a fix, or a test. Search the project
+  the stack trace points at, which is often not the module where the bug
+  showed up. Use the tracker's own search with the exception class, the failing
+  class or function, and the error text, and include closed issues. A web
+  search that finds nothing proves nothing: issue trackers are poorly indexed.
+  If you find a match, add what's new to it (versions, steps, impact) rather
+  than opening a duplicate.
 - **Follow the code of conduct.** Drupal has a
   [Code of Conduct](https://www.drupal.org/dcoc) that applies to everyone in
   community spaces — issues, MRs, chat, events — not just people submitting
@@ -74,6 +85,32 @@ Status field, or a scoped label), so resolve the platform before acting on it.
   message style, target branch, and labels are the project's call. Inspect what
   the project already does before imposing a default.
 
+## Special issue titles
+
+Drupal marks some issues with a prefix in the title. These are
+[documented](https://www.drupal.org/docs/develop/issues/fields-and-other-parts-of-an-issue/special-issue-titles)
+for every Drupal issue, wherever it is tracked; read the page for what each
+means. Use only these, spelled as the docs spell them; don't invent others
+(`[Discuss]`, `[WIP]`):
+
+| Prefix | For | Also do |
+|---|---|---|
+| `[meta]` | Parent of other issues | Link the child issues; it's fixed only when they all are |
+| `[PP-1]`, `[PP-2]`… | Blocked by n issues | Set it Postponed; link each blocker under Remaining tasks |
+| `[Plan]` | A plan, not code | Set its category to Plan |
+| `[policy, no patch]` | A policy, not code | Set its category to Plan |
+| `[backport]` | Port to an earlier version | Link the original issue |
+| `[regression]` | Broken by another fix | Link the issue that broke it |
+| `[random test failure]` | Flaky test | |
+| `[already committed]` | Merged; follow-up open | |
+| `[ignore]` | Test issue; reviewers skip it | |
+
+The prefix alone is half the job: a `[PP-1]` issue that isn't Postponed, or
+doesn't name its blocker, misleads everyone who triages it. Keep `[PP-n]` true
+as blockers land: lower `n`, and at zero drop the prefix and move the status
+back. Postponed and the Plan category are set differently on each platform;
+the mechanics skill says how.
+
 ## Shared vocabulary
 
 Contributors fluent in the Drupal.org issue queue use terms (patch, interdiff,
@@ -87,4 +124,4 @@ the procedural cues it leaves out (status vocabulary, reroll/interdiff):
 ## See also
 
 - GitLab mechanics: `drupal-gitlab`
-- Drupal.org platform mechanics: `drupal-drupalorg`
+- Drupal.org issue queue: `drupal-drupalorg-issues`

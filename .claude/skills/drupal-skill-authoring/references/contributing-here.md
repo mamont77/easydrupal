@@ -15,8 +15,10 @@ installer are independent and won't remind you:
 - [ ] `evals/<name>/static-checks.json` — at minimum a `file_exists` check and an
       `agent_skill_frontmatter` check.
 - [ ] `evals/<name>/dataset.yaml` + `rubrics.yaml` for behavioral cases. Thin to
-      start is fine; `CONTRIBUTING.md` has the full shape.
-- [ ] `evals/<name>/README.md` — what the evals cover.
+      start is fine; `evals/README.md` shows the shape.
+- [ ] `evals/<name>/README.md` — the suite's scope and any notes on why, plus a
+      links to "Running evals" and "Writing a suite" in `evals/README.md`. Don't
+      list or count the checks or cases, or repeat how to run evals.
 
 ## Skills auto-discover — no template wiring
 

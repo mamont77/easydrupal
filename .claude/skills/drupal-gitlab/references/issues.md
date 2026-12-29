@@ -4,6 +4,21 @@ Drupal.org is transitioning all projects from its proprietary issue queue to Git
 
 Issue URLs use `/-/work_items/<id>` (not `/-/issues/<id>`). Use `glab issue create` as normal — it will create a work item automatically.
 
+## Search before you dig in
+
+Before you reproduce a bug, find its cause, or file an issue, search the queue of the project the stack trace points at. A crash that shows up in one module often lives in another. For example, a Canvas Translate save fails inside `canvas/src/...`, so search `project/canvas`.
+
+```bash
+glab issue list --all --search "ComponentInputsTranslatablesExtractor" --repo "git.drupalcode.org/project/<repo>"
+glab issue list --all --search "must be of type array, string given" --repo "git.drupalcode.org/project/<repo>"
+```
+
+- Run one search for each distinctive term: the exception class, the failing class or method, and the error text. `--search` matches titles and descriptions, not comments.
+- `--all` includes closed issues. Without it, you miss bugs that are already fixed in a newer release.
+- Do not rely on web search. GitLab work items are poorly indexed, so an empty web search proves nothing.
+- For projects still on the Drupal.org issue queue, `glab` finds nothing. See `drupal-drupalorg-issues`.
+- If you find a match, comment on it with what's new (versions, steps to reproduce, impact) instead of opening a duplicate.
+
 **Look up issue templates:**
 ```bash
 ls .gitlab/issue_templates/
@@ -19,6 +34,13 @@ glab issue create \
   --assignee "{username}" \
   --repo "git.drupalcode.org/project/<repo>"
 ```
+
+**Special title prefixes** (`[meta]`, `[PP-1]`, `[Plan]`, `[ignore]` for a test issue…) mean the same here as on Drupal.org; the list is in `drupal-community-norms` → Special issue titles. On work items, set the matching fields with labels and links, not the Status widget (it has no Postponed):
+- `[PP-n]` → `state::postponed`, plus `/do:blocked_by <issue URL>` for each blocker
+- `[Plan]` or `[policy, no patch]` → `category::plan`
+- `[meta]` → `/do:relate <issue URL>` for each child issue
+
+Check `glab label list` for the project's label names first.
 
 **Common issue operations:**
 ```bash
