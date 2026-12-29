@@ -1,0 +1,16 @@
+uuid: 8d6b97d6-1313-48a8-96a2-1d46e678842a
+langcode: en
+status: true
+dependencies:
+  module:
+    - klaro
+name: 'Embed code (administrators only)'
+format: embed_code
+weight: 10
+filters:
+  klaro_filter:
+    id: klaro_filter
+    provider: klaro
+    status: true
+    weight: 10
+    settings: {  }

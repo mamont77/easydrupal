@@ -7,7 +7,7 @@
  * They run after the configuration import (drush deploy), so they can create
  * content that needs the imported configuration.
  *
- * cspell:ignore makedrupaleasy sourse geshi
+ * cspell:ignore makedrupaleasy sourse geshi klaro adsense fieldable
  */
 
 declare(strict_types=1);
@@ -257,6 +257,27 @@ function easydrupal_common_deploy_update_articles_to_drupal_12(): string {
   }
 
   return (string) t('Updated @count articles to Drupal 12.', ['@count' => $updated]);
+}
+
+/**
+ * Move the Google AdSense block to the "Embed code" text format.
+ *
+ * The "Restricted HTML" format now filters HTML and would remove the ad code.
+ * "Embed code" keeps it, and still waits for the visitor's consent (Klaro).
+ */
+function easydrupal_common_deploy_move_adsense_block_to_embed_code(): string {
+  $blocks = \Drupal::entityTypeManager()->getStorage('block_content')->loadByProperties([
+    'uuid' => '9e9ec6c0-7a8a-46d1-bdfe-febaa30677a8',
+  ]);
+  $block = reset($blocks);
+  if (!$block instanceof FieldableEntityInterface || $block->get('body')->format !== 'restricted_html') {
+    return (string) t('The AdSense block does not use Restricted HTML; nothing changed.');
+  }
+
+  $block->get('body')->format = 'embed_code';
+  $block->save();
+
+  return (string) t('Moved the AdSense block to the "Embed code" text format.');
 }
 
 /**
