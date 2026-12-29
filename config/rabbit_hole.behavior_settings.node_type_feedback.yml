@@ -9,6 +9,6 @@ entity_type_id: node_type
 entity_id: feedback
 action: page_redirect
 allow_override: 0
-redirect: feedback
+redirect: /feedback
 redirect_code: 301
 redirect_fallback_action: access_denied
